@@ -15,4 +15,17 @@
     <PackageReference Include="BCrypt.Net-Next" Version="4.*" />
   </ItemGroup>
 
+  <!-- Scripts SQL embarqués pour l'initialisation automatique de la base -->
+  <ItemGroup>
+    <EmbeddedResource Include="..\Database\schema.sql" LogicalName="schema.sql" />
+    <EmbeddedResource Include="..\Database\seed.sql" LogicalName="seed.sql" />
+  </ItemGroup>
+
+  <!-- Copie le fichier de configuration local s'il existe (jamais commité) -->
+  <ItemGroup>
+    <None Include="..\appsettings.json" Link="appsettings.json"
+          CopyToOutputDirectory="PreserveNewest"
+          Condition="Exists('..\appsettings.json')" />
+  </ItemGroup>
+
 </Project>

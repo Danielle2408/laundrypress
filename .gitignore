@@ -488,3 +488,6 @@ $RECYCLE.BIN/
 
 # Configuration locale (mots de passe, jamais commitée)
 appsettings.json
+
+# Journaux applicatifs
+logs/
