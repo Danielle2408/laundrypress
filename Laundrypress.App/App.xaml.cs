@@ -40,6 +40,18 @@ public partial class App : Application
     public static TarifService Tarifs { get; } =
         new TarifService(new TarifRepository(Connexions), () => Auth.PeutAcceder(Ecrans.Tarifs));
 
+    /// <summary>
+    /// Service métier de gestion des clients et de leur historique.
+    /// </summary>
+    public static ClientService Clients { get; } =
+        new ClientService(new ClientRepository(Connexions), () => Auth.PeutAcceder(Ecrans.Clients));
+
+    /// <summary>
+    /// Service de calcul et de consommation des points de fidélité.
+    /// </summary>
+    public static FideliteService Fidelite { get; } =
+        new FideliteService(new ClientRepository(Connexions), Parametres);
+
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
