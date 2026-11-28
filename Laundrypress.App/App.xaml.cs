@@ -34,6 +34,12 @@ public partial class App : Application
     public static IParametresService Parametres { get; } =
         new ParametresService(new ParametreRepository(Connexions), Auth);
 
+    /// <summary>
+    /// Service métier des services, types de vêtements et tarifs du pressing.
+    /// </summary>
+    public static TarifService Tarifs { get; } =
+        new TarifService(new TarifRepository(Connexions), () => Auth.PeutAcceder(Ecrans.Tarifs));
+
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);

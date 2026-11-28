@@ -13,6 +13,7 @@
 
     <Color x:Key="CouleurAccent">#FF9F1C</Color>
     <Color x:Key="CouleurAccentSurvol">#E0860D</Color>
+    <Color x:Key="CouleurAccentClair">#26FF9F1C</Color>
 
     <Color x:Key="CouleurSucces">#2E9E5B</Color>
     <Color x:Key="CouleurSuccesClair">#EAF7EF</Color>
@@ -65,6 +66,7 @@
 
     <SolidColorBrush x:Key="BrosseAccent" Color="{StaticResource CouleurAccent}" />
     <SolidColorBrush x:Key="BrosseAccentSurvol" Color="{StaticResource CouleurAccentSurvol}" />
+    <SolidColorBrush x:Key="BrosseAccentClair" Color="{StaticResource CouleurAccentClair}" />
 
     <SolidColorBrush x:Key="BrosseSucces" Color="{StaticResource CouleurSucces}" />
     <SolidColorBrush x:Key="BrosseSuccesClair" Color="{StaticResource CouleurSuccesClair}" />
