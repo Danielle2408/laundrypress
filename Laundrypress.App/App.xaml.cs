@@ -7,7 +7,7 @@ namespace Laundrypress.App;
 
 /// <summary>
 /// Point d'entrée de l'application WPF.
-/// Configure les services partagés et initialise la base de données.
+/// Configure les services partagés, initialise la base de données et ouvre MainWindow.
 /// </summary>
 public partial class App : Application
 {
@@ -23,10 +23,14 @@ public partial class App : Application
 
     protected override void OnStartup(StartupEventArgs e)
     {
-        // Configuration de Dapper avant tout accès aux données
+        base.OnStartup(e);
+
+        // Empêche WPF de prendre un dialogue d'erreur pour la fenêtre principale
+        // et de fermer l'application prématurément avant l'ouverture de MainWindow.
+        ShutdownMode = ShutdownMode.OnExplicitShutdown;
+
         DapperConfiguration.Initialiser();
 
-        // Initialisation du schéma et des données de la base
         try
         {
             var initialiseur = new DatabaseInitializer(Connexions);
@@ -35,15 +39,15 @@ public partial class App : Application
         catch (Exception ex)
         {
             Journal.Erreur("Erreur fatale lors de l'initialisation de la base", ex);
-
-            // TEMPORAIRE : sera remplacé par ConnexionBaseWindow et MessageService
-            MessageBox.Show(
+            MessageService.Erreur(
                 ex.Message,
-                "Erreur d'initialisation",
-                MessageBoxButton.OK,
-                MessageBoxImage.Warning);
+                "Connexion à la base impossible");
         }
 
-        base.OnStartup(e);
+        // Affecte explicitement MainWindow avant de réactiver OnMainWindowClose
+        var fenetrePrincipale = new Views.MainWindow();
+        MainWindow = fenetrePrincipale;
+        ShutdownMode = ShutdownMode.OnMainWindowClose;
+        fenetrePrincipale.Show();
     }
 }
