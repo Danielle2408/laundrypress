@@ -74,4 +74,15 @@ public class RessourcesTests
 
         Assert.Equal(16, matchesTarif.Count);
     }
+
+    [Fact]
+    public void SchemaSql_ContientCommentaireEtVersion2()
+    {
+        var contenu = LireRessource("schema.sql");
+
+        Assert.Contains("commentaire", contenu, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("ALTER TABLE historique_statut ADD COLUMN IF NOT EXISTS commentaire", contenu, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("schema_version", contenu, StringComparison.OrdinalIgnoreCase);
+        Assert.Matches(@"VALUES\s*\(\s*2\s*,", contenu);
+    }
 }

@@ -117,8 +117,12 @@ CREATE TABLE IF NOT EXISTS historique_statut (
     ancien_statut       text CHECK (ancien_statut IS NULL OR ancien_statut IN ('Recu', 'EnTraitement', 'Pret', 'Retire', 'Annule')),
     nouveau_statut      text NOT NULL CHECK (nouveau_statut IN ('Recu', 'EnTraitement', 'Pret', 'Retire', 'Annule')),
     date_changement     timestamp without time zone DEFAULT now(),
-    utilisateur_id      int NOT NULL REFERENCES utilisateur (id)
+    utilisateur_id      int NOT NULL REFERENCES utilisateur (id),
+    commentaire         text
 );
+
+-- Mise à niveau idempotente pour les bases déjà existantes avant la v2
+ALTER TABLE historique_statut ADD COLUMN IF NOT EXISTS commentaire text;
 
 -- Paramètres de configuration stockés en base (clé / valeur)
 CREATE TABLE IF NOT EXISTS parametre (
@@ -143,4 +147,8 @@ CREATE INDEX IF NOT EXISTS ix_incident_commande_id   ON incident (commande_id);
 
 INSERT INTO schema_version (version, description)
 VALUES (1, 'Schéma initial')
+ON CONFLICT DO NOTHING;
+
+INSERT INTO schema_version (version, description)
+VALUES (2, 'Commentaire sur l''historique des statuts')
 ON CONFLICT DO NOTHING;

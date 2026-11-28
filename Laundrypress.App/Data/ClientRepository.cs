@@ -21,18 +21,9 @@ public class ClientRepository : IClientRepository
 
     /// <summary>
     /// Échappe les caractères spéciaux \, % et _ avant insertion dans un motif SQL LIKE / ILIKE.
-    /// L'ordre est important : '\' doit être doublé en premier pour ne pas sur-échapper les suivants.
+    /// Délègue au helper partagé pour éviter toute duplication entre les dépôts.
     /// </summary>
-    public static string EchapperPourLike(string? texte)
-    {
-        if (string.IsNullOrEmpty(texte))
-            return string.Empty;
-
-        return texte
-            .Replace("\\", "\\\\", StringComparison.Ordinal)
-            .Replace("%", "\\%", StringComparison.Ordinal)
-            .Replace("_", "\\_", StringComparison.Ordinal);
-    }
+    public static string EchapperPourLike(string? texte) => SqlLikeHelper.Echapper(texte);
 
     public List<Client> Rechercher(string? texte, int limite = 200)
     {

@@ -52,6 +52,17 @@ public partial class App : Application
     public static FideliteService Fidelite { get; } =
         new FideliteService(new ClientRepository(Connexions), Parametres);
 
+    /// <summary>
+    /// Service métier de gestion des commandes et de leur cycle de vie.
+    /// </summary>
+    public static CommandeService Commandes { get; } = new CommandeService(
+        new CommandeRepository(Connexions),
+        new ClientRepository(Connexions),
+        Tarifs,
+        Parametres,
+        new ContexteSessionUtilisateur(Auth),
+        () => DateTime.Now);
+
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);

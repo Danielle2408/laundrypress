@@ -1,3 +1,5 @@
+using Laundrypress.App.Helpers;
+
 namespace Laundrypress.App.Models;
 
 /// <summary>
@@ -31,13 +33,8 @@ public class Commande
     /// Une commande est en retard si sa date prévue est dépassée
     /// et qu'elle n'a pas encore été retirée ni annulée.
     /// </summary>
-    public bool EstEnRetardLe(DateTime instant)
-    {
-        return DatePrevue < instant
-            && Statut is StatutCommande.Recu
-                      or StatutCommande.EnTraitement
-                      or StatutCommande.Pret;
-    }
+    public bool EstEnRetardLe(DateTime instant) =>
+        RegleRetard.EstEnRetard(Statut, DatePrevue, instant);
 
     /// <summary>
     /// Indique si la commande est actuellement en retard.

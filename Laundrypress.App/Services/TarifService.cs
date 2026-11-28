@@ -9,7 +9,7 @@ namespace Laundrypress.App.Services;
 /// Les opérations de modification contrôlent l'autorisation (Admin uniquement),
 /// tandis que la lecture reste ouverte aux rôles autorisés au dépôt (Caissier).
 /// </summary>
-public class TarifService
+public class TarifService : ITarifLecture
 {
     private const string MessageAccesRefuse = "Accès refusé";
     private const string MessageBaseInjoignable = "Base de données injoignable. Vérifiez la connexion au serveur.";

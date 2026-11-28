@@ -11,4 +11,5 @@ public class HistoriqueStatut
     public StatutCommande NouveauStatut { get; set; }
     public DateTime DateChangement { get; set; }
     public int UtilisateurId { get; set; }
+    public string? Commentaire { get; set; }
 }
