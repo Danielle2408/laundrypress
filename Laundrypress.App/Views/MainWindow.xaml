@@ -25,11 +25,10 @@
             </Grid.RowDefinitions>
 
             <!-- Logo animé en haut -->
-            <StackPanel Grid.Row="0"
-                        Orientation="Horizontal"
-                        Margin="20,24,16,20"
-                        VerticalAlignment="Center">
+            <Grid Grid.Row="0" Margin="20,24,16,20" VerticalAlignment="Center">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="38"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
                 <Border x:Name="LogoCintre"
+                        Grid.Column="0"
                         Width="38"
                         Height="38"
                         CornerRadius="10"
@@ -43,13 +42,18 @@
                           HorizontalAlignment="Center"
                           VerticalAlignment="Center" />
                 </Border>
-                <TextBlock Style="{StaticResource StyleTitre}"
+                <TextBlock Grid.Column="1" Style="{StaticResource StyleCorps}"
+                           FontWeight="SemiBold"
+                           MaxHeight="40"
+                           Margin="12,0,0,0"
+                           ToolTip="{Binding NomPressing}"
                            Foreground="{StaticResource BrosseTexteSurPrimaire}"
                            VerticalAlignment="Center"
                            TextTrimming="CharacterEllipsis"
-                           TextWrapping="NoWrap"
+                           TextWrapping="Wrap"
+                           MaxWidth="145"
                            Text="{Binding NomPressing}" />
-            </StackPanel>
+            </Grid>
 
             <!-- Liste des 11 écrans de navigation -->
             <ScrollViewer Grid.Row="1"

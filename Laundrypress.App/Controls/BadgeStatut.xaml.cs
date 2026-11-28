@@ -26,9 +26,14 @@ public partial class BadgeStatut : UserControl
             typeof(BadgeStatut),
             new PropertyMetadata(false, OnProprieteChangee));
 
+    public static readonly DependencyProperty AfficherStatutProperty = DependencyProperty.Register(
+        nameof(AfficherStatut), typeof(bool), typeof(BadgeStatut), new PropertyMetadata(true, OnProprieteChangee));
+
     public BadgeStatut()
     {
         InitializeComponent();
+        Loaded += (_, _) => MettreAJourAnimationRetard();
+        Unloaded += (_, _) => ArreterAnimationRetard();
         MettreAJourVisuel();
     }
 
@@ -43,6 +48,8 @@ public partial class BadgeStatut : UserControl
         get => (bool)GetValue(EstEnRetardProperty);
         set => SetValue(EstEnRetardProperty, value);
     }
+
+    public bool AfficherStatut { get => (bool)GetValue(AfficherStatutProperty); set => SetValue(AfficherStatutProperty, value); }
 
     private static void OnProprieteChangee(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
@@ -61,5 +68,26 @@ public partial class BadgeStatut : UserControl
         TexteStatut.Text = Statut.Libelle();
 
         PastilleRetard.Visibility = EstEnRetard ? Visibility.Visible : Visibility.Collapsed;
+        PastilleStatut.Visibility = AfficherStatut ? Visibility.Visible : Visibility.Collapsed;
+        MettreAJourAnimationRetard();
+    }
+
+    private void MettreAJourAnimationRetard()
+    {
+        if (IsLoaded && EstEnRetard)
+            Animations.Pulse(PastilleRetard);
+        else
+            ArreterAnimationRetard();
+    }
+
+    private void ArreterAnimationRetard()
+    {
+        if (PastilleRetard?.RenderTransform is ScaleTransform scale)
+        {
+            scale.BeginAnimation(ScaleTransform.ScaleXProperty, null);
+            scale.BeginAnimation(ScaleTransform.ScaleYProperty, null);
+            scale.ScaleX = 1;
+            scale.ScaleY = 1;
+        }
     }
 }

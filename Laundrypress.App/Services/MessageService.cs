@@ -9,6 +9,21 @@ namespace Laundrypress.App.Services;
 /// </summary>
 public static class MessageService
 {
+    /// <summary>Demande un texte dans un dialogue conforme au thème de l'application.</summary>
+    public static string? DemanderTexte(string question, string titre = "Saisie", bool obligatoire = false,
+        string? indication = null, bool plusieursLignes = false)
+    {
+        var dispatcher = Application.Current?.Dispatcher;
+        if (dispatcher is not null && !dispatcher.CheckAccess())
+            return dispatcher.Invoke(() => DemanderTexte(question, titre, obligatoire, indication, plusieursLignes));
+        var principale = Application.Current?.MainWindow;
+        var fenetre = new SaisieTexteWindow(question, titre, obligatoire, indication, plusieursLignes);
+        if (principale is { IsVisible: true } && principale != fenetre)
+        { fenetre.Owner = principale; fenetre.WindowStartupLocation = WindowStartupLocation.CenterOwner; }
+        else fenetre.WindowStartupLocation = WindowStartupLocation.CenterScreen;
+        return fenetre.ShowDialog() == true ? fenetre.TexteValide : null;
+    }
+
     /// <summary>
     /// Affiche un message d'information modal.
     /// </summary>

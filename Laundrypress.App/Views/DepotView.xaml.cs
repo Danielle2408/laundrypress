@@ -8,9 +8,12 @@ namespace Laundrypress.App.Views;
 /// </summary>
 public partial class DepotView : UserControl
 {
+    public object? ParametreInitial { get; }
+
     public DepotView()
     {
         InitializeComponent();
+        ParametreInitial = ParametreNavigation.Consommer<object>();
         Loaded += (_, _) => Animations.FadeIn(ConteneurPrincipal);
     }
 }

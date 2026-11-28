@@ -53,8 +53,11 @@ public static class NavigationService
     /// Affiche l'écran demandé avec une transition de 300 ms (fondu + glissement de 20 px).
     /// Un nom inconnu affiche un message d'erreur sans faire planter l'application.
     /// </summary>
-    public static void Naviguer(string nomEcran)
+    public static void Naviguer(string nomEcran, object? parametre = null)
     {
+        // Une navigation sans paramètre ou refusée ne doit jamais laisser fuiter
+        // la valeur de l'écran précédent vers le suivant.
+        ParametreNavigation.Effacer();
         if (string.IsNullOrWhiteSpace(nomEcran) || !_fabriques.TryGetValue(nomEcran, out var fabrique))
         {
             Journal.Erreur($"Tentative de navigation vers un écran inconnu : '{nomEcran}'");
@@ -78,6 +81,9 @@ public static class NavigationService
         // Si l'utilisateur clique rapidement sur plusieurs menus, on stoppe
         // proprement la transition précédente pour éviter toute vue semi-transparente.
         ArreterTransitionEnCours();
+
+        if (parametre is not null)
+            ParametreNavigation.Deposer(parametre);
 
         var nouvelleVue = fabrique();
         var translation = new TranslateTransform(20, 0);

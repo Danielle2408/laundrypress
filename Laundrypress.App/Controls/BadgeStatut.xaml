@@ -1,6 +1,7 @@
 <UserControl x:Class="Laundrypress.App.Controls.BadgeStatut"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Name="Racine">
     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
         <!-- Pastille principale du statut -->
         <Border x:Name="PastilleStatut"

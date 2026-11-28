@@ -8,9 +8,12 @@ namespace Laundrypress.App.Views;
 /// </summary>
 public partial class RetraitView : UserControl
 {
+    public string? NumeroTicketInitial { get; }
+
     public RetraitView()
     {
         InitializeComponent();
+        NumeroTicketInitial = ParametreNavigation.Consommer<string>();
         Loaded += (_, _) => Animations.FadeIn(ConteneurPrincipal);
     }
 }

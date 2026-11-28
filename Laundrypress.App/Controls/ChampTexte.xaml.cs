@@ -53,11 +53,17 @@ public partial class ChampTexte : UserControl
             typeof(ChampTexte),
             new PropertyMetadata(false));
 
+    public static readonly DependencyProperty PlusieursLignesProperty = DependencyProperty.Register(
+        nameof(PlusieursLignes), typeof(bool), typeof(ChampTexte), new PropertyMetadata(false, OnModeLignesChange));
+
     public ChampTexte()
     {
         InitializeComponent();
+        ZoneSaisie.TextChanged += (_, _) => TexteModifie?.Invoke(this, EventArgs.Empty);
         MettreAJourVisibilites();
     }
+
+    public event EventHandler? TexteModifie;
 
     /// <summary>
     /// Donne le focus clavier directement au champ de saisie interne.
@@ -103,6 +109,8 @@ public partial class ChampTexte : UserControl
         set => SetValue(EstLectureSeuleProperty, value);
     }
 
+    public bool PlusieursLignes { get => (bool)GetValue(PlusieursLignesProperty); set => SetValue(PlusieursLignesProperty, value); }
+
     private static void OnVisibiliteChangee(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
         if (d is ChampTexte champ)
@@ -116,6 +124,14 @@ public partial class ChampTexte : UserControl
             champ.AUneErreur = !string.IsNullOrWhiteSpace(champ.MessageErreur);
             champ.MettreAJourVisibilites();
         }
+    }
+
+    private static void OnModeLignesChange(DependencyObject d, DependencyPropertyChangedEventArgs e)
+    {
+        if (d is not ChampTexte champ || champ.ZoneSaisie is null) return;
+        var plusieursLignes = (bool)e.NewValue;
+        champ.ZoneSaisie.TextWrapping = plusieursLignes ? TextWrapping.Wrap : TextWrapping.NoWrap;
+        champ.ZoneSaisie.VerticalScrollBarVisibility = plusieursLignes ? ScrollBarVisibility.Auto : ScrollBarVisibility.Disabled;
     }
 
     private void MettreAJourVisibilites()
