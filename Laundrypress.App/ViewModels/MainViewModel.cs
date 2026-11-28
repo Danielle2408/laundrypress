@@ -12,10 +12,13 @@ namespace Laundrypress.App.ViewModels;
 /// </summary>
 public class MainViewModel : ViewModelBase, IDisposable
 {
+    private readonly IParametresService _parametresService;
     private bool _estOccupe;
 
-    public MainViewModel()
+    public MainViewModel(IParametresService? parametresService = null)
     {
+        _parametresService = parametresService ?? App.Parametres;
+
         EntreesMenu = new ObservableCollection<EntreeMenu>();
         ChargerEntreesMenu();
 
@@ -30,6 +33,7 @@ public class MainViewModel : ViewModelBase, IDisposable
 
         NavigationService.EcranChange += OnEcranChange;
         Session.Changee += OnSessionChangee;
+        _parametresService.ParametresChanges += OnParametresChanges;
     }
 
     public event EventHandler? DeconnexionDemandee;
@@ -39,6 +43,12 @@ public class MainViewModel : ViewModelBase, IDisposable
     public RelayCommand NaviguerCommand { get; }
 
     public RelayCommand DeconnecterCommand { get; }
+
+    /// <summary>
+    /// Nom commercial du pressing utilisé pour le titre de la fenêtre et le logo latéral.
+    /// Mis à jour immédiatement à chaque modification des paramètres.
+    /// </summary>
+    public string NomPressing => _parametresService.Courants.NomPressing;
 
     public string UtilisateurAffiche =>
         Session.EstConnecte ? Session.UtilisateurCourant!.Nom : "Non connecté";
@@ -56,6 +66,19 @@ public class MainViewModel : ViewModelBase, IDisposable
     {
         NavigationService.EcranChange -= OnEcranChange;
         Session.Changee -= OnSessionChangee;
+        _parametresService.ParametresChanges -= OnParametresChanges;
+    }
+
+    private void OnParametresChanges(object? sender, EventArgs e)
+    {
+        var dispatcher = Application.Current?.Dispatcher;
+        if (dispatcher is not null && !dispatcher.CheckAccess())
+        {
+            dispatcher.Invoke(() => OnPropertyChanged(nameof(NomPressing)));
+            return;
+        }
+
+        OnPropertyChanged(nameof(NomPressing));
     }
 
     private void OnEcranChange(object? sender, string nomEcran)

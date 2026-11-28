@@ -8,29 +8,241 @@
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <Grid Grid.Row="0" Margin="0,0,0,24">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
-            </Grid.ColumnDefinitions>
+        <!-- En-tête de page -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,24">
+            <TextBlock Style="{StaticResource StyleTitre}" Text="Paramètres" />
+            <TextBlock Style="{StaticResource StyleLegende}"
+                       Margin="0,4,0,0"
+                       Text="Identité du pressing, règles métier, connexion serveur et sauvegarde" />
+        </StackPanel>
 
-            <StackPanel Grid.Column="0" VerticalAlignment="Center">
-                <TextBlock Style="{StaticResource StyleTitre}" Text="Paramètres" />
-                <TextBlock Style="{StaticResource StyleLegende}"
-                           Margin="0,4,0,0"
-                           Text="Identité du pressing, règles métier et connexion serveur" />
+        <!-- Contenu défilable à deux colonnes + bouton galerie discret en bas -->
+        <ScrollViewer Grid.Row="1"
+                      VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Margin="0,0,0,16">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="16" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="16" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <!-- ==================== CARTE IDENTITÉ ==================== -->
+                    <Border Grid.Row="0" Grid.Column="0" Style="{StaticResource StyleCarte}">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource StyleCorps}"
+                                       FontWeight="SemiBold"
+                                       Margin="0,0,0,16"
+                                       Text="Informations du pressing" />
+
+                            <controls:ChampTexte Libelle="Nom du pressing"
+                                                 Texte="{Binding NomPressing}"
+                                                 Placeholder="ex. Mon Pressing"
+                                                 MessageErreur="{Binding ErreurNomPressing}"
+                                                 Margin="0,0,0,12" />
+
+                            <controls:ChampTexte Libelle="Adresse"
+                                                 Texte="{Binding Adresse}"
+                                                 Placeholder="Ville, pays"
+                                                 MessageErreur="{Binding ErreurAdresse}"
+                                                 Margin="0,0,0,12" />
+
+                            <controls:ChampTexte Libelle="Téléphone"
+                                                 Texte="{Binding Telephone}"
+                                                 Placeholder="+237 600 000 000"
+                                                 MessageErreur="{Binding ErreurTelephone}"
+                                                 Margin="0,0,0,12" />
+
+                            <controls:ChampTexte Libelle="Devise"
+                                                 Texte="{Binding Devise}"
+                                                 Placeholder="FCFA"
+                                                 MessageErreur="{Binding ErreurDevise}"
+                                                 Margin="0,0,0,20" />
+
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                <Button Style="{StaticResource BoutonSecondaire}"
+                                        Content="Annuler"
+                                        Command="{Binding AnnulerIdentiteCommand}"
+                                        Margin="0,0,8,0" />
+                                <Button Style="{StaticResource BoutonPrimaire}"
+                                        Content="Enregistrer"
+                                        Command="{Binding EnregistrerIdentiteCommand}" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- ==================== CARTE RÈGLES ==================== -->
+                    <Border Grid.Row="0" Grid.Column="2" Style="{StaticResource StyleCarte}">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource StyleCorps}"
+                                       FontWeight="SemiBold"
+                                       Margin="0,0,0,16"
+                                       Text="Règles" />
+
+                            <controls:ChampTexte Libelle="Délai standard (jours)"
+                                                 Texte="{Binding DelaiStandardTexte}"
+                                                 Placeholder="3"
+                                                 MessageErreur="{Binding ErreurDelaiStandard}"
+                                                 Margin="0,0,0,12" />
+
+                            <controls:ChampTexte Libelle="Délai d'une commande urgente (jours)"
+                                                 Texte="{Binding DelaiUrgenceTexte}"
+                                                 Placeholder="1"
+                                                 MessageErreur="{Binding ErreurDelaiUrgence}"
+                                                 Margin="0,0,0,12" />
+
+                            <controls:ChampTexte Libelle="Supplément d'urgence (%)"
+                                                 Texte="{Binding SupplementUrgenceTexte}"
+                                                 Placeholder="30"
+                                                 MessageErreur="{Binding ErreurSupplementUrgence}"
+                                                 Margin="0,0,0,12" />
+
+                            <controls:ChampTexte Libelle="Points nécessaires pour une remise (points)"
+                                                 Texte="{Binding SeuilPointsTexte}"
+                                                 Placeholder="50"
+                                                 MessageErreur="{Binding ErreurSeuilPoints}"
+                                                 Margin="0,0,0,12" />
+
+                            <controls:ChampTexte Libelle="Remise de fidélité (%)"
+                                                 Texte="{Binding RemiseFideliteTexte}"
+                                                 Placeholder="10"
+                                                 MessageErreur="{Binding ErreurRemiseFidelite}"
+                                                 Margin="0,0,0,12" />
+
+                            <controls:ChampTexte Libelle="Jours avant « linge abandonné » (jours)"
+                                                 Texte="{Binding JoursAbandonTexte}"
+                                                 Placeholder="30"
+                                                 MessageErreur="{Binding ErreurJoursAbandon}"
+                                                 Margin="0,0,0,20" />
+
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                <Button Style="{StaticResource BoutonSecondaire}"
+                                        Content="Annuler"
+                                        Command="{Binding AnnulerReglesCommand}"
+                                        Margin="0,0,8,0" />
+                                <Button Style="{StaticResource BoutonPrimaire}"
+                                        Content="Enregistrer"
+                                        Command="{Binding EnregistrerReglesCommand}" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- ==================== CARTE SERVEUR ==================== -->
+                    <Border Grid.Row="2" Grid.Column="0" Style="{StaticResource StyleCarte}">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource StyleCorps}"
+                                       FontWeight="SemiBold"
+                                       Margin="0,0,0,16"
+                                       Text="Serveur" />
+
+                            <!-- Hôte, port et base en lecture seule (jamais le mot de passe) -->
+                            <Grid Margin="0,0,0,12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="8" />
+                                    <ColumnDefinition Width="88" />
+                                </Grid.ColumnDefinitions>
+                                <controls:ChampTexte Grid.Column="0"
+                                                     Libelle="Hôte"
+                                                     Texte="{Binding HoteAffiche}"
+                                                     EstLectureSeule="True" />
+                                <controls:ChampTexte Grid.Column="2"
+                                                     Libelle="Port"
+                                                     Texte="{Binding PortAffiche}"
+                                                     EstLectureSeule="True" />
+                            </Grid>
+
+                            <controls:ChampTexte Libelle="Base de données"
+                                                 Texte="{Binding BaseAffichee}"
+                                                 EstLectureSeule="True"
+                                                 Margin="0,0,0,16" />
+
+                            <!-- Pastille verte "Connecté" / rouge "Injoignable" -->
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                                <Ellipse Width="10" Height="10"
+                                         VerticalAlignment="Center"
+                                         Margin="0,0,8,0">
+                                    <Ellipse.Style>
+                                        <Style TargetType="Ellipse">
+                                            <Setter Property="Fill" Value="{StaticResource BrosseDanger}" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding ServeurConnecte}" Value="True">
+                                                    <Setter Property="Fill" Value="{StaticResource BrosseSucces}" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Ellipse.Style>
+                                </Ellipse>
+                                <TextBlock Style="{StaticResource StyleCorps}"
+                                           VerticalAlignment="Center"
+                                           Text="{Binding StatutServeur}" />
+                            </StackPanel>
+
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                <Button Style="{StaticResource BoutonSecondaire}"
+                                        Content="Tester la connexion"
+                                        Command="{Binding TesterConnexionCommand}"
+                                        Margin="0,0,8,0" />
+                                <Button Style="{StaticResource BoutonPrimaire}"
+                                        Content="Configurer le serveur"
+                                        Command="{Binding ConfigurerServeurCommand}" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- ==================== CARTE SAUVEGARDE ==================== -->
+                    <Border Grid.Row="2" Grid.Column="2" Style="{StaticResource StyleCarte}">
+                        <Grid>
+                            <StackPanel VerticalAlignment="Stretch">
+                                <TextBlock Style="{StaticResource StyleCorps}"
+                                           FontWeight="SemiBold"
+                                           Margin="0,0,0,8"
+                                           Text="Sauvegarde" />
+
+                                <TextBlock Style="{StaticResource StyleLegende}"
+                                           Margin="0,0,0,20"
+                                           Text="Exporte la base de données complète dans un fichier .backup restaurable avec pg_restore." />
+
+                                <!-- Icône décorative avec pastille -->
+                                <Border Width="56" Height="56"
+                                        CornerRadius="28"
+                                        Background="{StaticResource BrossePrimaireClair}"
+                                        HorizontalAlignment="Center"
+                                        Margin="0,0,0,20">
+                                    <Path Style="{StaticResource StyleIconeTrait}"
+                                          Data="{StaticResource IconeSauvegarde}"
+                                          Width="24" Height="24"
+                                          Stroke="{StaticResource BrossePrimaire}"
+                                          HorizontalAlignment="Center"
+                                          VerticalAlignment="Center" />
+                                </Border>
+
+                                <Button Style="{StaticResource BoutonPrimaire}"
+                                        HorizontalAlignment="Stretch"
+                                        Content="Sauvegarder la base"
+                                        Command="{Binding SauvegarderCommand}" />
+                            </StackPanel>
+
+                            <!-- Voile d'attente recouvrant uniquement la carte pendant pg_dump -->
+                            <controls:IndicateurChargement EstActif="{Binding SauvegardeEnCours}"
+                                                           Message="Sauvegarde en cours…" />
+                        </Grid>
+                    </Border>
+                </Grid>
+
+                <!-- Bouton de la vue provisoire conservé discrètement en bas de la page -->
+                <Button Style="{StaticResource BoutonLien}"
+                        HorizontalAlignment="Right"
+                        Margin="0,16,0,0"
+                        Content="Galerie des composants (développement)"
+                        Command="{Binding OuvrirGalerieCommand}" />
             </StackPanel>
-
-            <Button Grid.Column="1"
-                    Style="{StaticResource BoutonSecondaire}"
-                    VerticalAlignment="Center"
-                    Content="Galerie des composants (développement)"
-                    Command="{Binding OuvrirGalerieCommand}" />
-        </Grid>
-
-        <controls:EtatVide Grid.Row="1"
-                           Icone="{StaticResource IconeParametres}"
-                           Titre="Configuration du pressing"
-                           Message="Cet écran sera construit dans une prochaine étape pour régler les coordonnées, délais, suppléments d'urgence et connexion PostgreSQL." />
+        </ScrollViewer>
     </Grid>
 </UserControl>

@@ -5,7 +5,8 @@ using Laundrypress.App.ViewModels;
 namespace Laundrypress.App.Views;
 
 /// <summary>
-/// Vue provisoire des paramètres du pressing.
+/// Écran Paramètres du pressing (M12).
+/// Le code-behind se limite aux animations visuelles au chargement.
 /// </summary>
 public partial class ParametresView : UserControl
 {
@@ -13,6 +14,10 @@ public partial class ParametresView : UserControl
     {
         InitializeComponent();
         DataContext = new ParametresViewModel();
-        Loaded += (_, _) => Animations.FadeIn(ConteneurPrincipal);
+        Loaded += (_, _) =>
+        {
+            Animations.FadeIn(ConteneurPrincipal);
+            Animations.SlideIn(ConteneurPrincipal, 16, 300);
+        };
     }
 }

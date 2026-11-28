@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:controls="clr-namespace:Laundrypress.App.Controls"
         xmlns:helpers="clr-namespace:Laundrypress.App.Helpers"
-        Title="Laundrypress"
+        Title="{Binding NomPressing}"
         Width="1280"
         Height="780"
         MinWidth="1100"
@@ -46,7 +46,9 @@
                 <TextBlock Style="{StaticResource StyleTitre}"
                            Foreground="{StaticResource BrosseTexteSurPrimaire}"
                            VerticalAlignment="Center"
-                           Text="Laundrypress" />
+                           TextTrimming="CharacterEllipsis"
+                           TextWrapping="NoWrap"
+                           Text="{Binding NomPressing}" />
             </StackPanel>
 
             <!-- Liste des 11 écrans de navigation -->

@@ -28,6 +28,12 @@ public partial class App : Application
     /// </summary>
     public static AuthService Auth { get; } = new AuthService(new UtilisateurRepository(Connexions));
 
+    /// <summary>
+    /// Service centralisé des paramètres du pressing (chargés depuis la base).
+    /// </summary>
+    public static IParametresService Parametres { get; } =
+        new ParametresService(new ParametreRepository(Connexions), Auth);
+
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
@@ -97,6 +103,10 @@ public partial class App : Application
 
             break;
         }
+
+        // Charge les paramètres métier depuis la base avant d'ouvrir la fenêtre principale
+        // afin que le nom du pressing, la devise et les règles soient immédiatement disponibles.
+        Task.Run(() => Parametres.RechargerAsync()).GetAwaiter().GetResult();
 
         var fenetrePrincipale = new Views.MainWindow();
         MainWindow = fenetrePrincipale;
