@@ -1,117 +1,157 @@
 using System.IO;
+using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 
 namespace Laundrypress.App.Helpers;
 
-/// <summary>
-/// Fonctions pures pour la gestion des images des articles déposés.
-/// Pas de dépendances WPF au moment du chargement ; uniquement instanciées à l'usage.
-/// </summary>
+/// <summary>Valide, réduit et réencode les photos avant leur enregistrement dans la base.</summary>
 public static class ImageHelper
 {
-    // Largeur maximale stockée en base : au-delà, l'image est redimensionnée
-    // pour limiter le volume des données (environ 50-80 Ko par photo).
-    private const int LargeurMaxPx = 800;
-    private const int HauteurMaxPx = 800;
+    private const long TailleMaxOctets = 25L * 1024 * 1024;
 
-    // Qualité JPEG choisie pour limiter la taille sans perdre en lisibilité
-    private const int QualiteJpeg = 82;
-
-    /// <summary>
-    /// Redimensionne un tableau d'octets représentant une image (JPEG, PNG, BMP…)
-    /// pour que ni la largeur ni la hauteur ne dépassent 800 px,
-    /// puis réencode en JPEG avec un niveau de qualité de 82.
-    /// Le ratio d'aspect original est préservé.
-    /// Renvoie <c>null</c> si le tableau est vide ou ne contient pas une image valide.
-    /// </summary>
-    public static byte[]? Redimensionner(byte[]? donnees)
+    public static (int Largeur, int Hauteur) CalculerDimensions(int largeur, int hauteur, int largeurMax = 800)
     {
-        if (donnees is null || donnees.Length == 0)
-            return null;
+        if (largeur <= 0) throw new ArgumentException("La largeur doit être positive.", nameof(largeur));
+        if (hauteur <= 0) throw new ArgumentException("La hauteur doit être positive.", nameof(hauteur));
+        if (largeurMax <= 0) throw new ArgumentException("La largeur maximale doit être positive.", nameof(largeurMax));
+        if (largeur <= largeurMax) return (largeur, hauteur);
+        var hauteurReduite = Math.Max(1, (int)Math.Round((double)hauteur * largeurMax / largeur, MidpointRounding.AwayFromZero));
+        return (largeurMax, hauteurReduite);
+    }
+
+    public static bool ExtensionAcceptee(string cheminOuExtension)
+    {
+        if (string.IsNullOrWhiteSpace(cheminOuExtension)) return false;
+        var extension = cheminOuExtension.StartsWith('.') && !cheminOuExtension.Contains('/') && !cheminOuExtension.Contains('\\')
+            ? cheminOuExtension
+            : Path.GetExtension(cheminOuExtension);
+        return extension.Equals(".jpg", StringComparison.OrdinalIgnoreCase)
+            || extension.Equals(".jpeg", StringComparison.OrdinalIgnoreCase)
+            || extension.Equals(".png", StringComparison.OrdinalIgnoreCase)
+            || extension.Equals(".bmp", StringComparison.OrdinalIgnoreCase)
+            || extension.Equals(".gif", StringComparison.OrdinalIgnoreCase);
+    }
+
+    public static byte[] Redimensionner(byte[] source, int largeurMax = 800, int qualite = 80)
+    {
+        if (source is null || source.Length == 0) throw new ImageInvalideException();
+        if (largeurMax <= 0) throw new ArgumentOutOfRangeException(nameof(largeurMax));
+        qualite = Math.Clamp(qualite, 1, 100);
 
         try
         {
-            using var entree = new MemoryStream(donnees);
-
-            var source = new BitmapImage();
-            source.BeginInit();
-            source.CacheOption  = BitmapCacheOption.OnLoad;
-            source.StreamSource = entree;
-            source.EndInit();
-            source.Freeze();
-
-            // Si l'image est déjà dans les limites, réencode quand même en JPEG
-            // pour harmoniser le format de stockage.
-            var facteur = Math.Min(
-                (double)LargeurMaxPx / source.PixelWidth,
-                (double)HauteurMaxPx / source.PixelHeight);
-
-            BitmapSource imageFinalee;
-
-            if (facteur >= 1.0)
+            var orientation = 1;
+            int largeurOrigine;
+            int hauteurOrigine;
+            using (var metadataStream = new MemoryStream(source, writable: false))
             {
-                // Pas de redimensionnement nécessaire
-                imageFinalee = source;
+                var decoder = BitmapDecoder.Create(metadataStream, BitmapCreateOptions.DelayCreation, BitmapCacheOption.None);
+                var frame = decoder.Frames[0];
+                largeurOrigine = frame.PixelWidth;
+                hauteurOrigine = frame.PixelHeight;
+                try
+                {
+                    if (frame.Metadata is BitmapMetadata metadata && metadata.ContainsQuery("/app1/ifd/{ushort=274}"))
+                        orientation = Convert.ToInt32(metadata.GetQuery("/app1/ifd/{ushort=274}"));
+                }
+                catch
+                {
+                    // Les métadonnées EXIF sont facultatives ; une photo lisible reste exploitable si elles sont abîmées.
+                    orientation = 1;
+                }
             }
-            else
+
+            var orientationEchangeAxes = orientation is 5 or 6 or 7 or 8;
+            var largeurDecode = largeurOrigine;
+            if (orientationEchangeAxes && hauteurOrigine > largeurMax)
+                largeurDecode = Math.Min(largeurOrigine, Math.Max(1, (int)Math.Ceiling((double)largeurMax * largeurOrigine / hauteurOrigine)));
+            else if (!orientationEchangeAxes && largeurOrigine > largeurMax)
+                largeurDecode = largeurMax;
+
+            BitmapSource image;
+            using (var imageStream = new MemoryStream(source, writable: false))
             {
-                var nouvelleLargeur  = (int)(source.PixelWidth  * facteur);
-                var nouvelleHauteur  = (int)(source.PixelHeight * facteur);
-
-                var transformee = new TransformedBitmap(
-                    source,
-                    new ScaleTransform(facteur, facteur));
-                transformee.Freeze();
-
-                // WriteableBitmap copie pour « détacher » de TransformedBitmap
-                // et éviter un objet Freezable non-freezable en background thread.
-                var wb = new WriteableBitmap(transformee);
-                wb.Freeze();
-                imageFinalee = wb;
+                var bitmap = new BitmapImage();
+                bitmap.BeginInit();
+                bitmap.CacheOption = BitmapCacheOption.OnLoad;
+                bitmap.DecodePixelWidth = largeurDecode;
+                bitmap.StreamSource = imageStream;
+                bitmap.EndInit();
+                bitmap.Freeze();
+                image = AppliquerOrientation(bitmap, orientation);
             }
+
+            var dimensions = CalculerDimensions(image.PixelWidth, image.PixelHeight, largeurMax);
+            var visuel = new DrawingVisual();
+            using (var dessin = visuel.RenderOpen())
+            {
+                // Le remplissage blanc préserve l'apparence des PNG transparents après encodage JPEG.
+                dessin.DrawRectangle(Brushes.White, null, new Rect(0, 0, dimensions.Largeur, dimensions.Hauteur));
+                dessin.DrawImage(image, new Rect(0, 0, dimensions.Largeur, dimensions.Hauteur));
+            }
+
+            var rendu = new RenderTargetBitmap(dimensions.Largeur, dimensions.Hauteur, 96, 96, PixelFormats.Pbgra32);
+            rendu.Render(visuel);
+            rendu.Freeze();
 
             using var sortie = new MemoryStream();
-            var encodeur = new JpegBitmapEncoder
-            {
-                QualityLevel = QualiteJpeg
-            };
-            encodeur.Frames.Add(BitmapFrame.Create(imageFinalee));
+            var encodeur = new JpegBitmapEncoder { QualityLevel = qualite };
+            encodeur.Frames.Add(BitmapFrame.Create(rendu));
             encodeur.Save(sortie);
-
             return sortie.ToArray();
         }
+        catch (ImageInvalideException) { throw; }
         catch (Exception ex)
         {
-            Journal.Erreur("Échec du redimensionnement de l'image", ex);
-            return null;
+            throw new ImageInvalideException(ex);
         }
     }
 
-    /// <summary>
-    /// Convertit un tableau d'octets en <see cref="BitmapImage"/> prêt à être
-    /// utilisé comme source d'une Image WPF.
-    /// Renvoie <c>null</c> si les données sont vides ou invalides.
-    /// </summary>
+    public static async Task<byte[]> RedimensionnerFichierAsync(string chemin)
+    {
+        if (!ExtensionAcceptee(chemin)) throw new InvalidDataException("Format d'image non pris en charge");
+        var information = new FileInfo(chemin);
+        if (information.Length > TailleMaxOctets) throw new InvalidDataException("Fichier trop volumineux (25 Mo maximum)");
+        var source = await File.ReadAllBytesAsync(chemin).ConfigureAwait(false);
+        return await ThreadSta.ExecuterEnSta(() => Redimensionner(source)).ConfigureAwait(false);
+    }
+
     public static BitmapImage? VersBitmapImage(byte[]? donnees)
     {
-        if (donnees is null || donnees.Length == 0)
-            return null;
-
+        if (donnees is null || donnees.Length == 0) return null;
         try
         {
+            using var flux = new MemoryStream(donnees, writable: false);
             var image = new BitmapImage();
-            image.BeginInit();
-            image.CacheOption  = BitmapCacheOption.OnLoad;
-            image.StreamSource = new MemoryStream(donnees);
-            image.EndInit();
-            image.Freeze();
+            image.BeginInit(); image.CacheOption = BitmapCacheOption.OnLoad; image.StreamSource = flux;
+            image.EndInit(); image.Freeze();
             return image;
         }
-        catch (Exception ex)
+        catch (Exception ex) { Journal.Erreur("Impossible de décoder l'image", ex); return null; }
+    }
+
+    private static BitmapSource AppliquerOrientation(BitmapSource source, int orientation)
+    {
+        if (orientation is < 2 or > 8) return source;
+        Transform transformation = orientation switch
         {
-            Journal.Erreur("Impossible de décoder l'image", ex);
-            return null;
-        }
+            2 => new ScaleTransform(-1, 1),
+            3 => new RotateTransform(180),
+            4 => new ScaleTransform(1, -1),
+            5 => CreerTransformGroup(new RotateTransform(90), new ScaleTransform(-1, 1)),
+            6 => new RotateTransform(90),
+            7 => CreerTransformGroup(new RotateTransform(90), new ScaleTransform(1, -1)),
+            8 => new RotateTransform(270),
+            _ => Transform.Identity
+        };
+        var resultat = new TransformedBitmap(source, transformation);
+        resultat.Freeze();
+        return resultat;
+    }
+
+    private static TransformGroup CreerTransformGroup(Transform premier, Transform second)
+    {
+        var groupe = new TransformGroup(); groupe.Children.Add(premier); groupe.Children.Add(second); groupe.Freeze(); return groupe;
     }
 }

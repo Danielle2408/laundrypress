@@ -8,6 +8,7 @@ public class NouvelleCommande
     public int ClientId { get; set; }
     public bool Urgent { get; set; }
     public decimal RemisePourcent { get; set; }
+    public bool UtiliserPointsFidelite { get; set; }
     public string? Remarque { get; set; }
 
     /// <summary>

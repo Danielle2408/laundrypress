@@ -10,7 +10,7 @@ namespace Laundrypress.App.Services;
 /// Lit SeuilPointsRemise et RemiseFidelitePourcent directement depuis IParametresService
 /// à chaque appel pour répercuter sans redémarrage les modifications faites dans Paramètres.
 /// </summary>
-public class FideliteService
+public class FideliteService : IFideliteService
 {
     private const decimal TrancheParPointFcfa = 1000m;
     private const string MessageBaseInjoignable = "Base de données injoignable. Vérifiez la connexion au serveur.";

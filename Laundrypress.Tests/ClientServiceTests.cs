@@ -328,6 +328,29 @@ public class ClientServiceTests
         Assert.Empty(_depot.Clients);
     }
 
+    [Theory]
+    [InlineData("677 12 34 56")]
+    [InlineData("00237 677-12-34-56")]
+    public async Task ObtenirParTelephoneAsync_NormaliseEtRetourneLeClient(string telephone)
+    {
+        var service = CreerService();
+        var client = service.Ajouter(new Client { Nom = "Awa Mbarga", Telephone = "+237677123456" }).Client!;
+
+        var resultat = await service.ObtenirParTelephoneAsync(telephone);
+
+        Assert.NotNull(resultat);
+        Assert.Equal(client.Id, resultat.Id);
+    }
+
+    [Fact]
+    public async Task ObtenirParTelephoneAsync_NumeroInconnuOuInvalide_RetourneNull()
+    {
+        var service = CreerService();
+        Assert.Null(await service.ObtenirParTelephoneAsync("699 00 11 22"));
+        Assert.Null(await service.ObtenirParTelephoneAsync("abc"));
+        Assert.Null(await service.ObtenirParTelephoneAsync(""));
+    }
+
     // ==================== ERREUR BASE INJOIGNABLE ====================
 
     [Fact]

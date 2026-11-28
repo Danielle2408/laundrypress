@@ -26,6 +26,8 @@ public class CommandeServiceTests
         public int CollisionsTicketRestantes { get; set; }
         public bool InsererDoublonPendantCollision { get; set; }
         public bool ForcerEchecChangementStatut { get; set; }
+        public List<string>? JournalAppels { get; set; }
+        public DbTransaction? DerniereTransactionCreation { get; private set; }
 
         public int NombreAppelsChangerStatut { get; private set; }
         public (int CommandeId, StatutCommande Ancien, StatutCommande Nouveau, int UtilisateurId, string? Commentaire, DateTime? DateRetrait)? DernierChangementStatut { get; private set; }
@@ -40,6 +42,8 @@ public class CommandeServiceTests
             int utilisateurId,
             DbTransaction? transaction = null)
         {
+            JournalAppels?.Add("Creer");
+            DerniereTransactionCreation = transaction;
             if (ExceptionSimulee is not null) throw ExceptionSimulee;
 
             if (CollisionsTicketRestantes > 0)
@@ -109,6 +113,16 @@ public class CommandeServiceTests
                 UtilisateurId = utilisateurId,
                 Commentaire = null
             });
+
+            if (transaction is TransactionFactice transactionFactice)
+            {
+                transactionFactice.AnnulerEcriture = () =>
+                {
+                    Commandes.RemoveAll(c => c.Id == copie.Id);
+                    Lignes.RemoveAll(l => l.CommandeId == copie.Id);
+                    Historiques.RemoveAll(h => h.CommandeId == copie.Id);
+                };
+            }
 
             return copie.Id;
         }
@@ -323,6 +337,66 @@ public class CommandeServiceTests
         public Utilisateur? UtilisateurCourant { get; set; }
     }
 
+    private sealed class TransactionFactice : DbTransaction
+    {
+        public Action? AnnulerEcriture { get; set; }
+        public override IsolationLevel IsolationLevel => IsolationLevel.ReadCommitted;
+        protected override DbConnection? DbConnection => null;
+        public override void Commit() { }
+        public override void Rollback() => AnnulerEcriture?.Invoke();
+    }
+
+    private sealed class UniteFactice : IUniteDeTravail
+    {
+        private readonly List<string> _journal;
+        private bool _terminee;
+        public UniteFactice(List<string> journal) { _journal = journal; Transaction = new TransactionFactice(); }
+        public DbTransaction? Transaction { get; }
+        public Task CommitAsync() { _journal.Add("Commit"); _terminee = true; return Task.CompletedTask; }
+        public Task RollbackAsync()
+        {
+            if (!_terminee) { _journal.Add("Rollback"); Transaction?.Rollback(); }
+            _terminee = true; return Task.CompletedTask;
+        }
+        public ValueTask DisposeAsync()
+        {
+            if (!_terminee) { _journal.Add("Rollback"); Transaction?.Rollback(); }
+            _journal.Add("Dispose"); _terminee = true;
+            return ValueTask.CompletedTask;
+        }
+    }
+
+    private sealed class FabriqueUnitesFactice : IFabriqueUniteDeTravail
+    {
+        public List<string> JournalAppels { get; } = [];
+        public int NombreDemarrages { get; private set; }
+        public Task<IUniteDeTravail> DemarrerAsync()
+        {
+            JournalAppels.Add("Demarrer"); NombreDemarrages++;
+            return Task.FromResult<IUniteDeTravail>(new UniteFactice(JournalAppels));
+        }
+    }
+
+    private sealed class FauxFideliteService : IFideliteService
+    {
+        private readonly FauxParametresService _parametres;
+        public FauxFideliteService(FauxParametresService parametres) => _parametres = parametres;
+        public List<string>? JournalAppels { get; set; }
+        public decimal Remise { get; set; } = 10m;
+        public ResultatOperation ResultatUtilisation { get; set; } = new(true, "Points utilisés");
+        public DbTransaction? DerniereTransaction { get; private set; }
+        public int CalculerPoints(decimal totalCommande) => (int)(totalCommande / 1000m);
+        public bool PeutUtiliserRemise(int pointsClient) => pointsClient >= _parametres.Courants.SeuilPointsRemise;
+        public decimal ObtenirRemisePourcent(int pointsClient) => PeutUtiliserRemise(pointsClient) ? Remise : 0m;
+        public int PointsAvantRemise(int pointsClient) => Math.Max(0, _parametres.Courants.SeuilPointsRemise - pointsClient);
+        public ResultatOperation UtiliserPoints(int clientId, DbTransaction? transaction = null)
+        {
+            JournalAppels?.Add("UtiliserPoints"); DerniereTransaction = transaction; return ResultatUtilisation;
+        }
+        public ResultatOperation<int> AjouterPointsPourRetrait(int clientId, decimal totalCommande, DbTransaction? transaction = null) =>
+            new(true, "OK", CalculerPoints(totalCommande));
+    }
+
     // ==================== FIXTURE PAR DÉFAUT ====================
 
     private readonly FauxCommandeRepository _depot = new();
@@ -330,7 +404,15 @@ public class CommandeServiceTests
     private readonly FauxTarifLecture _tarifs = new();
     private readonly FauxParametresService _parametres = new();
     private readonly FauxContexteUtilisateur _contexte = new();
+    private readonly FabriqueUnitesFactice _unites = new();
+    private readonly FauxFideliteService _fidelite;
     private DateTime _horloge = new(2026, 11, 24, 14, 30, 0);
+
+    public CommandeServiceTests()
+    {
+        _fidelite = new FauxFideliteService(_parametres) { JournalAppels = _unites.JournalAppels };
+        _depot.JournalAppels = _unites.JournalAppels;
+    }
 
     private CommandeService CreerService()
     {
@@ -341,6 +423,8 @@ public class CommandeServiceTests
             _tarifs,
             _parametres,
             _contexte,
+            _fidelite,
+            _unites,
             () => _horloge);
     }
 
@@ -570,6 +654,126 @@ public class CommandeServiceTests
         Assert.Null(hist.AncienStatut);
         Assert.Equal(StatutCommande.Recu, hist.NouveauStatut);
         Assert.Equal(10, hist.UtilisateurId);
+    }
+
+    [Fact]
+    public async Task CreerAsync_RemiseFidelite_ConsommeDansLaMemeUniteApresCreation()
+    {
+        ConfigurerContexteNominal();
+        _clientDepot.Clients[0].PointsFidelite = 60;
+        var service = CreerService();
+
+        var resultat = await service.CreerAsync(new NouvelleCommande
+        {
+            ClientId = 1,
+            UtiliserPointsFidelite = true,
+            RemisePourcent = 75m, // Le pourcentage envoyé par l'interface ne fait pas autorité.
+            Lignes =
+            [
+                new NouvelleLigne { TypeVetementId = 4, ServiceId = 3, Quantite = 1 },
+                new NouvelleLigne { TypeVetementId = 1, ServiceId = 1, Quantite = 3 }
+            ]
+        });
+
+        Assert.True(resultat.Succes);
+        Assert.Equal(4950m, resultat.MontantTotal);
+        Assert.Equal(10m, Assert.Single(_depot.Commandes).RemisePourcent);
+        Assert.Equal(["Demarrer", "Creer", "UtiliserPoints", "Commit"], _unites.JournalAppels.Take(4));
+        Assert.Same(_depot.DerniereTransactionCreation, _fidelite.DerniereTransaction);
+    }
+
+    [Fact]
+    public async Task CreerAsync_PointsInsuffisants_RefuseAvantTouteEcriture()
+    {
+        ConfigurerContexteNominal();
+        _clientDepot.Clients[0].PointsFidelite = 49;
+        var resultat = await CreerService().CreerAsync(new NouvelleCommande
+        {
+            ClientId = 1, UtiliserPointsFidelite = true,
+            Lignes = [new NouvelleLigne { TypeVetementId = 1, ServiceId = 1, Quantite = 3 }]
+        });
+
+        Assert.False(resultat.Succes);
+        Assert.Equal("Ce client n'a pas assez de points pour la remise de fidélité", resultat.Message);
+        Assert.Empty(_depot.Commandes);
+        Assert.Empty(_unites.JournalAppels);
+    }
+
+    [Fact]
+    public async Task CreerAsync_EchecConsommationPoints_RollbackLaCommande()
+    {
+        ConfigurerContexteNominal();
+        _clientDepot.Clients[0].PointsFidelite = 60;
+        _fidelite.ResultatUtilisation = new ResultatOperation(false, "Solde insuffisant");
+        var resultat = await CreerService().CreerAsync(new NouvelleCommande
+        {
+            ClientId = 1, UtiliserPointsFidelite = true,
+            Lignes = [new NouvelleLigne { TypeVetementId = 1, ServiceId = 1, Quantite = 3 }]
+        });
+
+        Assert.False(resultat.Succes);
+        Assert.Equal("Solde insuffisant", resultat.Message);
+        Assert.Contains("Rollback", _unites.JournalAppels);
+        Assert.DoesNotContain("Commit", _unites.JournalAppels);
+        Assert.Empty(_depot.Commandes);
+        Assert.Empty(_depot.Lignes);
+    }
+
+    [Fact]
+    public async Task CreerAsync_RemiseManuelle_ReserveeAuRoleAdmin()
+    {
+        ConfigurerContexteNominal();
+        var demande = new NouvelleCommande
+        {
+            ClientId = 1, RemisePourcent = 10m,
+            Lignes = [new NouvelleLigne { TypeVetementId = 1, ServiceId = 1, Quantite = 3 }]
+        };
+        _contexte.UtilisateurCourant!.Role = RoleUtilisateur.Caissier;
+        var refus = await CreerService().CreerAsync(demande);
+        Assert.False(refus.Succes);
+        Assert.Equal("La remise manuelle est réservée à l'administrateur", refus.Message);
+        Assert.Empty(_depot.Commandes);
+
+        _contexte.UtilisateurCourant.Role = RoleUtilisateur.Admin;
+        var accepte = await CreerService().CreerAsync(demande);
+        Assert.True(accepte.Succes);
+        Assert.Equal(1350m, accepte.MontantTotal);
+    }
+
+    [Fact]
+    public async Task CreerAsync_CollisionTicket_AbandonnePuisRecreeUneUnite()
+    {
+        ConfigurerContexteNominal();
+        _depot.CollisionsTicketRestantes = 1;
+        _depot.InsererDoublonPendantCollision = true;
+        var resultat = await CreerService().CreerAsync(new NouvelleCommande
+        {
+            ClientId = 1, Lignes = [new NouvelleLigne { TypeVetementId = 1, ServiceId = 1, Quantite = 3 }]
+        });
+
+        Assert.True(resultat.Succes);
+        Assert.Equal("PR-20261124-0002", resultat.NumeroTicket);
+        Assert.Equal(2, _unites.NombreDemarrages);
+        Assert.Equal(2, _unites.JournalAppels.Count(c => c == "Rollback" || c == "Commit"));
+        Assert.Equal("Rollback", _unites.JournalAppels[2]);
+        Assert.Equal("Demarrer", _unites.JournalAppels[4]);
+    }
+
+    [Fact]
+    public async Task CreerAsync_CinqCollisions_CinqUnitesEtEchecPropre()
+    {
+        ConfigurerContexteNominal();
+        _depot.CollisionsTicketRestantes = 5;
+        _depot.InsererDoublonPendantCollision = true;
+        var resultat = await CreerService().CreerAsync(new NouvelleCommande
+        {
+            ClientId = 1, Lignes = [new NouvelleLigne { TypeVetementId = 1, ServiceId = 1, Quantite = 3 }]
+        });
+
+        Assert.False(resultat.Succes);
+        Assert.Equal(5, _unites.NombreDemarrages);
+        Assert.Equal(5, _unites.JournalAppels.Count(c => c == "Rollback"));
+        Assert.DoesNotContain("Commit", _unites.JournalAppels);
     }
 
     [Fact]

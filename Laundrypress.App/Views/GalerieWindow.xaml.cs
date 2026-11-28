@@ -22,6 +22,7 @@ public partial class GalerieWindow : Window
 #if DEBUG
         AjouterOutilComptesTest();
         AjouterOutilCommandesTest();
+        AjouterOutilApercuTicket();
 #endif
 
         Loaded += (_, _) => NotificationService.Initialiser(ZoneNotifications);
@@ -29,6 +30,46 @@ public partial class GalerieWindow : Window
     }
 
 #if DEBUG
+    // TEMPORAIRE : à supprimer avant la v1.0
+    private void AjouterOutilApercuTicket()
+    {
+        var bouton = new Button
+        {
+            Style = TryFindResource("BoutonSecondaire") as Style,
+            Content = "Aperçu du ticket (dernière commande)",
+            Margin = new Thickness(12, 0, 0, 0)
+        };
+
+        bouton.Click += async (_, _) =>
+        {
+            bouton.IsEnabled = false;
+            try
+            {
+                var recherche = await App.Commandes.RechercherAsync(null, limite: 200);
+                if (!recherche.Succes) { NotificationService.Erreur(recherche.Message); return; }
+                var derniere = recherche.Commandes.OrderByDescending(c => c.DateDepot).ThenByDescending(c => c.Id).FirstOrDefault();
+                if (derniere is null) { NotificationService.Info("Aucune commande n'est disponible pour l'aperçu du ticket."); return; }
+
+                var detail = await App.Commandes.ObtenirDetailAsync(derniere.Id);
+                if (!detail.Succes || detail.Valeur is null) { NotificationService.Erreur(detail.Message); return; }
+                var modele = TicketService.ConstruireModele(detail.Valeur, App.Parametres.Courants);
+                var apercu = new TicketApercuWindow(
+                    () => TicketService.GenererFlowDocument(modele),
+                    $"Aperçu du ticket — {modele.NumeroTicket}")
+                { Owner = this, WindowStartupLocation = WindowStartupLocation.CenterOwner };
+                apercu.ShowDialog();
+            }
+            catch (Exception ex)
+            {
+                Journal.Erreur("Impossible de préparer l'aperçu du dernier ticket", ex);
+                NotificationService.Erreur("Impossible de préparer l'aperçu du ticket.");
+            }
+            finally { bouton.IsEnabled = true; }
+        };
+
+        ZoneOutilsDebug.Children.Add(bouton);
+    }
+
     // TEMPORAIRE : à supprimer avant la v1.0
     private void AjouterOutilComptesTest()
     {

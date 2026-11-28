@@ -1,160 +1,139 @@
-using System.IO;
 using System.Windows;
-using System.Windows.Controls;
 using System.Windows.Documents;
-using System.Windows.Markup;
 using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Xml;
 using Laundrypress.App.Helpers;
 using Laundrypress.App.Models;
 
 namespace Laundrypress.App.Services;
 
-/// <summary>
-/// Résultat de l'impression ou de l'aperçu du ticket.
-/// </summary>
-public record ResultatTicket(bool Succes, string Message);
-
-/// <summary>
-/// Produit le ticket de dépôt (impression thermique simulée via PrintDialog WPF
-/// ou génération d'un document FlowDocument ASCII pour tests sans imprimante).
-/// Le ticket est sans images pour garder l'impression rapide.
-/// </summary>
-public class TicketService
+/// <summary>Transforme les données d'une commande en données de ticket, puis en document imprimable.</summary>
+public static class TicketService
 {
-    private readonly IParametresService _parametres;
-
-    public TicketService(IParametresService parametres)
+    public static TicketModele ConstruireModele(DetailCommande detail, ParametresPressing parametres)
     {
-        _parametres = parametres ?? throw new ArgumentNullException(nameof(parametres));
-    }
+        ArgumentNullException.ThrowIfNull(detail);
+        ArgumentNullException.ThrowIfNull(parametres);
 
-    /// <summary>
-    /// Génère le contenu du ticket sous forme de lignes de texte brut.
-    /// Utilisable pour les tests unitaires (sans UI WPF).
-    /// </summary>
-    public IReadOnlyList<string> GenererLignes(ResultatCreation creation, Client client, NouvelleCommande commande)
-    {
-        ArgumentNullException.ThrowIfNull(creation);
-        ArgumentNullException.ThrowIfNull(client);
-        ArgumentNullException.ThrowIfNull(commande);
-
-        var parametres = _parametres.Courants;
+        var commande = detail.Commande;
         var devise = parametres.Devise;
-        var lignes = new List<string>();
-        var sep = new string('─', 38);
+        var lignes = detail.Lignes.Select(ligne => new LigneTicketModele(
+            $"{ligne.Quantite} × {ligne.TypeVetementNom} — {ligne.ServiceNom}",
+            JoindreDetails(ligne.Couleur, ligne.Remarque),
+            MonnaieHelper.Formater(ligne.SousTotal, devise))).ToList();
+        var sousTotal = detail.Lignes.Sum(ligne => ligne.SousTotal);
+        var remiseFidelite = commande.RemisePourcent > 0m
+            && commande.RemisePourcent == parametres.RemiseFidelitePourcent;
 
-        lignes.Add(sep);
-        lignes.Add(CentrerTexte(parametres.NomPressing, 38));
-        if (!string.IsNullOrWhiteSpace(parametres.Adresse))
-            lignes.Add(CentrerTexte(parametres.Adresse, 38));
-        if (!string.IsNullOrWhiteSpace(parametres.Telephone))
-            lignes.Add(CentrerTexte(parametres.Telephone, 38));
-        lignes.Add(sep);
-
-        lignes.Add($"TICKET : {creation.NumeroTicket}");
-        lignes.Add($"Date   : {DateTime.Now:dd/MM/yyyy HH:mm}");
-        lignes.Add($"Client : {client.Nom}");
-        lignes.Add($"Tél.   : {TelephoneHelper.Formater(client.Telephone)}");
-
-        if (commande.Urgent)
-            lignes.Add("*** URGENT ***");
-
-        lignes.Add(sep);
-
-        foreach (var ligne in commande.Lignes)
+        return new TicketModele
         {
-            var nom = $"Art. {ligne.TypeVetementId}/{ligne.ServiceId}";
-            var prix = MonnaieHelper.Formater(
-                (ligne.PrixUnitaire ?? 0m) * ligne.Quantite, devise);
-            lignes.Add($"  {ligne.Quantite}x {TronquerTexte(nom, 20),-20} {prix,10}");
-        }
-
-        lignes.Add(sep);
-
-        if (commande.RemisePourcent > 0)
-        {
-            lignes.Add($"Remise fidélité       : -{commande.RemisePourcent:0.##}%");
-        }
-
-        lignes.Add($"TOTAL                 : {MonnaieHelper.Formater(creation.MontantTotal, devise),10}");
-        lignes.Add(sep);
-        lignes.Add($"Date prévue  : {creation.DatePrevue:dd/MM/yyyy}");
-        lignes.Add(sep);
-        lignes.Add(CentrerTexte("Merci de votre confiance !", 38));
-        lignes.Add(sep);
-
-        return lignes;
+            NomPressing = parametres.NomPressing,
+            Adresse = parametres.Adresse,
+            Telephone = parametres.Telephone,
+            NumeroTicket = commande.NumeroTicket,
+            DateDepotTexte = FormatDate.Complet(commande.DateDepot),
+            ClientNom = commande.ClientNom,
+            ClientTelephone = TelephoneHelper.Formater(commande.ClientTelephone),
+            Lignes = lignes,
+            SousTotalTexte = commande.Urgent || commande.RemisePourcent > 0m ? MonnaieHelper.Formater(sousTotal, devise) : null,
+            Urgent = commande.Urgent,
+            RemisePourcent = commande.RemisePourcent,
+            TexteRemise = commande.RemisePourcent <= 0m
+                ? string.Empty
+                : remiseFidelite
+                    ? $"Remise de fidélité -{commande.RemisePourcent:0.##} %"
+                    : $"Remise -{commande.RemisePourcent:0.##} %",
+            TotalTexte = MonnaieHelper.Formater(commande.MontantTotal, devise),
+            PayeTexte = MonnaieHelper.Formater(commande.MontantPaye, devise),
+            ResteTexte = MonnaieHelper.Formater(commande.ResteAPayer, devise),
+            DatePrevueTexte = FormatDate.Court(commande.DatePrevue),
+            Remarque = detail.Remarque,
+            MessageBas = "Merci de votre confiance"
+        };
     }
 
-    /// <summary>
-    /// Affiche la boîte de dialogue d'impression Windows et imprime le ticket
-    /// sur l'imprimante sélectionnée (thermique ou standard).
-    /// Renvoie Succes=false si l'utilisateur annule ou si l'impression échoue.
-    /// </summary>
-    public ResultatTicket Imprimer(ResultatCreation creation, Client client, NouvelleCommande commande)
+    /// <summary>Crée un FlowDocument neuf à chaque appel pour qu'aperçu et impression restent indépendants.</summary>
+    public static FlowDocument GenererFlowDocument(TicketModele modele)
     {
-        try
-        {
-            var lignes = GenererLignes(creation, client, commande);
-            var document = CreerFlowDocument(lignes);
-
-            var dialog = new PrintDialog();
-            if (dialog.ShowDialog() != true)
-                return new ResultatTicket(false, "Impression annulée.");
-
-            // Paginator pour l'impression via IDocumentPaginatorSource
-            var paginator = ((IDocumentPaginatorSource)document).DocumentPaginator;
-            paginator.PageSize = new Size(dialog.PrintableAreaWidth, dialog.PrintableAreaHeight);
-
-            dialog.PrintDocument(paginator, $"Ticket {creation.NumeroTicket}");
-
-            return new ResultatTicket(true, "Ticket imprimé.");
-        }
-        catch (Exception ex)
-        {
-            Journal.Erreur("Échec de l'impression du ticket", ex);
-            return new ResultatTicket(false, "Impossible d'imprimer le ticket.");
-        }
-    }
-
-    // ==================== PRIVÉ ====================
-
-    private static FlowDocument CreerFlowDocument(IReadOnlyList<string> lignes)
-    {
-        // Police monospace pour aligner les colonnes comme sur un ticket thermique
-        var police = new FontFamily("Courier New");
+        ArgumentNullException.ThrowIfNull(modele);
         var document = new FlowDocument
         {
-            FontFamily = police,
-            FontSize   = 11,
-            PageWidth  = 300,
-            ColumnWidth = double.MaxValue
+            PageWidth = 302,
+            PagePadding = new Thickness(12),
+            ColumnWidth = double.MaxValue,
+            FontFamily = new FontFamily("Segoe UI"),
+            FontSize = 11,
+            Foreground = Brushes.Black
         };
 
-        foreach (var ligne in lignes)
-        {
-            var para = new Paragraph(new Run(ligne))
-            {
-                Margin = new Thickness(0)
-            };
-            document.Blocks.Add(para);
-        }
+        AjouterParagraphe(document, modele.NomPressing, true, 15, TextAlignment.Center);
+        if (!string.IsNullOrWhiteSpace(modele.Adresse)) AjouterParagraphe(document, modele.Adresse, false, 10, TextAlignment.Center);
+        if (!string.IsNullOrWhiteSpace(modele.Telephone)) AjouterParagraphe(document, modele.Telephone, false, 10, TextAlignment.Center);
+        AjouterSeparateur(document);
+        AjouterParagraphe(document, modele.NumeroTicket, true, 16, TextAlignment.Center);
+        AjouterParagraphe(document, modele.DateDepotTexte, false, 10, TextAlignment.Center);
+        AjouterParagraphe(document, modele.ClientNom, true, 12);
+        if (!string.IsNullOrWhiteSpace(modele.ClientTelephone)) AjouterParagraphe(document, modele.ClientTelephone, false, 10);
+        AjouterSeparateur(document);
 
+        if (modele.SousTotalTexte is not null) AjouterLigneMontant(document, "Sous-total", modele.SousTotalTexte);
+        if (modele.Urgent) AjouterParagraphe(document, "Commande urgente", true);
+        foreach (var ligne in modele.Lignes)
+        {
+            AjouterLigneMontant(document, ligne.Libelle, ligne.MontantTexte);
+            if (!string.IsNullOrWhiteSpace(ligne.Detail)) AjouterParagraphe(document, $"  {ligne.Detail}", false, 9);
+        }
+        if (!string.IsNullOrWhiteSpace(modele.TexteRemise)) AjouterParagraphe(document, modele.TexteRemise, false);
+        AjouterSeparateur(document);
+        AjouterLigneMontant(document, "TOTAL", modele.TotalTexte, true);
+        AjouterLigneMontant(document, "Payé", modele.PayeTexte);
+        AjouterLigneMontant(document, "Reste à payer", modele.ResteTexte, true);
+        AjouterSeparateur(document);
+        AjouterParagraphe(document, $"Date prévue : {modele.DatePrevueTexte}", true);
+        if (!string.IsNullOrWhiteSpace(modele.Remarque))
+        {
+            AjouterSeparateur(document);
+            AjouterParagraphe(document, "Remarque", true);
+            AjouterParagraphe(document, modele.Remarque, false);
+        }
+        AjouterSeparateur(document);
+        AjouterParagraphe(document, modele.MessageBas, true, 11, TextAlignment.Center);
         return document;
     }
 
-    private static string CentrerTexte(string texte, int largeur)
+    private static void AjouterLigneMontant(FlowDocument document, string libelle, string montant, bool gras = false)
     {
-        if (texte.Length >= largeur)
-            return texte;
-        var margeGauche = (largeur - texte.Length) / 2;
-        return new string(' ', margeGauche) + texte;
+        var table = new Table { CellSpacing = 0, Margin = new Thickness(0, 1, 0, 1) };
+        table.Columns.Add(new TableColumn { Width = new GridLength(1, GridUnitType.Star) });
+        table.Columns.Add(new TableColumn { Width = GridLength.Auto });
+        var groupe = new TableRowGroup();
+        var ligne = new TableRow();
+        var gauche = new TableCell(new Paragraph(new Run(libelle)));
+        var droite = new TableCell(new Paragraph(new Run(montant))) { TextAlignment = TextAlignment.Right };
+        if (gras) { gauche.FontWeight = FontWeights.Bold; droite.FontWeight = FontWeights.Bold; }
+        ligne.Cells.Add(gauche); ligne.Cells.Add(droite); groupe.Rows.Add(ligne); table.RowGroups.Add(groupe);
+        document.Blocks.Add(table);
     }
 
-    private static string TronquerTexte(string texte, int max)
+    private static void AjouterParagraphe(FlowDocument document, string texte, bool gras = false, double taille = 11,
+        TextAlignment alignement = TextAlignment.Left)
     {
-        return texte.Length <= max ? texte : texte[..max];
+        var paragraphe = new Paragraph(new Run(texte))
+        {
+            Margin = new Thickness(0, 2, 0, 2),
+            FontWeight = gras ? FontWeights.Bold : FontWeights.Normal,
+            FontSize = taille,
+            TextAlignment = alignement
+        };
+        document.Blocks.Add(paragraphe);
+    }
+
+    private static void AjouterSeparateur(FlowDocument document) =>
+        AjouterParagraphe(document, "────────────────────────", false, 9, TextAlignment.Center);
+
+    private static string? JoindreDetails(string? couleur, string? remarque)
+    {
+        var parties = new[] { couleur?.Trim(), remarque?.Trim() }.Where(s => !string.IsNullOrWhiteSpace(s));
+        var resultat = string.Join(" · ", parties);
+        return resultat.Length == 0 ? null : resultat;
     }
 }

@@ -52,6 +52,9 @@ public partial class App : Application
     public static FideliteService Fidelite { get; } =
         new FideliteService(new ClientRepository(Connexions), Parametres);
 
+    /// <summary>Fabrique les transactions métier partagées par les dépôts et la fidélité.</summary>
+    public static IFabriqueUniteDeTravail UnitesDeTravail { get; } = new FabriqueUniteDeTravail(Connexions);
+
     /// <summary>
     /// Service métier de gestion des commandes et de leur cycle de vie.
     /// </summary>
@@ -61,6 +64,8 @@ public partial class App : Application
         Tarifs,
         Parametres,
         new ContexteSessionUtilisateur(Auth),
+        Fidelite,
+        UnitesDeTravail,
         () => DateTime.Now);
 
     protected override void OnStartup(StartupEventArgs e)

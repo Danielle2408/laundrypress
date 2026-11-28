@@ -102,6 +102,22 @@ public partial class ClientService
         }
     }
 
+    /// <summary>Retrouve un client à partir de n'importe quelle forme valide de son téléphone.</summary>
+    public async Task<Client?> ObtenirParTelephoneAsync(string saisie)
+    {
+        var telephone = TelephoneHelper.Normaliser(saisie);
+        if (!telephone.Valide || string.IsNullOrWhiteSpace(telephone.Valeur)) return null;
+        try
+        {
+            return await Task.Run(() => _depot.ObtenirParTelephone(telephone.Valeur)).ConfigureAwait(false);
+        }
+        catch (Exception ex)
+        {
+            Journal.Erreur("Impossible de rechercher un client par téléphone", ex);
+            return null;
+        }
+    }
+
     public ResultatOperation<List<Commande>> ObtenirHistorique(int clientId, int limite = 100)
     {
         if (!_aAutorisation())

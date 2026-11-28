@@ -31,6 +31,8 @@ public class CommandeService
     private readonly ITarifLecture _tarifLecture;
     private readonly IParametresService _parametres;
     private readonly IContexteUtilisateur _contexteUtilisateur;
+    private readonly IFideliteService _fidelite;
+    private readonly IFabriqueUniteDeTravail _unitesDeTravail;
     private readonly Func<DateTime> _horloge;
 
     public CommandeService(
@@ -39,6 +41,8 @@ public class CommandeService
         ITarifLecture tarifLecture,
         IParametresService parametres,
         IContexteUtilisateur contexteUtilisateur,
+        IFideliteService fidelite,
+        IFabriqueUniteDeTravail unitesDeTravail,
         Func<DateTime>? horloge = null)
     {
         _depot = depot ?? throw new ArgumentNullException(nameof(depot));
@@ -46,6 +50,8 @@ public class CommandeService
         _tarifLecture = tarifLecture ?? throw new ArgumentNullException(nameof(tarifLecture));
         _parametres = parametres ?? throw new ArgumentNullException(nameof(parametres));
         _contexteUtilisateur = contexteUtilisateur ?? throw new ArgumentNullException(nameof(contexteUtilisateur));
+        _fidelite = fidelite ?? throw new ArgumentNullException(nameof(fidelite));
+        _unitesDeTravail = unitesDeTravail ?? throw new ArgumentNullException(nameof(unitesDeTravail));
         _horloge = horloge ?? (() => DateTime.Now);
     }
 
@@ -160,14 +166,28 @@ public class CommandeService
             }
         }
 
-        if (demande.RemisePourcent < 0m || demande.RemisePourcent > 100m)
-            return new ResultatCreation(false, "La remise doit être comprise entre 0 et 100 %.");
-
         try
         {
             var client = await Task.Run(() => _clientDepot.ObtenirParId(demande.ClientId));
             if (client is null)
                 return new ResultatCreation(false, "Client introuvable.");
+
+            decimal remisePourcent;
+            if (demande.UtiliserPointsFidelite)
+            {
+                // On valide l'éligibilité avant d'ouvrir une transaction ou d'insérer la moindre donnée.
+                if (!_fidelite.PeutUtiliserRemise(client.PointsFidelite))
+                    return new ResultatCreation(false, "Ce client n'a pas assez de points pour la remise de fidélité");
+                remisePourcent = _fidelite.ObtenirRemisePourcent(client.PointsFidelite);
+            }
+            else
+            {
+                if (demande.RemisePourcent > 0m && utilisateur.Role != RoleUtilisateur.Admin)
+                    return new ResultatCreation(false, "La remise manuelle est réservée à l'administrateur");
+                if (demande.RemisePourcent < 0m || demande.RemisePourcent > 100m)
+                    return new ResultatCreation(false, "La remise doit être comprise entre 0 et 100 %.");
+                remisePourcent = demande.RemisePourcent;
+            }
 
             var (lignesCommande, erreurTarif) = await Task.Run(() => ConstruireLignesDepuisTarifs(demande.Lignes));
             if (erreurTarif is not null || lignesCommande is null)
@@ -176,7 +196,7 @@ public class CommandeService
             var detailPrix = CalculerDetail(
                 lignesCommande.Select(l => (l.Quantite, l.PrixUnitaire)),
                 demande.Urgent,
-                demande.RemisePourcent);
+                remisePourcent);
 
             var dateDepot = demande.DateDepot ?? _horloge();
             var datePrevue = CalculerDatePrevue(dateDepot, demande.Urgent);
@@ -190,7 +210,7 @@ public class CommandeService
                 DateRetrait = null,
                 Statut = StatutCommande.Recu,
                 Urgent = demande.Urgent,
-                RemisePourcent = demande.RemisePourcent,
+                RemisePourcent = remisePourcent,
                 MontantTotal = detailPrix.Total,
                 MontantPaye = 0m,
                 Remarque = NettoyerTexte(demande.Remarque)
@@ -198,12 +218,26 @@ public class CommandeService
 
             for (var essai = 1; essai <= EssaisMaxTicket; essai++)
             {
-                var ticket = await GenererNumeroTicketAsync(dateDepot);
-                commande.NumeroTicket = ticket;
-
+                // Une collision PostgreSQL invalide la transaction : chaque essai doit en posséder une neuve.
+                await using var unite = await _unitesDeTravail.DemarrerAsync();
+                string? ticket = null;
                 try
                 {
-                    var id = await Task.Run(() => _depot.Creer(commande, lignesCommande, utilisateur.Id));
+                    ticket = await GenererNumeroTicketAsync(dateDepot);
+                    commande.NumeroTicket = ticket;
+                    var id = await Task.Run(() => _depot.Creer(commande, lignesCommande, utilisateur.Id, unite.Transaction));
+
+                    if (demande.UtiliserPointsFidelite)
+                    {
+                        var utilisation = await Task.Run(() => _fidelite.UtiliserPoints(demande.ClientId, unite.Transaction));
+                        if (!utilisation.Succes)
+                        {
+                            await unite.RollbackAsync();
+                            return new ResultatCreation(false, utilisation.Message);
+                        }
+                    }
+
+                    await unite.CommitAsync();
                     return new ResultatCreation(
                         true,
                         "Commande enregistrée",
@@ -214,10 +248,12 @@ public class CommandeService
                 }
                 catch (TicketDejaExistantException) when (essai < EssaisMaxTicket)
                 {
+                    await unite.RollbackAsync();
                     Journal.Info($"Collision sur le ticket {ticket} (essai {essai}/{EssaisMaxTicket}), recalcul du numéro.");
                 }
                 catch (TicketDejaExistantException ex)
                 {
+                    await unite.RollbackAsync();
                     Journal.Erreur($"Échec d'attribution d'un ticket unique après {EssaisMaxTicket} essais", ex);
                     return new ResultatCreation(false, "Impossible d'attribuer un numéro de ticket unique. Veuillez réessayer.");
                 }
