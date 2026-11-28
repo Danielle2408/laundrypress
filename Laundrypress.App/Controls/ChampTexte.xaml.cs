@@ -59,6 +59,14 @@ public partial class ChampTexte : UserControl
         MettreAJourVisibilites();
     }
 
+    /// <summary>
+    /// Donne le focus clavier directement au champ de saisie interne.
+    /// </summary>
+    public void DonnerFocus()
+    {
+        ZoneSaisie.Focus();
+    }
+
     public string Libelle
     {
         get => (string)GetValue(LibelleProperty);

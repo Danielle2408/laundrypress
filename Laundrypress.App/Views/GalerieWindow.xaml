@@ -20,6 +20,8 @@
                     <TextBlock Style="{StaticResource StyleLegende}"
                                Margin="0,4,0,0"
                                Text="TEMPORAIRE : aperçu complet du design system Laundrypress (grille 8 px, palette et styles natifs)" />
+                    <!-- Zone remplie uniquement en mode Debug -->
+                    <StackPanel x:Name="ZoneOutilsDebug" Orientation="Horizontal" Margin="0,12,0,0" />
                 </StackPanel>
 
                 <!-- 1. BOUTONS -->

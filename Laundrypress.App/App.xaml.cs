@@ -2,12 +2,14 @@ using System.Windows;
 using Laundrypress.App.Data;
 using Laundrypress.App.Helpers;
 using Laundrypress.App.Services;
+using Laundrypress.App.Views;
 
 namespace Laundrypress.App;
 
 /// <summary>
 /// Point d'entrée de l'application WPF.
-/// Configure les services partagés, initialise la base de données et ouvre MainWindow.
+/// Orchestre l'initialisation de la base, la configuration serveur,
+/// l'authentification et l'ouverture de la fenêtre principale.
 /// </summary>
 public partial class App : Application
 {
@@ -21,33 +23,90 @@ public partial class App : Application
     /// </summary>
     public static DbConnectionFactory Connexions { get; } = new DbConnectionFactory(Config);
 
+    /// <summary>
+    /// Service d'authentification et de contrôle des droits d'accès.
+    /// </summary>
+    public static AuthService Auth { get; } = new AuthService(new UtilisateurRepository(Connexions));
+
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
 
-        // Empêche WPF de prendre un dialogue d'erreur pour la fenêtre principale
-        // et de fermer l'application prématurément avant l'ouverture de MainWindow.
+        // Mode explicite conservé sur toute la durée de vie pour éviter qu'une fenêtre
+        // de dialogue, de connexion ou de déconnexion ne ferme l'application par erreur.
         ShutdownMode = ShutdownMode.OnExplicitShutdown;
 
         DapperConfiguration.Initialiser();
 
-        try
+        if (!InitialiserBaseAvecReessai())
         {
-            var initialiseur = new DatabaseInitializer(Connexions);
-            Task.Run(() => initialiseur.InitialiserAsync()).GetAwaiter().GetResult();
-        }
-        catch (Exception ex)
-        {
-            Journal.Erreur("Erreur fatale lors de l'initialisation de la base", ex);
-            MessageService.Erreur(
-                ex.Message,
-                "Connexion à la base impossible");
+            Shutdown();
+            return;
         }
 
-        // Affecte explicitement MainWindow avant de réactiver OnMainWindowClose
+        DemarrerCycleAuthentification();
+    }
+
+    private bool InitialiserBaseAvecReessai()
+    {
+        while (true)
+        {
+            try
+            {
+                var initialiseur = new DatabaseInitializer(Connexions);
+                Task.Run(() => initialiseur.InitialiserAsync()).GetAwaiter().GetResult();
+                return true;
+            }
+            catch (Exception ex)
+            {
+                Journal.Erreur("Impossible d'initialiser la base au démarrage", ex);
+
+                var fenetreServeur = new ConnexionBaseWindow(estDemarrage: true);
+                MainWindow = fenetreServeur;
+
+                if (fenetreServeur.ShowDialog() != true)
+                    return false;
+            }
+        }
+    }
+
+    private void DemarrerCycleAuthentification()
+    {
+        while (true)
+        {
+            var fenetreConnexion = new LoginWindow();
+            MainWindow = fenetreConnexion;
+
+            if (fenetreConnexion.ShowDialog() != true || !Session.EstConnecte)
+            {
+                Shutdown();
+                return;
+            }
+
+            if (Session.UtilisateurCourant!.DoitChangerMotDePasse)
+            {
+                var fenetreChangement = new ChangerMotDePasseWindow(Session.UtilisateurCourant);
+                MainWindow = fenetreChangement;
+
+                if (fenetreChangement.ShowDialog() != true)
+                {
+                    Auth.Deconnecter();
+                    continue;
+                }
+            }
+
+            break;
+        }
+
         var fenetrePrincipale = new Views.MainWindow();
         MainWindow = fenetrePrincipale;
-        ShutdownMode = ShutdownMode.OnMainWindowClose;
+        fenetrePrincipale.Closed += (_, _) =>
+        {
+            if (fenetrePrincipale.EstFermeturePourDeconnexion)
+                DemarrerCycleAuthentification();
+            else
+                Shutdown();
+        };
         fenetrePrincipale.Show();
     }
 }

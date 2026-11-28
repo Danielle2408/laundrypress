@@ -55,6 +55,14 @@ public partial class ChampMotDePasse : UserControl
         MettreAJourVisibilites();
     }
 
+    /// <summary>
+    /// Donne le focus clavier directement à la boîte de mot de passe interne.
+    /// </summary>
+    public void DonnerFocus()
+    {
+        BoiteMotDePasse.Focus();
+    }
+
     public string Libelle
     {
         get => (string)GetValue(LibelleProperty);

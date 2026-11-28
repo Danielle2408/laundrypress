@@ -62,6 +62,13 @@ public static class NavigationService
             return;
         }
 
+        if (!App.Auth.PeutAcceder(nomEcran))
+        {
+            Journal.Info($"Accès refusé à l'écran '{nomEcran}'.");
+            NotificationService.Erreur("Accès refusé");
+            return;
+        }
+
         if (_zoneContenu is null)
         {
             Journal.Erreur($"NavigationService.Naviguer('{nomEcran}') appelé avant Initialiser().");

@@ -10,10 +10,19 @@ namespace Laundrypress.App.Views;
 /// </summary>
 public partial class MainWindow : Window
 {
+    private readonly MainViewModel _viewModel;
+
     public MainWindow()
     {
         InitializeComponent();
-        DataContext = new MainViewModel();
+
+        _viewModel = new MainViewModel();
+        _viewModel.DeconnexionDemandee += (_, _) =>
+        {
+            EstFermeturePourDeconnexion = true;
+            Close();
+        };
+        DataContext = _viewModel;
 
         Loaded += (_, _) =>
         {
@@ -23,6 +32,16 @@ public partial class MainWindow : Window
             NavigationService.Naviguer(Ecrans.Dashboard);
         };
 
-        Closed += (_, _) => NotificationService.Desinscrire(ZoneNotifications);
+        Closed += (_, _) =>
+        {
+            NotificationService.Desinscrire(ZoneNotifications);
+            _viewModel.Dispose();
+        };
     }
+
+    /// <summary>
+    /// Indique à App.xaml.cs si la fenêtre se ferme pour revenir à l'écran de connexion
+    /// ou pour quitter définitivement l'application.
+    /// </summary>
+    public bool EstFermeturePourDeconnexion { get; private set; }
 }
