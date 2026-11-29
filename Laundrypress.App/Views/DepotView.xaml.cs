@@ -28,16 +28,6 @@ public partial class DepotView : UserControl
 
     private void ViewModel_PropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
     {
-        if (e.PropertyName == nameof(DepotViewModel.Succes) && _viewModel.Succes)
-        {
-            var arrivee = new System.Windows.Media.Animation.DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(400))
-            {
-                EasingFunction = new System.Windows.Media.Animation.BackEase { EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut, Amplitude = .2 }
-            };
-            arrivee.Completed += (_, _) => Animations.FadeIn(ContenuSucces, 300);
-            CocheSucces.BeginAnimation(System.Windows.Media.ScaleTransform.ScaleXProperty, arrivee);
-            CocheSucces.BeginAnimation(System.Windows.Media.ScaleTransform.ScaleYProperty, arrivee);
-        }
         if (e.PropertyName == nameof(DepotViewModel.RevisionArticles))
         {
             TotalArticles.RenderTransformOrigin = new System.Windows.Point(.5, .5);

@@ -59,6 +59,9 @@ public partial class ChampTexte : UserControl
     public static readonly DependencyProperty LongueurMaximaleProperty = DependencyProperty.Register(
         nameof(LongueurMaximale), typeof(int), typeof(ChampTexte), new PropertyMetadata(int.MaxValue, OnLongueurChange));
 
+    public static readonly DependencyProperty TailleTexteProperty = DependencyProperty.Register(
+        nameof(TailleTexte), typeof(double), typeof(ChampTexte), new PropertyMetadata(14d));
+
     public ChampTexte()
     {
         InitializeComponent();
@@ -114,6 +117,7 @@ public partial class ChampTexte : UserControl
 
     public bool PlusieursLignes { get => (bool)GetValue(PlusieursLignesProperty); set => SetValue(PlusieursLignesProperty, value); }
     public int LongueurMaximale { get => (int)GetValue(LongueurMaximaleProperty); set => SetValue(LongueurMaximaleProperty, value); }
+    public double TailleTexte { get => (double)GetValue(TailleTexteProperty); set => SetValue(TailleTexteProperty, value); }
 
     private static void OnVisibiliteChangee(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {

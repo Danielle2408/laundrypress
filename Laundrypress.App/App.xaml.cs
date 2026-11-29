@@ -80,6 +80,16 @@ public partial class App : Application
         UnitesDeTravail,
         () => DateTime.Now);
 
+    public static PaiementService Paiements { get; } = new PaiementService(
+        new PaiementRepository(Connexions), new CommandeRepository(Connexions), Parametres,
+        new ContexteSessionUtilisateur(Auth), () => Auth.PeutAcceder(Ecrans.Retrait));
+
+    public static RetraitService Retraits { get; } = new RetraitService(
+        new CommandeRepository(Connexions), Fidelite, UnitesDeTravail, Parametres,
+        new ContexteSessionUtilisateur(Auth));
+
+    public static RecuService Recus { get; } = new RecuService(new PaiementRepository(Connexions), Parametres);
+
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);

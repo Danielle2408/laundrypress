@@ -168,7 +168,8 @@ public class FideliteServiceTests
         var resultat = service.AjouterPointsPourRetrait(1, 5500m);
 
         Assert.True(resultat.Succes);
-        Assert.Equal(5, resultat.Valeur);
+        Assert.Equal(5, resultat.PointsGagnes);
+        Assert.Equal(15, resultat.NouveauSoldePoints);
         Assert.Equal(15, _depot.Soldes[1]);
     }
 

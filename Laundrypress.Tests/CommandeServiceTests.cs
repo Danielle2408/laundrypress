@@ -393,8 +393,8 @@ public class CommandeServiceTests
         {
             JournalAppels?.Add("UtiliserPoints"); DerniereTransaction = transaction; return ResultatUtilisation;
         }
-        public ResultatOperation<int> AjouterPointsPourRetrait(int clientId, decimal totalCommande, DbTransaction? transaction = null) =>
-            new(true, "OK", CalculerPoints(totalCommande));
+        public ResultatPointsRetrait AjouterPointsPourRetrait(int clientId, decimal totalCommande, DbTransaction? transaction = null) =>
+            new(true, "OK", CalculerPoints(totalCommande), 0);
     }
 
     // ==================== FIXTURE PAR DÉFAUT ====================

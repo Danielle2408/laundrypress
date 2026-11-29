@@ -1,6 +1,7 @@
 using System.Data.Common;
 using Laundrypress.App.Data;
 using Laundrypress.App.Helpers;
+using Laundrypress.App.Models;
 
 namespace Laundrypress.App.Services;
 
@@ -93,26 +94,24 @@ public class FideliteService : IFideliteService
 
     /// <summary>
     /// Crédite les points calculés lors du retrait effectif d'une commande (avec transaction optionnelle).
-    /// Retourne le nombre de points crédités dans Valeur.
+    /// Retourne les points crédités et le nouveau solde pour afficher le reçu de retrait.
     /// </summary>
-    public ResultatOperation<int> AjouterPointsPourRetrait(
+    public ResultatPointsRetrait AjouterPointsPourRetrait(
         int clientId,
         decimal totalCommande,
         DbTransaction? transaction = null)
     {
         var points = CalculerPoints(totalCommande);
-        if (points == 0)
-            return new ResultatOperation<int>(true, "Aucun point gagné pour ce montant", 0);
-
         try
         {
-            _depot.AjouterPoints(clientId, points, transaction);
-            return new ResultatOperation<int>(true, $"{points} point(s) de fidélité crédité(s)", points);
+            var nouveauSolde = _depot.AjouterPoints(clientId, points, transaction);
+            var message = points == 0 ? "Aucun point gagné pour ce montant" : $"{points} point(s) de fidélité crédité(s)";
+            return new ResultatPointsRetrait(true, message, points, nouveauSolde);
         }
         catch (Exception ex)
         {
             Journal.Erreur($"Impossible de créditer les points du client #{clientId}", ex);
-            return new ResultatOperation<int>(false, MessageBaseInjoignable, 0);
+            return new ResultatPointsRetrait(false, MessageBaseInjoignable, 0, 0);
         }
     }
 }

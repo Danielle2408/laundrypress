@@ -11,5 +11,5 @@ public interface IFideliteService
     decimal ObtenirRemisePourcent(int pointsClient);
     int PointsAvantRemise(int pointsClient);
     ResultatOperation UtiliserPoints(int clientId, DbTransaction? transaction = null);
-    ResultatOperation<int> AjouterPointsPourRetrait(int clientId, decimal totalCommande, DbTransaction? transaction = null);
+    ResultatPointsRetrait AjouterPointsPourRetrait(int clientId, decimal totalCommande, DbTransaction? transaction = null);
 }

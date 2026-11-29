@@ -15,6 +15,7 @@
         <Grid>
             <TextBox x:Name="ZoneSaisie"
                      Text="{Binding Texte, ElementName=Racine, UpdateSourceTrigger=PropertyChanged}"
+                     FontSize="{Binding TailleTexte, ElementName=Racine}"
                      IsReadOnly="{Binding EstLectureSeule, ElementName=Racine}"
                      AcceptsReturn="{Binding PlusieursLignes, ElementName=Racine}"
                      MaxLength="{Binding LongueurMaximale, ElementName=Racine}"
