@@ -1,0 +1,88 @@
+using System.Reflection;
+using System.Text.RegularExpressions;
+
+namespace Laundrypress.Tests;
+
+/// <summary>
+/// Vérifie que les scripts SQL sont correctement embarqués et cohérents.
+/// </summary>
+public class RessourcesTests
+{
+    private static string LireRessource(string nom)
+    {
+        var assembly = typeof(Laundrypress.App.App).Assembly;
+        using var flux = assembly.GetManifestResourceStream(nom)
+            ?? throw new InvalidOperationException($"Ressource '{nom}' introuvable.");
+        using var lecteur = new StreamReader(flux, System.Text.Encoding.UTF8);
+        return lecteur.ReadToEnd();
+    }
+
+    [Fact]
+    public void SchemaSql_EstLisible()
+    {
+        var contenu = LireRessource("schema.sql");
+        Assert.False(string.IsNullOrWhiteSpace(contenu));
+    }
+
+    [Fact]
+    public void SeedSql_EstLisible()
+    {
+        var contenu = LireRessource("seed.sql");
+        Assert.False(string.IsNullOrWhiteSpace(contenu));
+    }
+
+    [Fact]
+    public void SchemaSql_ContientCreateTablePourLes12Tables()
+    {
+        var contenu = LireRessource("schema.sql");
+
+        // 11 tables métier + schema_version = 12 tables
+        var tablesAttendues = new[]
+        {
+            "schema_version", "utilisateur", "client", "service",
+            "type_vetement", "tarif", "commande", "ligne_commande",
+            "paiement", "incident", "historique_statut", "parametre"
+        };
+
+        foreach (var table in tablesAttendues)
+        {
+            Assert.Contains(
+                $"CREATE TABLE IF NOT EXISTS {table}",
+                contenu,
+                StringComparison.OrdinalIgnoreCase);
+        }
+    }
+
+    [Fact]
+    public void SeedSql_ContientChemiseEtNettoyageASec()
+    {
+        var contenu = LireRessource("seed.sql");
+
+        Assert.Contains("Chemise", contenu);
+        Assert.Contains("Nettoyage à sec", contenu);
+    }
+
+    [Fact]
+    public void SeedSql_ContientExactement16Tarifs()
+    {
+        var contenu = LireRessource("seed.sql");
+
+        // Chaque ligne de tarif dans les VALUES contient un tuple ('Service', 'Vêtement', prix).
+        // On compte les lignes qui matchent ce pattern dans les blocs INSERT INTO tarif.
+        // On extrait les blocs VALUES des INSERT INTO tarif et on compte les tuples.
+        var matchesTarif = Regex.Matches(contenu, @"\(\s*'[^']+'\s*,\s*'[^']+'\s*,\s*\d+\s*\)");
+
+        Assert.Equal(16, matchesTarif.Count);
+    }
+
+    [Fact]
+    public void SchemaSql_ContientCommentaireEtVersion2()
+    {
+        var contenu = LireRessource("schema.sql");
+
+        Assert.Contains("commentaire", contenu, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("ALTER TABLE historique_statut ADD COLUMN IF NOT EXISTS commentaire", contenu, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("schema_version", contenu, StringComparison.OrdinalIgnoreCase);
+        Assert.Matches(@"VALUES\s*\(\s*2\s*,", contenu);
+    }
+}
