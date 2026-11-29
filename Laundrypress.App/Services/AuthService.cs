@@ -161,14 +161,8 @@ public class AuthService
         if (string.IsNullOrEmpty(ancien) || !Verifier(ancien, utilisateur.MotDePasseHash))
             return new ResultatOperation(false, "Le mot de passe actuel est incorrect.");
 
-        if (string.IsNullOrEmpty(nouveau) || nouveau.Length < 8)
-            return new ResultatOperation(false, "Le nouveau mot de passe doit contenir au moins 8 caractères.");
-
-        if (!nouveau.Any(char.IsLetter) || !nouveau.Any(char.IsDigit))
-            return new ResultatOperation(false, "Le nouveau mot de passe doit contenir au moins une lettre et un chiffre.");
-
-        if (string.Equals(nouveau, ancien, StringComparison.Ordinal))
-            return new ResultatOperation(false, "Le nouveau mot de passe doit être différent de l'ancien.");
+        if (RegleMotDePasse.Valider(nouveau, ancien) is { } erreurMotDePasse)
+            return new ResultatOperation(false, erreurMotDePasse);
 
         var nouveauHash = Hacher(nouveau);
 

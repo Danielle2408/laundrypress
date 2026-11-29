@@ -107,4 +107,13 @@ public class RessourcesTests
         Assert.Contains("schema_version", contenu, StringComparison.OrdinalIgnoreCase);
         Assert.Matches(@"VALUES\s*\(\s*2\s*,", contenu);
     }
+
+    [Fact]
+    public void SchemaSql_ContientMigrationUniciteLoginVersion4()
+    {
+        var contenu=LireRessource("schema.sql");
+        Assert.Contains("CREATE UNIQUE INDEX IF NOT EXISTS ux_utilisateur_login_lower ON utilisateur (lower(login))",contenu,StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("unique_violation",contenu,StringComparison.OrdinalIgnoreCase);
+        Assert.Matches("VALUES\\s*\\(\\s*4\\s*,",contenu);
+    }
 }

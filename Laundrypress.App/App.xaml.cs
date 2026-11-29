@@ -39,6 +39,7 @@ public partial class App : Application
     /// Service d'authentification et de contrôle des droits d'accès.
     /// </summary>
     public static AuthService Auth { get; } = new AuthService(new UtilisateurRepository(Connexions));
+    public static UtilisateurService Utilisateurs { get; } = new(new UtilisateurRepository(Connexions), new ContexteSessionUtilisateur(Auth), () => Auth.PeutAcceder(Ecrans.Utilisateurs));
 
     /// <summary>
     /// Service centralisé des paramètres du pressing (chargés depuis la base).

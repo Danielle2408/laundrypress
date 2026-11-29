@@ -11,6 +11,7 @@ public class ChangerMotDePasseViewModel : ViewModelBase
 {
     private readonly AuthService _authService;
     private readonly Utilisateur _utilisateur;
+    private readonly bool _changementObligatoire;
 
     private string _motDePasseActuel = string.Empty;
     private string _nouveauMotDePasse = string.Empty;
@@ -22,10 +23,11 @@ public class ChangerMotDePasseViewModel : ViewModelBase
     private string _erreurGenerale = string.Empty;
     private bool _estEnCours;
 
-    public ChangerMotDePasseViewModel(Utilisateur utilisateur, AuthService? authService = null)
+    public ChangerMotDePasseViewModel(Utilisateur utilisateur, AuthService? authService = null, bool changementObligatoire = true)
     {
         _utilisateur = utilisateur ?? throw new ArgumentNullException(nameof(utilisateur));
         _authService = authService ?? App.Auth;
+        _changementObligatoire = changementObligatoire;
 
         ValiderCommand = new RelayCommand(() => _ = ValiderAsync(), () => !EstEnCours);
         AnnulerCommand = new RelayCommand(Annuler, () => !EstEnCours);
@@ -159,7 +161,7 @@ public class ChangerMotDePasseViewModel : ViewModelBase
 
     private void Annuler()
     {
-        _authService.Deconnecter();
+        if (_changementObligatoire) _authService.Deconnecter();
         FermerAvecResultat?.Invoke(false);
     }
 }

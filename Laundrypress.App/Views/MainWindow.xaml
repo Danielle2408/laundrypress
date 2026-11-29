@@ -102,6 +102,13 @@
                 </StackPanel>
 
                 <Button Style="{StaticResource BoutonMenu}"
+                        Command="{Binding ChangerMotDePasseCommand}">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Path Style="{StaticResource StyleIconeTrait}" Data="{StaticResource IconeVerrou}" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Margin="10,0,12,0" />
+                        <TextBlock Text="Changer mon mot de passe" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Button>
+                <Button Style="{StaticResource BoutonMenu}"
                         Command="{Binding DeconnecterCommand}">
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                         <Path Style="{StaticResource StyleIconeTrait}"

@@ -7,6 +7,13 @@ namespace Laundrypress.App.Data;
 /// </summary>
 public interface IUtilisateurRepository
 {
+    IReadOnlyList<UtilisateurListeItem> ObtenirTous() => throw new NotSupportedException();
+    Utilisateur? ObtenirParId(int id) => throw new NotSupportedException();
+    int CompterAdminsActifs() => throw new NotSupportedException();
+    bool LoginExiste(string login, int? saufId = null) => throw new NotSupportedException();
+    ResultatChangementAdmin Modifier(UtilisateurListeItem utilisateur, int utilisateurCourantId) => throw new NotSupportedException();
+    ResultatChangementAdmin ChangerEtat(int id, bool actif, int utilisateurCourantId) => throw new NotSupportedException();
+    void ReinitialiserMotDePasse(int id, string hash) => MettreAJourMotDePasse(id, hash, true);
     /// <summary>
     /// Recherche un utilisateur par son identifiant de connexion (insensible à la casse, après Trim).
     /// Renvoie null s'il n'existe pas.
