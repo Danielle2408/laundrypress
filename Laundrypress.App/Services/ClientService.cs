@@ -105,6 +105,7 @@ public partial class ClientService
     /// <summary>Retrouve un client à partir de n'importe quelle forme valide de son téléphone.</summary>
     public async Task<Client?> ObtenirParTelephoneAsync(string saisie)
     {
+        if (!_aAutorisation()) return null;
         var telephone = TelephoneHelper.Normaliser(saisie);
         if (!telephone.Valide || string.IsNullOrWhiteSpace(telephone.Valeur)) return null;
         try

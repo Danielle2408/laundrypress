@@ -17,6 +17,7 @@
                      Text="{Binding Texte, ElementName=Racine, UpdateSourceTrigger=PropertyChanged}"
                      IsReadOnly="{Binding EstLectureSeule, ElementName=Racine}"
                      AcceptsReturn="{Binding PlusieursLignes, ElementName=Racine}"
+                     MaxLength="{Binding LongueurMaximale, ElementName=Racine}"
                      helpers:ProprietesStyle.EnErreur="{Binding AUneErreur, ElementName=Racine}" />
 
             <!-- Texte indicatif masqué dès que l'utilisateur saisit une valeur -->

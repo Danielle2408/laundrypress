@@ -503,6 +503,17 @@ public class CommandeServiceTests
         Assert.Equal(2250m, resultat.Total);
     }
 
+    [Fact]
+    public void CalculerDetail_ScenariosDeDepot_RespectentLesReglesDePrixEtFidelite()
+    {
+        var service = CreerService();
+        var lignes = new[] { (3, 500m), (1, 4000m) };
+        Assert.Equal(5500m, service.CalculerDetail(lignes, urgent: false, remisePourcent: 0).Total);
+        Assert.Equal(7150m, service.CalculerDetail(lignes, urgent: true, remisePourcent: 0).Total);
+        Assert.Equal(4950m, service.CalculerDetail(lignes, urgent: false, remisePourcent: 10).Total);
+        Assert.Equal(6435m, service.CalculerDetail(lignes, urgent: true, remisePourcent: 10).Total);
+    }
+
     // ==================== CALCULER DATE PREVUE (RÈGLE 4.3) ====================
 
     [Fact]

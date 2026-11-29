@@ -56,6 +56,9 @@ public partial class ChampTexte : UserControl
     public static readonly DependencyProperty PlusieursLignesProperty = DependencyProperty.Register(
         nameof(PlusieursLignes), typeof(bool), typeof(ChampTexte), new PropertyMetadata(false, OnModeLignesChange));
 
+    public static readonly DependencyProperty LongueurMaximaleProperty = DependencyProperty.Register(
+        nameof(LongueurMaximale), typeof(int), typeof(ChampTexte), new PropertyMetadata(int.MaxValue, OnLongueurChange));
+
     public ChampTexte()
     {
         InitializeComponent();
@@ -110,6 +113,7 @@ public partial class ChampTexte : UserControl
     }
 
     public bool PlusieursLignes { get => (bool)GetValue(PlusieursLignesProperty); set => SetValue(PlusieursLignesProperty, value); }
+    public int LongueurMaximale { get => (int)GetValue(LongueurMaximaleProperty); set => SetValue(LongueurMaximaleProperty, value); }
 
     private static void OnVisibiliteChangee(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
@@ -132,6 +136,13 @@ public partial class ChampTexte : UserControl
         var plusieursLignes = (bool)e.NewValue;
         champ.ZoneSaisie.TextWrapping = plusieursLignes ? TextWrapping.Wrap : TextWrapping.NoWrap;
         champ.ZoneSaisie.VerticalScrollBarVisibility = plusieursLignes ? ScrollBarVisibility.Auto : ScrollBarVisibility.Disabled;
+        champ.ZoneSaisie.Height = plusieursLignes ? 88 : 40;
+    }
+
+    private static void OnLongueurChange(DependencyObject d, DependencyPropertyChangedEventArgs e)
+    {
+        if (d is ChampTexte champ && champ.ZoneSaisie is not null)
+            champ.ZoneSaisie.MaxLength = Math.Max(0, (int)e.NewValue);
     }
 
     private void MettreAJourVisibilites()

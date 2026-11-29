@@ -1,6 +1,7 @@
 using System.Windows;
 using Laundrypress.App.Data;
 using Laundrypress.App.Helpers;
+using Laundrypress.App.Models;
 using Laundrypress.App.Services;
 using Laundrypress.App.Views;
 
@@ -13,6 +14,17 @@ namespace Laundrypress.App;
 /// </summary>
 public partial class App : Application
 {
+    public App()
+    {
+        Session.Changee += (_, _) =>
+        {
+            if (!Session.EstConnecte) BrouillonDepot.Reinitialiser();
+        };
+    }
+
+    /// <summary>Brouillon unique conservé jusqu'à la fin de la session utilisateur.</summary>
+    public static DepotBrouillon BrouillonDepot { get; } = new();
+
     /// <summary>
     /// Service de configuration (lecture/écriture de appsettings.json).
     /// </summary>

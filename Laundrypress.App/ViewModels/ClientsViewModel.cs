@@ -793,7 +793,10 @@ public class ClientsViewModel : ViewModelBase, IDisposable
         if (AModificationsNonEnregistrees && !_confirmer("Abandonner les modifications en cours ?"))
             return;
 
-        NavigationService.Naviguer(Ecrans.Depot);
+        var parametre = EstClientExistant && ClientSelectionne is not null
+            ? new ParametreDepotClient(ClientSelectionne.Id)
+            : null;
+        NavigationService.Naviguer(Ecrans.Depot, parametre);
     }
 
     // ==================== HELPERS INTERNES ====================
