@@ -122,9 +122,9 @@ public sealed class CaisseTests
         {
             Paiements =
             [
-                Paiement(1, 1500m, ModePaiement.Especes),
-                Paiement(2, 2500m, ModePaiement.MobileMoney),
-                Paiement(3, 1000m, ModePaiement.Carte)
+                Paiement(1, 1500m, ModePaiement.Especes, new DateTime(2026, 11, 29)),
+                Paiement(2, 2500m, ModePaiement.MobileMoney, new DateTime(2026, 11, 29)),
+                Paiement(3, 1000m, ModePaiement.Carte, new DateTime(2026, 11, 29))
             ]
         };
         var service = new CaisseService(depot, new ParametresFaux(), () => true, () => new DateTime(2026, 11, 29));
@@ -182,10 +182,10 @@ public sealed class CaisseTests
         finally { if (File.Exists(chemin)) File.Delete(chemin); }
     }
 
-    private static PaiementDetail Paiement(int id, decimal montant, ModePaiement mode) => new()
+    private static PaiementDetail Paiement(int id, decimal montant, ModePaiement mode, DateTime? datePaiement = null) => new()
     {
         Id = id, CommandeId = id, Montant = montant, Mode = mode,
-        DatePaiement = new DateTime(2026, 11, 28, 14, 30, 0), UtilisateurId = 1
+        DatePaiement = datePaiement ?? new DateTime(2026, 11, 28, 14, 30, 0), UtilisateurId = 1
     };
 
     private static CommandeListeItem Commande(int id, decimal total, decimal paye, StatutCommande statut, DateTime datePrevue) => new()

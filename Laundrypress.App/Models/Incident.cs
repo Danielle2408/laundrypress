@@ -12,4 +12,7 @@ public class Incident
     public DateTime DateIncident { get; set; }
     public bool Resolu { get; set; }
     public string? Resolution { get; set; }
+    public int? UtilisateurId { get; set; }
+    public DateTime? DateResolution { get; set; }
+    public int? ResoluPar { get; set; }
 }

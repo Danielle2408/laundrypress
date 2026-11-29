@@ -175,6 +175,7 @@
                         </StackPanel>
                     </ScrollViewer>
                     <StackPanel Grid.Row="1" Background="{StaticResource BrosseCarte}" Margin="16">
+                        <Button Style="{StaticResource BoutonSecondaire}" Content="Déclarer un incident" Command="{Binding DeclarerIncidentCommand}" Margin="0,0,0,8" Visibility="{Binding PeutDeclarerIncident, Converter={StaticResource BoolVisibilite}}" />
                         <Button Style="{StaticResource BoutonPrimaire}" Content="{Binding StatutAction, Converter={StaticResource ActionAvancerConverter}}" Command="{Binding AvancerCommand}" Margin="0,0,0,8" Visibility="{Binding Actions.PeutAvancer, Converter={StaticResource BoolVisibilite}}" IsEnabled="{Binding ActionEnCours, Converter={StaticResource InverseBoolConverter}}" />
                         <Button Style="{StaticResource BoutonPrimaire}" Content="Aller au retrait" Command="{Binding RetraitCommand}" Margin="0,0,0,8" Visibility="{Binding Actions.PeutAllerAuRetrait, Converter={StaticResource BoolVisibilite}}" IsEnabled="{Binding ActionEnCours, Converter={StaticResource InverseBoolConverter}}" />
                         <Button Style="{StaticResource BoutonSecondaire}" Content="Renvoyer en traitement" Command="{Binding RelaverCommand}" Margin="0,0,0,8" Visibility="{Binding Actions.PeutRelaver, Converter={StaticResource BoolVisibilite}}" IsEnabled="{Binding ActionEnCours, Converter={StaticResource InverseBoolConverter}}" />

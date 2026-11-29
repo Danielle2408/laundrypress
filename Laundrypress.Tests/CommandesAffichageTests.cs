@@ -1,11 +1,25 @@
 using System.Globalization;
 using Laundrypress.App.Helpers;
 using Laundrypress.App.Models;
+using Laundrypress.App.Services;
 
 namespace Laundrypress.Tests;
 
-public class CommandesAffichageTests
+[Collection("EtatStatique")]
+public class CommandesAffichageTests : IDisposable
 {
+    public CommandesAffichageTests()
+    {
+        Session.Fermer();
+        ParametreNavigation.Effacer();
+    }
+
+    public void Dispose()
+    {
+        Session.Fermer();
+        ParametreNavigation.Effacer();
+    }
+
     [Theory]
     [InlineData(StatutCommande.Recu, 0)]
     [InlineData(StatutCommande.EnTraitement, 1)]

@@ -10,17 +10,19 @@ namespace Laundrypress.Tests;
 /// Aucune dépendance à PostgreSQL ni à WPF.
 /// Partage la collection "Session" pour éviter les accès concurrents à Session statique.
 /// </summary>
-[Collection("Session")]
+[Collection("EtatStatique")]
 public class ParametresServiceTests : IDisposable
 {
     public ParametresServiceTests()
     {
         Session.Fermer();
+        ParametreNavigation.Effacer();
     }
 
     public void Dispose()
     {
         Session.Fermer();
+        ParametreNavigation.Effacer();
     }
     // ==================== FAUX DÉPÔT EN MÉMOIRE ====================
 
