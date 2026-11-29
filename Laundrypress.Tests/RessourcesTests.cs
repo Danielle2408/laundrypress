@@ -25,6 +25,28 @@ public class RessourcesTests
     }
 
     [Fact]
+    public void SchemaSql_EmbarqueLaMigrationTraçabiliteDesIncidents()
+    {
+        var assembly = typeof(Laundrypress.App.App).Assembly;
+        Assert.Single(assembly.GetManifestResourceNames(), n => n == "schema.sql");
+
+        var contenu = LireRessource("schema.sql");
+        var tableIncident = Regex.Match(contenu,
+            @"CREATE TABLE IF NOT EXISTS incident\s*\((?<colonnes>.*?)\);",
+            RegexOptions.Singleline | RegexOptions.IgnoreCase);
+        Assert.True(tableIncident.Success, "La définition de la table incident doit exister.");
+        foreach (var colonne in new[] { "utilisateur_id", "date_resolution", "resolu_par" })
+        {
+            Assert.Contains(colonne, tableIncident.Groups["colonnes"].Value, StringComparison.OrdinalIgnoreCase);
+            Assert.Contains($"ALTER TABLE incident ADD COLUMN IF NOT EXISTS {colonne}", contenu, StringComparison.OrdinalIgnoreCase);
+        }
+
+        Assert.Contains("CREATE INDEX IF NOT EXISTS idx_incident_commande ON incident(commande_id)", contenu, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("CREATE INDEX IF NOT EXISTS idx_incident_resolu ON incident(resolu)", contenu, StringComparison.OrdinalIgnoreCase);
+        Assert.Matches(@"VALUES\s*\(\s*3\s*,\s*'Traçabilité des incidents'\s*\)", contenu);
+    }
+
+    [Fact]
     public void SeedSql_EstLisible()
     {
         var contenu = LireRessource("seed.sql");

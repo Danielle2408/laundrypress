@@ -8,7 +8,7 @@ namespace Laundrypress.Tests;
 /// <summary>
 /// Tests complets de AuthService avec un faux dépôt en mémoire et une horloge simulée.
 /// </summary>
-[Collection("Session")]
+[Collection("EtatStatique")]
 public class AuthServiceTests : IDisposable
 {
     private sealed class FauxUtilisateurRepository : IUtilisateurRepository
@@ -56,6 +56,7 @@ public class AuthServiceTests : IDisposable
     public AuthServiceTests()
     {
         Session.Fermer();
+        ParametreNavigation.Effacer();
         _depot = new FauxUtilisateurRepository();
         _maintenant = new DateTime(2026, 11, 28, 10, 0, 0);
         _auth = new AuthService(_depot, () => _maintenant);
@@ -64,6 +65,7 @@ public class AuthServiceTests : IDisposable
     public void Dispose()
     {
         Session.Fermer();
+        ParametreNavigation.Effacer();
     }
 
     private Utilisateur AjouterUtilisateurTest(

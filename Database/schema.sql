@@ -107,8 +107,16 @@ CREATE TABLE IF NOT EXISTS incident (
     description         text NOT NULL,
     date_incident       timestamp without time zone DEFAULT now(),
     resolu              boolean NOT NULL DEFAULT false,
-    resolution          text
+    resolution          text,
+    utilisateur_id      integer REFERENCES utilisateur(id),
+    date_resolution     timestamp,
+    resolu_par          integer REFERENCES utilisateur(id)
 );
+
+-- Ajoute la traçabilité aux bases créées avant M10.
+ALTER TABLE incident ADD COLUMN IF NOT EXISTS utilisateur_id integer REFERENCES utilisateur(id);
+ALTER TABLE incident ADD COLUMN IF NOT EXISTS date_resolution timestamp;
+ALTER TABLE incident ADD COLUMN IF NOT EXISTS resolu_par integer REFERENCES utilisateur(id);
 
 -- Historique des changements de statut (audit)
 CREATE TABLE IF NOT EXISTS historique_statut (
@@ -140,7 +148,11 @@ CREATE INDEX IF NOT EXISTS ix_ligne_commande_commande_id ON ligne_commande (comm
 CREATE INDEX IF NOT EXISTS ix_paiement_commande_id   ON paiement (commande_id);
 CREATE INDEX IF NOT EXISTS ix_paiement_date_paiement ON paiement (date_paiement);
 CREATE INDEX IF NOT EXISTS ix_historique_statut_commande_id ON historique_statut (commande_id);
-CREATE INDEX IF NOT EXISTS ix_incident_commande_id   ON incident (commande_id);
+-- Remplace les anciens noms d'index incidents sans conserver deux index identiques.
+DROP INDEX IF EXISTS ix_incident_commande_id;
+DROP INDEX IF EXISTS ix_incident_resolu;
+CREATE INDEX IF NOT EXISTS idx_incident_commande ON incident(commande_id);
+CREATE INDEX IF NOT EXISTS idx_incident_resolu ON incident(resolu);
 
 -- ======================= VERSION =======================
 -- Marque le schéma comme appliqué (sans effet si déjà présent)
@@ -151,4 +163,8 @@ ON CONFLICT DO NOTHING;
 
 INSERT INTO schema_version (version, description)
 VALUES (2, 'Commentaire sur l''historique des statuts')
+ON CONFLICT DO NOTHING;
+
+INSERT INTO schema_version (version, description)
+VALUES (3, 'Traçabilité des incidents')
 ON CONFLICT DO NOTHING;

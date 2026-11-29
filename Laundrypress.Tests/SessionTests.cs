@@ -1,5 +1,6 @@
 using Laundrypress.App.Models;
 using Laundrypress.App.Services;
+using Laundrypress.App.Helpers;
 
 namespace Laundrypress.Tests;
 
@@ -7,17 +8,19 @@ namespace Laundrypress.Tests;
 /// Tests de la gestion de session statique.
 /// Regroupés dans une collection dédiée pour éviter les interférences en parallèle.
 /// </summary>
-[Collection("Session")]
+[Collection("EtatStatique")]
 public class SessionTests : IDisposable
 {
     public SessionTests()
     {
         Session.Fermer();
+        ParametreNavigation.Effacer();
     }
 
     public void Dispose()
     {
         Session.Fermer();
+        ParametreNavigation.Effacer();
     }
 
     [Fact]

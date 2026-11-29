@@ -32,11 +32,13 @@ public sealed class CommandesViewModel : ViewModelBase
     private long _versionDetail;
     private bool _chargementInitialTermine;
     private Dictionary<StatutCommande, int> _comptes = [];
+    private string? _ticketDepuisIncidents;
 
     public CommandesViewModel()
     {
         EstAutorise = App.Auth.PeutAcceder(Ecrans.Commandes);
-        ParametreNavigation.Consommer<object>(); // Le contrat de navigation est partagé avec Dépôt et Retrait.
+        _ticketDepuisIncidents = ParametreNavigation.Consommer<string>();
+        _texteRecherche = _ticketDepuisIncidents ?? string.Empty;
         NouveauDepotCommand = new RelayCommand(() => NavigationService.Naviguer(Ecrans.Depot), () => App.Auth.PeutAcceder(Ecrans.Depot));
         ActualiserCommand = new RelayCommand(async () => await ActualiserAsync());
         ChoisirStatutCommand = new RelayCommand(p => { if (p is FiltreStatut f) StatutFiltre = f.Statut; });
@@ -46,6 +48,11 @@ public sealed class CommandesViewModel : ViewModelBase
         RetraitCommand = new RelayCommand(() => NavigationService.Naviguer(Ecrans.Retrait, Selection?.NumeroTicket));
         RelaverCommand = new RelayCommand(async () => await RelaverAsync());
         AnnulerCommand = new RelayCommand(async () => await AnnulerAsync(), () => !ActionEnCours);
+        DeclarerIncidentCommand = new RelayCommand(() =>
+        {
+            if (Selection is { } commande)
+                NavigationService.Naviguer(Ecrans.Incidents, new ParametreIncidentTicket(commande.NumeroTicket));
+        }, () => PeutDeclarerIncident && Selection is not null);
         _ = ChargerInitialAsync();
     }
 
@@ -60,6 +67,8 @@ public sealed class CommandesViewModel : ViewModelBase
     public RelayCommand RetraitCommand { get; }
     public RelayCommand RelaverCommand { get; }
     public RelayCommand AnnulerCommand { get; }
+    public RelayCommand DeclarerIncidentCommand { get; }
+    public bool PeutDeclarerIncident => App.Auth.PeutAcceder(Ecrans.Incidents);
     public StatutCommande StatutAction => Selection?.Statut switch
     { StatutCommande.Recu => StatutCommande.EnTraitement, StatutCommande.EnTraitement => StatutCommande.Pret, _ => StatutCommande.Recu };
     public bool NouveauDepotVisible => App.Auth.PeutAcceder(Ecrans.Depot);
@@ -83,7 +92,7 @@ public sealed class CommandesViewModel : ViewModelBase
     public CommandeListeItem? Selection
     {
         get => _selection;
-        set { if (SetProperty(ref _selection, value)) { OnPropertyChanged(nameof(AfficherDetail)); OnPropertyChanged(nameof(StatutAction)); OnPropertyChanged(nameof(Actions)); OnPropertyChanged(nameof(TexteFin)); OnPropertyChanged(nameof(SelectionTerminee)); _ = ChargerDetailAsync(value); } }
+        set { if (SetProperty(ref _selection, value)) { OnPropertyChanged(nameof(AfficherDetail)); OnPropertyChanged(nameof(StatutAction)); OnPropertyChanged(nameof(Actions)); OnPropertyChanged(nameof(TexteFin)); OnPropertyChanged(nameof(SelectionTerminee)); DeclarerIncidentCommand.RaiseCanExecuteChanged(); _ = ChargerDetailAsync(value); } }
     }
     public bool AfficherDetail => Selection is not null;
     public DetailCommande? Detail { get => _detail; private set => SetProperty(ref _detail, value); }
@@ -114,6 +123,11 @@ public sealed class CommandesViewModel : ViewModelBase
         if (!resultat.Succes) { NotificationService.Erreur(resultat.Message); return; }
         Commandes.Clear(); foreach (var commande in resultat.Commandes) Commandes.Add(commande);
         Total = resultat.Total;
+        if (!string.IsNullOrWhiteSpace(_ticketDepuisIncidents))
+        {
+            Selection = Commandes.FirstOrDefault(c => string.Equals(c.NumeroTicket, _ticketDepuisIncidents, StringComparison.OrdinalIgnoreCase));
+            _ticketDepuisIncidents = null;
+        }
         if (selectionId.HasValue) Selection = Commandes.FirstOrDefault(c => c.Id == selectionId.Value);
         NotifierListe();
     }

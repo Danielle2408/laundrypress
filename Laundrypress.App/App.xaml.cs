@@ -90,6 +90,13 @@ public partial class App : Application
 
     public static RecuService Recus { get; } = new RecuService(new PaiementRepository(Connexions), Parametres);
 
+    public static CaisseService Caisse { get; } = new CaisseService(
+        new PaiementRepository(Connexions), Parametres, () => Auth.PeutAcceder(Ecrans.Caisse));
+
+    public static IncidentService Incidents { get; } = new IncidentService(
+        new IncidentRepository(Connexions), new CommandeRepository(Connexions), Parametres,
+        new ContexteSessionUtilisateur(Auth), () => Auth.PeutAcceder(Ecrans.Incidents));
+
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
