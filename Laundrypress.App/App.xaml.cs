@@ -40,6 +40,10 @@ public partial class App : Application
     /// </summary>
     public static AuthService Auth { get; } = new AuthService(new UtilisateurRepository(Connexions));
     public static UtilisateurService Utilisateurs { get; } = new(new UtilisateurRepository(Connexions), new ContexteSessionUtilisateur(Auth), () => Auth.PeutAcceder(Ecrans.Utilisateurs));
+    public static StatsService Stats { get; } = new(new StatsRepository(Connexions), () => Auth.PeutAcceder(Ecrans.Statistiques));
+#if DEBUG
+    public static DonneesDemoService DonneesDemo { get; } = new(Connexions);
+#endif
 
     /// <summary>
     /// Service centralisé des paramètres du pressing (chargés depuis la base).

@@ -83,6 +83,7 @@
 
             <!-- Pied du menu : utilisateur connecté et déconnexion -->
             <StackPanel Grid.Row="2" Margin="0,8,0,16">
+                <Button x:Name="GalerieDemoButton" Style="{StaticResource BoutonMenu}" Content="Outils démo" Click="GalerieDemo_Click" Visibility="Collapsed"/>
                 <Border Height="1"
                         Background="{StaticResource BrosseMenuSeparateur}"
                         Margin="16,0,16,12" />

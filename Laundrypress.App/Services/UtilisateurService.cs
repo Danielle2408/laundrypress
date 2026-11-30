@@ -59,7 +59,10 @@ public sealed class UtilisateurService
         catch(Exception ex) { Journal.Erreur("Lecture du compte utilisateur impossible",ex); return new(false,"Base de données injoignable. Vérifiez la connexion au serveur."); }
         if (existant is null) return new(false,"Utilisateur introuvable.");
         if (id==courant.Id && role!=courant.Role) return new(false,ReglesUtilisateurs.RaisonComptePropre);
-        var evaluation=ReglesUtilisateurs.Evaluer(existant,courant,_depot.CompterAdminsActifs());
+        int adminsActifs;
+        try { adminsActifs=_depot.CompterAdminsActifs(); }
+        catch(Exception ex) { Journal.Erreur("Comptage des administrateurs actifs impossible",ex); return new(false,"Base de données injoignable. Vérifiez la connexion au serveur."); }
+        var evaluation=ReglesUtilisateurs.Evaluer(existant,courant,adminsActifs);
         if(role!=existant.Role && !evaluation.PeutChangerRole) return new(false,evaluation.RaisonChangerRole??ReglesUtilisateurs.RaisonDernierAdmin);
         var item = Projection(existant); item.Nom=nom.Trim(); item.Login=login.Trim(); item.Role=role;
         ResultatChangementAdmin resultat;
@@ -82,7 +85,10 @@ public sealed class UtilisateurService
         try { cible=_depot.ObtenirParId(id); }
         catch(Exception ex) { Journal.Erreur("Lecture du compte utilisateur impossible",ex); return new(false,"Base de données injoignable. Vérifiez la connexion au serveur."); }
         if(cible is null) return new(false,"Utilisateur introuvable.");
-        var evaluation=ReglesUtilisateurs.Evaluer(cible,courant,_depot.CompterAdminsActifs());
+        int adminsActifs;
+        try { adminsActifs=_depot.CompterAdminsActifs(); }
+        catch(Exception ex) { Journal.Erreur("Comptage des administrateurs actifs impossible",ex); return new(false,"Base de données injoignable. Vérifiez la connexion au serveur."); }
+        var evaluation=ReglesUtilisateurs.Evaluer(cible,courant,adminsActifs);
         if(!actif && !evaluation.PeutDesactiver) return new(false,evaluation.RaisonDesactiver??ReglesUtilisateurs.RaisonDernierAdmin);
         ResultatChangementAdmin resultat;
         try { resultat=_depot.ChangerEtat(id,actif,courant.Id); }

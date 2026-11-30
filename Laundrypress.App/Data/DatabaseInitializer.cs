@@ -48,7 +48,7 @@ public class DatabaseInitializer
                 transaction: transaction);
 
             // Applique le schéma (idempotent grâce à IF NOT EXISTS)
-            var scriptSchema = LireRessource("schema.sql");
+            var scriptSchema = LireRessourceEmbarquee("schema.sql");
             await connexion.ExecuteAsync(scriptSchema, transaction: transaction);
 
             Journal.Info("Schéma de la base appliqué avec succès");
@@ -56,7 +56,7 @@ public class DatabaseInitializer
             // Données de départ uniquement si la base était vierge
             if (baseVierge)
             {
-                var scriptSeed = LireRessource("seed.sql");
+                var scriptSeed = LireRessourceEmbarquee("seed.sql");
                 await connexion.ExecuteAsync(scriptSeed, transaction: transaction);
                 Journal.Info("Données de départ insérées (base vierge)");
             }
@@ -93,7 +93,7 @@ public class DatabaseInitializer
     /// <summary>
     /// Lit un script SQL embarqué en tant que ressource de l'assembly.
     /// </summary>
-    private static string LireRessource(string nom)
+    public static string LireRessourceEmbarquee(string nom)
     {
         var assembly = Assembly.GetExecutingAssembly();
         using var flux = assembly.GetManifestResourceStream(nom)

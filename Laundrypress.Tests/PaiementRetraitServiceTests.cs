@@ -176,7 +176,7 @@ public sealed class PaiementRetraitServiceTests
         public Dictionary<StatutCommande, int> CompterParStatut() => throw new NotImplementedException();
         public List<LigneCommandeDetail> ObtenirLignes(int commandeId) => [];
         public List<HistoriqueStatutDetail> ObtenirHistorique(int commandeId) => [];
-        public int CompterTicketsDuJour(DateTime jour) => throw new NotImplementedException();
+        public int ObtenirDernierNumeroTicket(DateTime jour) => throw new NotImplementedException();
         public List<CommandeListeItem> ObtenirEnRetard() => throw new NotImplementedException();
     }
 

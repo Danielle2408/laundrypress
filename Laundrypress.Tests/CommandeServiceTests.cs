@@ -253,11 +253,12 @@ public class CommandeServiceTests
             return true;
         }
 
-        public int CompterTicketsDuJour(DateTime jour)
+        public int ObtenirDernierNumeroTicket(DateTime jour)
         {
             if (ExceptionSimulee is not null) throw ExceptionSimulee;
             var prefixe = $"PR-{jour:yyyyMMdd}-";
-            return Commandes.Count(c => c.NumeroTicket.StartsWith(prefixe, StringComparison.Ordinal));
+            return Commandes.Where(c => c.NumeroTicket.StartsWith(prefixe, StringComparison.Ordinal))
+                .Select(c => int.TryParse(c.NumeroTicket[^4..], out var valeur) ? valeur : 0).DefaultIfEmpty(0).Max();
         }
 
         public List<CommandeListeItem> ObtenirEnRetard()
@@ -616,6 +617,14 @@ public class CommandeServiceTests
         var ticket = await service.GenererNumeroTicketAsync(jour);
 
         Assert.Equal(attendu, ticket);
+    }
+
+    [Fact]
+    public async Task GenererNumeroTicketAsync_UtiliseLeSuffixeMaximumMalgreUnTrou()
+    {
+        var jour=new DateTime(2026,11,24);
+        _depot.Commandes.AddRange([new Commande{Id=1,NumeroTicket="PR-20261124-0001"},new Commande{Id=3,NumeroTicket="PR-20261124-0003"}]);
+        Assert.Equal("PR-20261124-0004",await CreerService().GenererNumeroTicketAsync(jour));
     }
 
     // ==================== CRÉATION DE COMMANDE ====================

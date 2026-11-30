@@ -307,18 +307,16 @@ public class CommandeRepository : ICommandeRepository
         });
     }
 
-    public int CompterTicketsDuJour(DateTime jour)
+    public int ObtenirDernierNumeroTicket(DateTime jour)
     {
-        var prefixe = $"PR-{jour:yyyyMMdd}-";
-        var motif = $"{SqlLikeHelper.Echapper(prefixe)}%";
-
         const string sql = @"
-            SELECT COUNT(*)::int
+            SELECT COALESCE(MAX(RIGHT(numero_ticket, 4)::int), 0)
             FROM commande
-            WHERE numero_ticket LIKE @motif ESCAPE '\';";
+            WHERE numero_ticket LIKE @prefixe || '%'
+              AND numero_ticket ~ ('^PR-' || @date || '-[0-9]{4}$');";
 
         using var connexion = _fabrique.Creer();
-        return connexion.ExecuteScalar<int>(sql, new { motif });
+        return connexion.ExecuteScalar<int>(sql, new { prefixe = $"PR-{jour:yyyyMMdd}-", date = jour.ToString("yyyyMMdd") });
     }
 
     public List<CommandeListeItem> ObtenirEnRetard()

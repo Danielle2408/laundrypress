@@ -237,7 +237,7 @@ public sealed class IncidentServiceTests
         public List<LigneCommandeDetail> ObtenirLignes(int commandeId) => [];
         public List<HistoriqueStatutDetail> ObtenirHistorique(int commandeId) => [];
         public bool ChangerStatut(int commandeId, StatutCommande ancienStatut, StatutCommande nouveauStatut, int utilisateurId, string? commentaire, DateTime? dateRetrait, DbTransaction? transaction = null) => false;
-        public int CompterTicketsDuJour(DateTime jour) => 0;
+        public int ObtenirDernierNumeroTicket(DateTime jour) => 0;
         public List<CommandeListeItem> ObtenirEnRetard() => [];
     }
 

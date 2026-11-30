@@ -19,6 +19,7 @@
   <ItemGroup>
     <EmbeddedResource Include="..\Database\schema.sql" LogicalName="schema.sql" />
     <EmbeddedResource Include="..\Database\seed.sql" LogicalName="seed.sql" />
+    <EmbeddedResource Include="..\Database\seed_demo.sql" LogicalName="seed_demo.sql" />
   </ItemGroup>
 
   <!-- Copie le fichier de configuration local s'il existe (jamais commité) -->

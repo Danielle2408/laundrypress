@@ -136,8 +136,8 @@ public class CommandeService
     /// </summary>
     public async Task<string> GenererNumeroTicketAsync(DateTime date)
     {
-        var existants = await Task.Run(() => _depot.CompterTicketsDuJour(date));
-        return $"PR-{date:yyyyMMdd}-{existants + 1:D4}";
+        var dernier = await Task.Run(() => _depot.ObtenirDernierNumeroTicket(date));
+        return $"PR-{date:yyyyMMdd}-{dernier + 1:D4}";
     }
 
     /// <summary>

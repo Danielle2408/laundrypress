@@ -47,6 +47,17 @@ public static class MonnaieHelper
             : $"{nombre}{EspaceInsecable}{devise.Trim()}";
     }
 
+    /// <summary>Réduit un montant pour les axes de graphique sans dépendre de la culture du poste.</summary>
+    public static string FormatCompact(decimal montant)
+    {
+        var absolu=Math.Abs(montant);
+        if(absolu<1000m)return montant.ToString("0",CultureInfo.InvariantCulture);
+        var diviseur=absolu>=1_000_000m?1_000_000m:1_000m;
+        var suffixe=diviseur==1_000_000m?" M":" k";
+        var valeur=montant/diviseur;
+        return valeur.ToString("0.#",CultureInfo.InvariantCulture).Replace('.',',')+suffixe;
+    }
+
     /// <summary>
     /// Analyse un montant saisi par l'utilisateur (ex. "1500", "1 500", "1500 FCFA", "1500 F").
     /// Un texte vide ou blanc est valide avec Valeur null (cellule vide).

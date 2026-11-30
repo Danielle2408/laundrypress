@@ -25,6 +25,9 @@ public partial class MainWindow : Window
             Close();
         };
         DataContext = _viewModel;
+#if DEBUG
+        GalerieDemoButton.Visibility=Visibility.Visible;
+#endif
 
         Loaded += (_, _) =>
         {
@@ -49,4 +52,11 @@ public partial class MainWindow : Window
     /// ou pour quitter définitivement l'application.
     /// </summary>
     public bool EstFermeturePourDeconnexion { get; private set; }
+
+    private void GalerieDemo_Click(object sender,RoutedEventArgs e)
+    {
+#if DEBUG
+        var fenetre=new GalerieWindow{Owner=this};fenetre.ShowDialog();
+#endif
+    }
 }

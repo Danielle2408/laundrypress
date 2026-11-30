@@ -109,6 +109,14 @@ public class RessourcesTests
     }
 
     [Fact]
+    public void SeedDemo_EstEmbarqueEtSansSuppressionDestructive()
+    {
+        var contenu=LireRessource("seed_demo.sql");
+        Assert.Contains("[DEMO]",contenu);Assert.Contains("@demo.laundrypress",contenu);
+        Assert.DoesNotContain("DROP ",contenu,StringComparison.OrdinalIgnoreCase);Assert.DoesNotContain("TRUNCATE",contenu,StringComparison.OrdinalIgnoreCase);
+    }
+
+    [Fact]
     public void SchemaSql_ContientMigrationUniciteLoginVersion4()
     {
         var contenu=LireRessource("schema.sql");
