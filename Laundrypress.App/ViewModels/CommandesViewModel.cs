@@ -37,7 +37,11 @@ public sealed class CommandesViewModel : ViewModelBase
     public CommandesViewModel()
     {
         EstAutorise = App.Auth.PeutAcceder(Ecrans.Commandes);
-        _ticketDepuisIncidents = ParametreNavigation.Consommer<string>();
+        var parametre=ParametreNavigation.ConsommerObjet();
+        _ticketDepuisIncidents=parametre switch { string ticket=>ticket, ParametreIncidentTicket incident=>incident.NumeroTicket, _=>null };
+        var filtreInitial=FiltreCommandes.VersEtat(parametre as ParametreCommandesFiltre);
+        _statutFiltre=filtreInitial.Statut;
+        _enRetardSeulement=filtreInitial.EnRetardSeulement;
         _texteRecherche = _ticketDepuisIncidents ?? string.Empty;
         NouveauDepotCommand = new RelayCommand(() => NavigationService.Naviguer(Ecrans.Depot), () => App.Auth.PeutAcceder(Ecrans.Depot));
         ActualiserCommand = new RelayCommand(async () => await ActualiserAsync());

@@ -239,6 +239,7 @@ public sealed class IncidentServiceTests
         public bool ChangerStatut(int commandeId, StatutCommande ancienStatut, StatutCommande nouveauStatut, int utilisateurId, string? commentaire, DateTime? dateRetrait, DbTransaction? transaction = null) => false;
         public int ObtenirDernierNumeroTicket(DateTime jour) => 0;
         public List<CommandeListeItem> ObtenirEnRetard() => [];
+        public List<CommandeListeItem> ObtenirEnCoursLesPlusAnciennes(int limite=5) => [];
     }
 
     private sealed class ContexteTests : IContexteUtilisateur { public Utilisateur? UtilisateurCourant { get; set; } }

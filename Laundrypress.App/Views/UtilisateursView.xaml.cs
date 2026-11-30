@@ -29,6 +29,9 @@ public partial class UtilisateursView : UserControl
     }
     private void Filtrer()
     {
+        // Le ComboBox peut lever SelectionChanged pendant InitializeComponent,
+        // avant la création de la grille et des champs de recherche.
+        if (Recherche is null || FiltreActif is null || Grille is null) return;
         var texte=Recherche.Text.Trim(); var etat=FiltreActif.SelectedIndex;
         Grille.ItemsSource=_items.Where(x=>(etat==0 || x.Actif==(etat==1)) && (texte.Length==0 || x.Nom.Contains(texte,StringComparison.OrdinalIgnoreCase) || x.Login.Contains(texte,StringComparison.OrdinalIgnoreCase))).ToList();
     }

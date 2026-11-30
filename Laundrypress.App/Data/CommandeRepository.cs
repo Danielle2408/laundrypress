@@ -345,6 +345,13 @@ public class CommandeRepository : ICommandeRepository
         return connexion.Query<CommandeListeItem>(sql, new { maintenant = DateTime.Now }).AsList();
     }
 
+    public List<CommandeListeItem> ObtenirEnCoursLesPlusAnciennes(int limite=5)
+    {
+        const string sql=@"SELECT c.id,c.numero_ticket,c.client_id,cl.nom AS client_nom,cl.telephone AS client_telephone,c.date_depot,c.date_prevue,c.date_retrait,c.statut,c.urgent,c.remise_pourcent,c.montant_total,c.montant_paye FROM commande c JOIN client cl ON cl.id=c.client_id WHERE c.statut IN ('Recu','EnTraitement','Pret') ORDER BY c.date_depot ASC,c.id ASC LIMIT @limite;";
+        using var connexion=_fabrique.Creer();
+        return connexion.Query<CommandeListeItem>(sql,new{limite=Math.Clamp(limite,0,100)}).AsList();
+    }
+
     // ==================== HELPERS PRIVÉS ====================
 
     private T ExecuterDansTransaction<T>(DbTransaction? transactionExterne, Func<DbConnection, DbTransaction, T> action)

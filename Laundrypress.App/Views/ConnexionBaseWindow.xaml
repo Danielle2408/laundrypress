@@ -106,9 +106,9 @@
                                                     <StackPanel Grid.Column="0" VerticalAlignment="Center">
                                                         <TextBlock Style="{StaticResource StyleCorps}"
                                                                    FontWeight="SemiBold"
-                                                                   Text="{Binding Adresse}" />
+                                                                   Text="{Binding Adresse, Mode=OneWay}" />
                                                         <TextBlock Style="{StaticResource StyleLegende}"
-                                                                   Text="{Binding NomInterface}" />
+                                                                   Text="{Binding NomInterface, Mode=OneWay}" />
                                                     </StackPanel>
 
                                                     <Border Grid.Column="1"
@@ -156,7 +156,7 @@
                                            Foreground="{StaticResource BrosseSucces}"
                                            FontWeight="SemiBold"
                                            Margin="0,4,0,0"
-                                           Text="{Binding MessageCopie}" />
+                                           Text="{Binding MessageCopie, Mode=OneWay}" />
                             </StackPanel>
                         </Border>
 
@@ -226,7 +226,7 @@
                                 </Style>
                             </Border.Style>
 
-                            <TextBlock Text="{Binding MessageTest}" FontSize="14" FontWeight="SemiBold">
+                            <TextBlock Text="{Binding MessageTest, Mode=OneWay}" FontSize="14" FontWeight="SemiBold">
                                 <TextBlock.Style>
                                     <Style TargetType="TextBlock" BasedOn="{StaticResource StyleCorps}">
                                         <Setter Property="Foreground" Value="{StaticResource BrosseDanger}" />

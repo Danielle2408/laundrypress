@@ -24,6 +24,7 @@ public class CommandeServiceTests
         public Exception? ExceptionSimulee { get; set; }
         public Func<DateTime> Horloge { get; set; } = () => DateTime.Now;
         public int CollisionsTicketRestantes { get; set; }
+        public int DerniereLimiteEnCours { get; private set; }
         public bool InsererDoublonPendantCollision { get; set; }
         public bool ForcerEchecChangementStatut { get; set; }
         public List<string>? JournalAppels { get; set; }
@@ -271,6 +272,14 @@ public class CommandeServiceTests
                 .ThenBy(c => c.Id)
                 .Select(VersListeItem)
                 .ToList();
+        }
+
+        public List<CommandeListeItem> ObtenirEnCoursLesPlusAnciennes(int limite=5)
+        {
+            if(ExceptionSimulee is not null)throw ExceptionSimulee;
+            DerniereLimiteEnCours=limite;
+            return Commandes.Where(c=>c.Statut is StatutCommande.Recu or StatutCommande.EnTraitement or StatutCommande.Pret)
+                .OrderBy(c=>c.DateDepot).ThenBy(c=>c.Id).Take(limite).Select(c=>new CommandeListeItem{Id=c.Id,NumeroTicket=c.NumeroTicket,DateDepot=c.DateDepot,DatePrevue=c.DatePrevue,Statut=c.Statut}).ToList();
         }
 
         private static CommandeListeItem VersListeItem(Commande c) => new()
@@ -625,6 +634,18 @@ public class CommandeServiceTests
         var jour=new DateTime(2026,11,24);
         _depot.Commandes.AddRange([new Commande{Id=1,NumeroTicket="PR-20261124-0001"},new Commande{Id=3,NumeroTicket="PR-20261124-0003"}]);
         Assert.Equal("PR-20261124-0004",await CreerService().GenererNumeroTicketAsync(jour));
+    }
+
+    [Fact]
+    public async Task ObtenirEnCoursLesPlusAnciennes_ExigeUneSessionEtTransmetLaLimite()
+    {
+        _contexte.UtilisateurCourant=null;
+        Assert.False((await CreerService().ObtenirEnCoursLesPlusAnciennesAsync(2)).Succes);
+        ConfigurerContexteNominal();
+        var resultat=await CreerService().ObtenirEnCoursLesPlusAnciennesAsync(2);
+        Assert.True(resultat.Succes);Assert.Equal(2,_depot.DerniereLimiteEnCours);
+        _depot.ExceptionSimulee=new IOException();
+        Assert.False((await CreerService().ObtenirEnCoursLesPlusAnciennesAsync(3)).Succes);
     }
 
     // ==================== CRÉATION DE COMMANDE ====================

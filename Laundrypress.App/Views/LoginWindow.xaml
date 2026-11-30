@@ -93,7 +93,7 @@
                         <TextBlock Style="{StaticResource StyleCorps}"
                                    Foreground="{StaticResource BrosseDanger}"
                                    FontWeight="SemiBold"
-                                   Text="{Binding MessageErreur}" />
+                                   Text="{Binding MessageErreur, Mode=OneWay}" />
                     </Border>
 
                     <!-- Message vert après enregistrement de la configuration serveur -->
@@ -107,7 +107,7 @@
                         <TextBlock Style="{StaticResource StyleCorps}"
                                    Foreground="{StaticResource BrosseSucces}"
                                    FontWeight="SemiBold"
-                                   Text="{Binding MessageSucces}" />
+                                   Text="{Binding MessageSucces, Mode=OneWay}" />
                     </Border>
 
                     <!-- Bouton principal -->

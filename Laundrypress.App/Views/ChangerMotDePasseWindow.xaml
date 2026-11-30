@@ -84,7 +84,7 @@
                         <TextBlock Style="{StaticResource StyleCorps}"
                                    Foreground="{StaticResource BrosseDanger}"
                                    FontWeight="SemiBold"
-                                   Text="{Binding ErreurGenerale}" />
+                                   Text="{Binding ErreurGenerale, Mode=OneWay}" />
                     </Border>
 
                     <!-- Pas de bouton Passer : uniquement Annuler ou Valider -->

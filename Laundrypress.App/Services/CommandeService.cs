@@ -449,6 +449,13 @@ public class CommandeService
         }
     }
 
+    public async Task<ResultatOperation<List<CommandeListeItem>>> ObtenirEnCoursLesPlusAnciennesAsync(int limite=5)
+    {
+        if(_contexteUtilisateur.UtilisateurCourant is null)return new(false,"Vous devez être connecté.",null);
+        try { var result=await Task.Run(()=>_depot.ObtenirEnCoursLesPlusAnciennes(Math.Clamp(limite,0,100)));return new(true,string.Empty,result); }
+        catch(Exception ex){Journal.Erreur("Impossible de charger les commandes en cours les plus anciennes",ex);return new(false,MessageBaseInjoignable,null);}
+    }
+
     // ==================== HELPERS PRIVÉS ====================
 
     private (List<LigneCommande>? Lignes, string? Erreur) ConstruireLignesDepuisTarifs(IEnumerable<NouvelleLigne> lignesSaisies)

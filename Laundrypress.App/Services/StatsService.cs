@@ -10,11 +10,16 @@ public sealed record ResultatStats<T>(bool Succes,string Message,T? Valeur=null)
 
 public sealed class StatsService
 {
-    private readonly IStatsRepository _depot; private readonly Func<bool> _autorise; private readonly Func<DateTime> _horloge;
-    public StatsService(IStatsRepository depot,Func<bool> autorise,Func<DateTime>? horloge=null){_depot=depot;_autorise=autorise;_horloge=horloge??(()=>DateTime.Now);}
+    private readonly IStatsRepository _depot; private readonly Func<bool> _autorise; private readonly Func<bool> _peutVoirRecette; private readonly IContexteUtilisateur _contexte; private readonly Func<DateTime> _horloge;
+    public StatsService(IStatsRepository depot,Func<bool> autorise,IContexteUtilisateur contexte,Func<bool> peutVoirRecette,Func<DateTime>? horloge=null){_depot=depot;_autorise=autorise;_contexte=contexte;_peutVoirRecette=peutVoirRecette;_horloge=horloge??(()=>DateTime.Now);}
     public async Task<ResultatStats<ResumeDuJourStats>> ObtenirResumeDuJourAsync(DateTime jour)
     {
-        try{return new(true,"",await Task.Run(()=>_depot.ObtenirResumeDuJour(jour.Date)));}
+        if(_contexte.UtilisateurCourant is null)return new(false,"Vous devez être connecté.");
+        try
+        {
+            var inclure=_peutVoirRecette();
+            return new(true,"",await Task.Run(()=>_depot.ObtenirResumeDuJour(jour.Date,inclure)));
+        }
         catch(Exception ex){Journal.Erreur("Lecture des statistiques du jour impossible",ex);return new(false,"Base de données injoignable. Vérifiez la connexion au serveur.");}
     }
     public async Task<ResultatStats<StatsPeriode>> ObtenirStatsPeriodeAsync(PeriodeStats periode)

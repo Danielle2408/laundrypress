@@ -178,6 +178,7 @@ public sealed class PaiementRetraitServiceTests
         public List<HistoriqueStatutDetail> ObtenirHistorique(int commandeId) => [];
         public int ObtenirDernierNumeroTicket(DateTime jour) => throw new NotImplementedException();
         public List<CommandeListeItem> ObtenirEnRetard() => throw new NotImplementedException();
+        public List<CommandeListeItem> ObtenirEnCoursLesPlusAnciennes(int limite=5) => throw new NotImplementedException();
     }
 
     private sealed class DepotPaiements(DepotCommandes commandes) : IPaiementRepository

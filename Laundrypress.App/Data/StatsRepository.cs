@@ -6,16 +6,18 @@ public sealed class StatsRepository : IStatsRepository
 {
     private readonly DbConnectionFactory _fabrique;
     public StatsRepository(DbConnectionFactory fabrique)=>_fabrique=fabrique;
-    public ResumeDuJourStats ObtenirResumeDuJour(DateTime jour)
+    public ResumeDuJourStats ObtenirResumeDuJour(DateTime jour,bool inclureMontants)
     {
-        const string sql=@"
+        var recette=inclureMontants?"(SELECT COALESCE(SUM(montant),0) FROM paiement WHERE date_paiement>=@jour AND date_paiement<@fin)":"NULL::numeric";
+        var impayesMontant=inclureMontants?"(SELECT COALESCE(SUM(montant_total-montant_paye),0) FROM commande WHERE statut<>'Annule' AND montant_paye<montant_total)":"NULL::numeric";
+        var sql=$@"
 SELECT @jour::timestamp AS ""Jour"",
  (SELECT COUNT(*)::int FROM commande WHERE date_depot>=@jour AND date_depot<@fin AND statut<>'Annule') AS ""Depots"",
  (SELECT COUNT(*)::int FROM commande WHERE date_retrait>=@jour AND date_retrait<@fin) AS ""Retraits"",
- (SELECT COALESCE(SUM(montant),0) FROM paiement WHERE date_paiement>=@jour AND date_paiement<@fin) AS ""Recette"",
+ {recette} AS ""Recette"",
  (SELECT COUNT(*)::int FROM commande WHERE statut IN ('Recu','EnTraitement','Pret') AND date_prevue<now()) AS ""Retards"",
  (SELECT COUNT(*)::int FROM commande WHERE statut='Pret') AS ""PretsNonRetires"",
- (SELECT COALESCE(SUM(montant_total-montant_paye),0) FROM commande WHERE statut<>'Annule' AND montant_paye<montant_total) AS ""ImpayesMontant"",
+ {impayesMontant} AS ""ImpayesMontant"",
  (SELECT COUNT(*)::int FROM commande WHERE statut<>'Annule' AND montant_paye<montant_total) AS ""ImpayesNombre"";";
         using var c=_fabrique.Creer();return c.QuerySingle<ResumeDuJourStats>(sql,new{jour=jour.Date,fin=jour.Date.AddDays(1)});
     }

@@ -7,6 +7,8 @@ using Laundrypress.App.Helpers;
 
 namespace Laundrypress.App.Controls;
 
+public enum ModeCompteur { Monnaie, Entier }
+
 public partial class CompteurAnime : UserControl
 {
     public static readonly DependencyProperty ValeurProperty = DependencyProperty.Register(
@@ -15,6 +17,8 @@ public partial class CompteurAnime : UserControl
         nameof(Devise), typeof(string), typeof(CompteurAnime), new PropertyMetadata("FCFA", AffichageChange));
     public static readonly DependencyProperty TailleTexteProperty = DependencyProperty.Register(
         nameof(TailleTexte), typeof(double), typeof(CompteurAnime), new PropertyMetadata(24d));
+    public static readonly DependencyProperty ModeProperty=DependencyProperty.Register(nameof(Mode),typeof(ModeCompteur),typeof(CompteurAnime),new PropertyMetadata(ModeCompteur.Monnaie,AffichageChange));
+    public static readonly DependencyProperty DureeProperty=DependencyProperty.Register(nameof(Duree),typeof(int),typeof(CompteurAnime),new PropertyMetadata(800));
 
     private readonly DispatcherTimer _minuteur;
     private readonly Stopwatch _chronometre = new();
@@ -33,6 +37,8 @@ public partial class CompteurAnime : UserControl
     public decimal Valeur { get => (decimal)GetValue(ValeurProperty); set => SetValue(ValeurProperty, value); }
     public string Devise { get => (string)GetValue(DeviseProperty); set => SetValue(DeviseProperty, value); }
     public double TailleTexte { get => (double)GetValue(TailleTexteProperty); set => SetValue(TailleTexteProperty, value); }
+    public ModeCompteur Mode { get=>(ModeCompteur)GetValue(ModeProperty);set=>SetValue(ModeProperty,value); }
+    public int Duree { get=>(int)GetValue(DureeProperty);set=>SetValue(DureeProperty,value); }
 
     private static void ValeurChangee(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
@@ -72,7 +78,8 @@ public partial class CompteurAnime : UserControl
 
     private void Minuteur_Tick(object? sender, EventArgs e)
     {
-        var t = Math.Clamp((decimal)_chronometre.Elapsed.TotalMilliseconds / 600m, 0m, 1m);
+        var duree=Mode==ModeCompteur.Entier?Math.Max(1,Duree):600;
+        var t = Math.Clamp((decimal)_chronometre.Elapsed.TotalMilliseconds / duree, 0m, 1m);
         // Une interpolation ease-out donne une arrivée douce sans ralentir l'interface.
         var deceleration = 1m - (1m - t) * (1m - t) * (1m - t);
         _valeurAffichee = Interpolation.Interpoler(_debut, Valeur, deceleration);
@@ -84,5 +91,5 @@ public partial class CompteurAnime : UserControl
         }
     }
 
-    private void Afficher() => TexteMontant.Text = MonnaieHelper.Formater(_valeurAffichee, Devise);
+    private void Afficher() => TexteMontant.Text = Mode==ModeCompteur.Entier?FormatEntier.Formater(_valeurAffichee):MonnaieHelper.Formater(_valeurAffichee, Devise);
 }

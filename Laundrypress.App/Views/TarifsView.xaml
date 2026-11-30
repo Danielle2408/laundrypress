@@ -86,7 +86,7 @@
 
                 <TextBlock HorizontalAlignment="Right"
                            VerticalAlignment="Center"
-                           Text="{Binding TexteAffiche}">
+                           Text="{Binding TexteAffiche, Mode=OneWay}">
                     <TextBlock.Style>
                         <Style TargetType="TextBlock" BasedOn="{StaticResource StyleCorps}">
                             <Setter Property="Foreground" Value="{StaticResource BrosseTexte}" />
@@ -160,7 +160,7 @@
                                FontWeight="SemiBold"
                                HorizontalAlignment="Center"
                                Margin="0,0,0,12"
-                               Text="{Binding ErreurChargement}" />
+                               Text="{Binding ErreurChargement, Mode=OneWay}" />
                     <Button Style="{StaticResource BoutonSecondaire}"
                             HorizontalAlignment="Center"
                             Content="Réessayer"
@@ -221,11 +221,11 @@
                                                     <TextBlock Style="{StaticResource StyleCorps}"
                                                                FontWeight="SemiBold"
                                                                TextTrimming="CharacterEllipsis"
-                                                               Text="{Binding Nom}" />
+                                                               Text="{Binding Nom, Mode=OneWay}" />
                                                     <TextBlock Style="{StaticResource StyleLegende}"
                                                                Margin="0,2,0,0"
                                                                TextTrimming="CharacterEllipsis"
-                                                               Text="{Binding Description}"
+                                                               Text="{Binding Description, Mode=OneWay}"
                                                                Visibility="{Binding ADonneesDescription, Converter={StaticResource BoolVersVisibilite}}" />
                                                 </StackPanel>
 
@@ -262,7 +262,7 @@
                                                             </Ellipse.Style>
                                                         </Ellipse>
                                                         <TextBlock FontWeight="SemiBold"
-                                                                   Text="{Binding LibelleStatut}">
+                                                                   Text="{Binding LibelleStatut, Mode=OneWay}">
                                                             <TextBlock.Style>
                                                                 <Style TargetType="TextBlock" BasedOn="{StaticResource StyleLegende}">
                                                                     <Setter Property="Foreground" Value="{StaticResource BrosseTexteSecondaire}" />
@@ -297,7 +297,7 @@
                                 <TextBlock Style="{StaticResource StyleCorps}"
                                            FontWeight="SemiBold"
                                            Margin="0,0,0,16"
-                                           Text="{Binding TitreFormulaireService}" />
+                                           Text="{Binding TitreFormulaireService, Mode=OneWay}" />
 
                                 <controls:ChampTexte x:Name="ChampNomService"
                                                      Libelle="Nom du service"
@@ -328,7 +328,7 @@
                                     <TextBlock Style="{StaticResource StyleCorps}"
                                                Foreground="{StaticResource BrosseDanger}"
                                                FontWeight="SemiBold"
-                                               Text="{Binding ErreurFormulaireService}" />
+                                               Text="{Binding ErreurFormulaireService, Mode=OneWay}" />
                                 </Border>
 
                                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
@@ -377,7 +377,7 @@
                                         <DataTemplate>
                                             <TextBlock Style="{StaticResource StyleCorps}"
                                                        FontWeight="SemiBold"
-                                                       Text="{Binding Nom}" />
+                                                       Text="{Binding Nom, Mode=OneWay}" />
                                         </DataTemplate>
                                     </ListBox.ItemTemplate>
                                 </ListBox>
@@ -414,7 +414,7 @@
                                     <TextBlock Style="{StaticResource StyleCorps}"
                                                Foreground="{StaticResource BrosseDanger}"
                                                FontWeight="SemiBold"
-                                               Text="{Binding ErreurFormulaireType}" />
+                                               Text="{Binding ErreurFormulaireType, Mode=OneWay}" />
                                 </Border>
 
                                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,0,16">
@@ -468,7 +468,7 @@
                                         <TextBlock Style="{StaticResource StyleCorps}"
                                                    FontWeight="SemiBold"
                                                    Foreground="{StaticResource BrosseTexte}"
-                                                   Text="{Binding TexteModifications}" />
+                                                   Text="{Binding TexteModifications, Mode=OneWay}" />
                                     </Border>
 
                                     <Border Background="{StaticResource BrosseDangerClair}"
@@ -546,7 +546,7 @@
                             <TextBlock Grid.Row="2"
                                        Style="{StaticResource StyleLegende}"
                                        Margin="0,12,0,0"
-                                       Text="{Binding LegendeGrille}" />
+                                       Text="{Binding LegendeGrille, Mode=OneWay}" />
 
                             <!-- Voile d'attente pendant l'enregistrement transactionnel -->
                             <controls:IndicateurChargement Grid.RowSpan="3"

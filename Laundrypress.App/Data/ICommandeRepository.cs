@@ -30,4 +30,5 @@ public interface ICommandeRepository
 
     int ObtenirDernierNumeroTicket(DateTime jour);
     List<CommandeListeItem> ObtenirEnRetard();
+    List<CommandeListeItem> ObtenirEnCoursLesPlusAnciennes(int limite=5);
 }

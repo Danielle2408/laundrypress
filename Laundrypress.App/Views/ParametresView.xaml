@@ -181,7 +181,7 @@
                                 </Ellipse>
                                 <TextBlock Style="{StaticResource StyleCorps}"
                                            VerticalAlignment="Center"
-                                           Text="{Binding StatutServeur}" />
+                                           Text="{Binding StatutServeur, Mode=OneWay}" />
                             </StackPanel>
 
                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">

@@ -88,7 +88,7 @@
                                FontWeight="SemiBold"
                                HorizontalAlignment="Center"
                                Margin="0,0,0,12"
-                               Text="{Binding ErreurChargement}" />
+                               Text="{Binding ErreurChargement, Mode=OneWay}" />
                     <Button Style="{StaticResource BoutonSecondaire}"
                             HorizontalAlignment="Center"
                             Content="Réessayer"
@@ -194,7 +194,7 @@
                         <StackPanel Grid.Row="2" Margin="0,0,0,10">
                             <TextBlock Style="{StaticResource StyleLegende}"
                                        FontWeight="SemiBold"
-                                       Text="{Binding TexteCompteur}" />
+                                       Text="{Binding TexteCompteur, Mode=OneWay}" />
                             <TextBlock Style="{StaticResource StyleLegende}"
                                        Foreground="{StaticResource BrosseAccentSurvol}"
                                        Margin="0,2,0,0"
@@ -218,12 +218,12 @@
                                                 <TextBlock Style="{StaticResource StyleLegende}"
                                                            Foreground="{StaticResource BrosseTexteSecondaire}"
                                                            TextTrimming="CharacterEllipsis"
-                                                           Text="{Binding EmailAffiche}"
+                                                           Text="{Binding EmailAffiche, Mode=OneWay}"
                                                            Margin="0,0,0,3" />
                                                 <TextBlock Style="{StaticResource StyleLegende}"
                                                            Foreground="{StaticResource BrosseTexteDiscret}"
                                                            TextTrimming="CharacterEllipsis"
-                                                           Text="{Binding AdresseAffichee}"
+                                                           Text="{Binding AdresseAffichee, Mode=OneWay}"
                                                            Margin="0,0,0,6" />
                                                 <Border Background="{StaticResource BrossePrimaireClair}"
                                                         CornerRadius="8"
@@ -232,7 +232,7 @@
                                                     <TextBlock Style="{StaticResource StyleLegende}"
                                                                Foreground="{StaticResource BrossePrimaire}"
                                                                FontWeight="SemiBold"
-                                                               Text="{Binding PointsTexte}" />
+                                                               Text="{Binding PointsTexte, Mode=OneWay}" />
                                                 </Border>
                                             </StackPanel>
                                         </controls:FolderCard.Contenu>
@@ -307,11 +307,11 @@
                                     <TextBlock Style="{StaticResource StyleTitre}"
                                                FontSize="20"
                                                TextTrimming="CharacterEllipsis"
-                                               Text="{Binding TitreFiche}" />
+                                               Text="{Binding TitreFiche, Mode=OneWay}" />
                                     <TextBlock Style="{StaticResource StyleCorps}"
                                                Foreground="{StaticResource BrosseTexteSecondaire}"
                                                Margin="0,4,0,0"
-                                               Text="{Binding SousTitreFiche}" />
+                                               Text="{Binding SousTitreFiche, Mode=OneWay}" />
                                 </StackPanel>
 
                                 <StackPanel Grid.Column="1" VerticalAlignment="Top" HorizontalAlignment="Right">
@@ -352,7 +352,7 @@
                                             <TextBlock Style="{StaticResource StyleCorps}"
                                                        FontWeight="Bold"
                                                        Foreground="{StaticResource BrossePrimaire}"
-                                                       Text="{Binding TextePointsCourant}" />
+                                                       Text="{Binding TextePointsCourant, Mode=OneWay}" />
                                         </StackPanel>
 
                                         <!-- Badge accent lorsque le seuil est atteint -->
@@ -365,7 +365,7 @@
                                             <TextBlock Style="{StaticResource StyleLegende}"
                                                        Foreground="{StaticResource BrosseTexteSurPrimaire}"
                                                        FontWeight="SemiBold"
-                                                       Text="{Binding TexteBadgeRemise}" />
+                                                       Text="{Binding TexteBadgeRemise, Mode=OneWay}" />
                                         </Border>
                                     </Grid>
 
@@ -385,7 +385,7 @@
                                     </ProgressBar>
 
                                     <TextBlock Style="{StaticResource StyleLegende}"
-                                               Text="{Binding TexteProgressionFidelite}" />
+                                               Text="{Binding TexteProgressionFidelite, Mode=OneWay}" />
                                 </StackPanel>
                             </Border>
 
@@ -434,7 +434,7 @@
                                                 <TextBlock Style="{StaticResource StyleCorps}"
                                                            Foreground="{StaticResource BrosseDanger}"
                                                            FontWeight="SemiBold"
-                                                           Text="{Binding ErreurFormulaire}" />
+                                                           Text="{Binding ErreurFormulaire, Mode=OneWay}" />
                                             </Border>
 
                                             <Grid Margin="0,4,0,0">
@@ -511,7 +511,7 @@
                                             <TextBlock Style="{StaticResource StyleCorps}"
                                                        Foreground="{StaticResource BrosseDanger}"
                                                        FontWeight="SemiBold"
-                                                       Text="{Binding ErreurHistorique}" />
+                                                       Text="{Binding ErreurHistorique, Mode=OneWay}" />
                                         </Border>
 
                                         <controls:IndicateurChargement EstActif="{Binding EstChargementHistorique}"
