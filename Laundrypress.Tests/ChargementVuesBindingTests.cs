@@ -26,19 +26,24 @@ public sealed class ChargementVuesBindingTests
             source.Listeners.Add(listener);
             try
             {
-                FrameworkElement[] ecrans =
-                [
+                var ecrans = new List<FrameworkElement>
+                {
                     new DashboardView(), new DepotView(), new CommandesView(), new RetraitView(), new CaisseView(),
                     new IncidentsView(), new ClientsView(), new TarifsView(), new StatistiquesView(), new UtilisateursView(),
                     new ParametresView(), new LoginWindow(), new ConnexionBaseWindow(),
                     new ChangerMotDePasseWindow(new Utilisateur { Id = 1, Nom = "Audit", Login = "audit", Role = RoleUtilisateur.Admin, Actif = true }),
                     new MotDePasseTemporaireWindow("audit-temporaire"),
                     new TicketApercuWindow(() => new FlowDocument(new Paragraph(new Run("Aperçu"))), "Ticket"),
-                    new ApercuPhotoWindow(new BitmapImage()), new GalerieWindow(), new MainWindow()
-                ];
+                    new ApercuPhotoWindow(new BitmapImage()), new MainWindow()
+                };
+#if DEBUG
+                ecrans.Add(new GalerieWindow());
+#endif
 
                 foreach (var ecran in ecrans)
                 {
+                    if (ecran is Window fenetre && fenetre.Icon is null)
+                        listener.Messages.Add($"{fenetre.GetType().Name}: icône de fenêtre absente.");
                     ecran.Measure(new Size(1280, 780));
                     ecran.Arrange(new Rect(0, 0, 1280, 780));
                     ecran.UpdateLayout();

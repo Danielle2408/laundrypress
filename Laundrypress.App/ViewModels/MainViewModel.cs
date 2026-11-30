@@ -29,6 +29,12 @@ public class MainViewModel : ViewModelBase, IDisposable
                 if (param is string nomEcran)
                     NavigationService.Naviguer(nomEcran);
             });
+        ActualiserEcranCommand = new RelayCommand(() =>
+        {
+            if (!string.IsNullOrWhiteSpace(NavigationService.EcranCourant))
+                NavigationService.Naviguer(NavigationService.EcranCourant);
+        });
+        NouveauDepotCommand = new RelayCommand(() => NavigationService.Naviguer(Ecrans.Depot));
 
         DeconnecterCommand = new RelayCommand(Deconnecter, () => Session.EstConnecte);
         ChangerMotDePasseCommand = new RelayCommand(ChangerMotDePasse, () => Session.EstConnecte);
@@ -43,6 +49,8 @@ public class MainViewModel : ViewModelBase, IDisposable
     public ObservableCollection<EntreeMenu> EntreesMenu { get; }
 
     public RelayCommand NaviguerCommand { get; }
+    public RelayCommand ActualiserEcranCommand { get; }
+    public RelayCommand NouveauDepotCommand { get; }
 
     public RelayCommand DeconnecterCommand { get; }
     public RelayCommand ChangerMotDePasseCommand { get; }

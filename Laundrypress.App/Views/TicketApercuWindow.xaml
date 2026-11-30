@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Aperçu du ticket" Width="520" Height="760" MinWidth="440" MinHeight="600"
         WindowStartupLocation="CenterOwner" WindowStyle="None" AllowsTransparency="True"
-        Background="Transparent" ResizeMode="CanResize" PreviewKeyDown="Fenetre_PreviewKeyDown">
+        Background="Transparent" ResizeMode="CanResize" PreviewKeyDown="Fenetre_PreviewKeyDown" Icon="/Laundrypress.App;component/Resources/app.ico">
     <Grid Margin="16" Background="{StaticResource BrosseFondApp}">
         <Border x:Name="Carte" Style="{StaticResource StyleCarte}" Padding="20">
             <Grid>

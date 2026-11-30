@@ -23,7 +23,7 @@
                 <DataGridTextColumn Header="Nom" Binding="{Binding Nom}" Width="*"/><DataGridTextColumn Header="Login" Binding="{Binding Login}" Width="*"/><DataGridTextColumn Header="Rôle" Binding="{Binding Role}" Width="120"/><DataGridCheckBoxColumn Header="Actif" Binding="{Binding Actif}" Width="65"/><DataGridTextColumn Header="Créé le" Binding="{Binding CreeLe, StringFormat={}{0:dd/MM/yyyy}}" Width="110"/>
             </DataGrid.Columns>
         </DataGrid>
-        <Border Grid.Row="1" Grid.RowSpan="2" Grid.Column="1" Background="White" CornerRadius="12" Padding="20" BorderBrush="#E5E7EB" BorderThickness="1">
+        <Border Grid.Row="1" Grid.RowSpan="2" Grid.Column="1" Background="{StaticResource BrosseCarte}" CornerRadius="12" Padding="20" BorderBrush="{StaticResource BrosseBordure}" BorderThickness="1">
             <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel>
                 <TextBlock x:Name="TitreFormulaire" Style="{StaticResource StyleTitre}" FontSize="20" Text="Compte utilisateur" Margin="0,0,0,18"/>
                 <TextBlock Text="Nom complet"/><TextBox x:Name="Nom" Margin="0,4,0,12" Height="36"/>

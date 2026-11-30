@@ -7,7 +7,7 @@
         ResizeMode="NoResize"
         ShowInTaskbar="False"
         SizeToContent="WidthAndHeight"
-        KeyDown="Fenetre_KeyDown">
+        KeyDown="Fenetre_KeyDown" Icon="/Laundrypress.App;component/Resources/app.ico">
     <!-- Marge externe pour préserver l'ombre portée autour des coins arrondis -->
     <Grid Margin="16">
         <Border x:Name="CarteDialogue"

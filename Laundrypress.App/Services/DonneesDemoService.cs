@@ -1,4 +1,3 @@
-#if DEBUG
 using Dapper;
 using Laundrypress.App.Data;
 using Laundrypress.App.Helpers;
@@ -7,13 +6,21 @@ namespace Laundrypress.App.Services;
 
 public sealed record ResultatDonneesDemo(bool Succes,string Message,int Clients,int Commandes);
 
-/// <summary>Charge les données synthétiques exclusivement pour le développement.</summary>
+/// <summary>Charge ou retire les données d'exemple pour une présentation.</summary>
 public sealed class DonneesDemoService
 {
     private readonly DbConnectionFactory _fabrique;
-    public DonneesDemoService(DbConnectionFactory fabrique)=>_fabrique=fabrique;
+    private readonly Func<bool> _estAutorise;
+
+    public DonneesDemoService(DbConnectionFactory fabrique, Func<bool>? estAutorise = null)
+    {
+        _fabrique = fabrique ?? throw new ArgumentNullException(nameof(fabrique));
+        _estAutorise = estAutorise ?? (() => Session.EstAdmin);
+    }
+
     public async Task<ResultatDonneesDemo> ChargerAsync()
     {
+        if (!_estAutorise()) return new(false, "Cette action est réservée à un administrateur.", 0, 0);
         try
         {
             await using var c=_fabrique.Creer();await c.OpenAsync();await using var tx=await c.BeginTransactionAsync();
@@ -28,6 +35,7 @@ public sealed class DonneesDemoService
     }
     public async Task<ResultatDonneesDemo> SupprimerAsync()
     {
+        if (!_estAutorise()) return new(false, "Cette action est réservée à un administrateur.", 0, 0);
         try
         {
             await using var c=_fabrique.Creer();await c.OpenAsync();await using var tx=await c.BeginTransactionAsync();
@@ -45,4 +53,3 @@ DELETE FROM client cl WHERE cl.email LIKE '%@demo.laundrypress' AND NOT EXISTS (
         catch(Exception ex){Journal.Erreur("Suppression des données de démonstration impossible",ex);return new(false,"Impossible de supprimer les données de démonstration.",0,0);}
     }
 }
-#endif

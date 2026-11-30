@@ -34,7 +34,19 @@ public partial class BarreEtapes : UserControl
             bouton.SetValue(AutomationProperties.NameProperty, $"Étape {numero + 1} sur {etapes.Length} : {etapes[numero]}");
             var colonne = new StackPanel { Width = 96, HorizontalAlignment = HorizontalAlignment.Center };
             var pastille = new Border { Width = 32, Height = 32, CornerRadius = new CornerRadius(16), HorizontalAlignment = HorizontalAlignment.Center, Background = (Brush)FindResource(numero <= EtapeCourante ? "BrossePrimaire" : "BrosseFondDesactive") };
-            pastille.Child = new TextBlock { Text = numero < EtapeCourante ? "✓" : (numero + 1).ToString(), Foreground = (Brush)FindResource(numero <= EtapeCourante ? "BrosseTexteSurPrimaire" : "BrosseTexteSecondaire"), FontWeight = FontWeights.Bold, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
+            if (numero < EtapeCourante)
+                pastille.Child = new System.Windows.Shapes.Path
+                {
+                    Data = Geometry.Parse("M 7,16 L 13,22 L 25,10"),
+                    Stroke = (Brush)FindResource("BrosseTexteSurPrimaire"),
+                    StrokeThickness = 2.5,
+                    StrokeStartLineCap = PenLineCap.Round,
+                    StrokeEndLineCap = PenLineCap.Round,
+                    HorizontalAlignment = HorizontalAlignment.Center,
+                    VerticalAlignment = VerticalAlignment.Center
+                };
+            else
+                pastille.Child = new TextBlock { Text = (numero + 1).ToString(), Foreground = (Brush)FindResource(numero <= EtapeCourante ? "BrosseTexteSurPrimaire" : "BrosseTexteSecondaire"), FontWeight = FontWeights.Bold, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
             colonne.Children.Add(pastille);
             colonne.Children.Add(new TextBlock { Text = etapes[numero], Style = (Style)FindResource("StyleLegende"), HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 6, 0, 0), Foreground = (Brush)FindResource(numero == EtapeCourante ? "BrossePrimaire" : "BrosseTexteSecondaire"), FontWeight = numero == EtapeCourante ? FontWeights.SemiBold : FontWeights.Normal });
             bouton.Content = colonne;

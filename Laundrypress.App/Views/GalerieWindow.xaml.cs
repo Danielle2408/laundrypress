@@ -1,3 +1,4 @@
+#if DEBUG
 using System.Windows;
 using System.Windows.Controls;
 using Dapper;
@@ -330,3 +331,4 @@ public partial class GalerieWindow : Window
     }
 #endif
 }
+#endif

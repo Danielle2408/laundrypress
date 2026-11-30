@@ -31,7 +31,7 @@
                 <Path Data="M27,0 C27,-2 29,-3 30,-1 C31,1 28,4 27,6 L11,16 C9,17 10,20 13,20 H41 C44,20 45,17 43,16 L27,6"
                       Stroke="{StaticResource BrossePrimaire}" StrokeThickness="2" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
                 <Path Data="M20,20 L18,34 L10,64 H44 L36,34 L34,20 Z"
-                      Fill="#22FF9F1C" Stroke="{StaticResource BrosseAccent}" StrokeThickness="1.8" StrokeLineJoin="Round" />
+                      Fill="{StaticResource BrosseAccentVetementTransparente}" Stroke="{StaticResource BrosseAccent}" StrokeThickness="1.8" StrokeLineJoin="Round" />
             </Canvas>
 
             <!-- Cintre 3 : veste / costume -->
@@ -53,7 +53,7 @@
                 <Path Data="M27,0 C27,-2 29,-3 30,-1 C31,1 28,4 27,6 L13,18 H41 L27,6"
                       Stroke="{StaticResource BrossePrimaire}" StrokeThickness="2" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
                 <Path Data="M16,18 H38 L40,62 H30 L27,36 L24,62 H14 Z"
-                      Fill="#181F2D3D" Stroke="{StaticResource BrosseTexteSecondaire}" StrokeThickness="1.8" StrokeLineJoin="Round" />
+                      Fill="{StaticResource BrossePantalonTransparente}" Stroke="{StaticResource BrosseTexteSecondaire}" StrokeThickness="1.8" StrokeLineJoin="Round" />
             </Canvas>
 
             <!-- Cintre 5 : chemise -->
@@ -64,7 +64,7 @@
                 <Path Data="M27,0 C27,-2 29,-3 30,-1 C31,1 28,4 27,6 L11,16 C9,17 10,20 13,20 H41 C44,20 45,17 43,16 L27,6"
                       Stroke="{StaticResource BrossePrimaire}" StrokeThickness="2" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
                 <Path Data="M15,20 L9,26 L13,34 L17,31 V56 H37 V31 L41,34 L45,26 L39,20 Z"
-                      Fill="#22FF9F1C" Stroke="{StaticResource BrosseAccent}" StrokeThickness="1.8" StrokeLineJoin="Round" />
+                      Fill="{StaticResource BrosseAccentVetementTransparente}" Stroke="{StaticResource BrosseAccent}" StrokeThickness="1.8" StrokeLineJoin="Round" />
             </Canvas>
 
             <!-- Cintre 6 : jupe / tablier -->

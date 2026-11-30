@@ -129,7 +129,7 @@
         <Setter Property="FontSize" Value="14" />
         <Setter Property="FontWeight" Value="SemiBold" />
         <Setter Property="Foreground" Value="{StaticResource BrosseTexteSurPrimaire}" />
-        <Setter Property="Background" Value="{StaticResource BrosseDanger}" />
+        <Setter Property="Background" Value="{StaticResource BrosseDangerBouton}" />
         <Setter Property="BorderBrush" Value="Transparent" />
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="Padding" Value="18,8" />
@@ -151,10 +151,10 @@
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Fond" Property="Background" Value="{StaticResource BrosseDangerSurvol}" />
+                            <Setter TargetName="Fond" Property="Background" Value="{StaticResource BrosseDangerBoutonSurvol}" />
                         </Trigger>
                         <Trigger Property="IsPressed" Value="True">
-                            <Setter TargetName="Fond" Property="Background" Value="{StaticResource BrosseDangerFonce}" />
+                            <Setter TargetName="Fond" Property="Background" Value="{StaticResource BrosseDangerBoutonPresse}" />
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter TargetName="Fond" Property="Background" Value="{StaticResource BrosseDangerDesactive}" />

@@ -10,7 +10,7 @@
         MinWidth="960"
         MinHeight="640"
         Background="{StaticResource BrosseFondApp}"
-        WindowStartupLocation="CenterScreen">
+        WindowStartupLocation="CenterScreen" Icon="/Laundrypress.App;component/Resources/app.ico">
     <Grid>
         <ScrollViewer VerticalScrollBarVisibility="Auto">
             <StackPanel Margin="24">

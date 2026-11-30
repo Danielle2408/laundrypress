@@ -4,7 +4,7 @@
         xmlns:controls="clr-namespace:Laundrypress.App.Controls"
         WindowStyle="None" AllowsTransparency="True" Background="Transparent"
         ResizeMode="NoResize" ShowInTaskbar="False" SizeToContent="WidthAndHeight"
-        PreviewKeyDown="Fenetre_PreviewKeyDown">
+        PreviewKeyDown="Fenetre_PreviewKeyDown" Icon="/Laundrypress.App;component/Resources/app.ico">
     <Grid Margin="16">
         <Border x:Name="Carte" Style="{StaticResource StyleCarte}" MinWidth="420" MaxWidth="520"
                 Padding="24" MouseLeftButtonDown="Carte_MouseLeftButtonDown">

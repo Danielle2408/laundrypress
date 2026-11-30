@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         WindowStyle="None" AllowsTransparency="True" Background="Transparent"
         ResizeMode="NoResize" ShowInTaskbar="False" WindowStartupLocation="CenterOwner"
-        KeyDown="Fenetre_KeyDown" MouseDown="Fenetre_MouseDown">
+        KeyDown="Fenetre_KeyDown" MouseDown="Fenetre_MouseDown" Icon="/Laundrypress.App;component/Resources/app.ico">
     <Grid Background="{StaticResource BrosseTexte}">
         <Image x:Name="Photo" Stretch="Uniform" Margin="32" />
         <Button Style="{StaticResource BoutonIconeRond}" Content="×" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="16" Click="Fermer_Click" />

@@ -68,6 +68,7 @@ public class DatabaseInitializer
 
             if (nombreUtilisateurs == 0)
             {
+                // Mot de passe initial imposé par le cahier; changement obligatoire à la première connexion.
                 var hashAdmin = MotDePasseHelper.Hacher("admin123");
                 await connexion.ExecuteAsync(
                     @"INSERT INTO utilisateur (nom, login, mot_de_passe_hash, role, actif, doit_changer_mot_de_passe)

@@ -36,9 +36,9 @@ public sealed class IncidentServiceTests
         Assert.Equal(3, visuels.Select(v => v.CleIcone).Distinct().Count());
         Assert.Equal(3, visuels.Select(v => v.CleCouleur).Distinct().Count());
         Assert.Equal("Ouvert", IncidentVisuel.PourEtat(false).Libelle);
-        Assert.Equal("BrosseDanger", IncidentVisuel.PourEtat(false).CleCouleur);
+        Assert.Equal("BrosseTexteDangerAccessible", IncidentVisuel.PourEtat(false).CleCouleur);
         Assert.Equal("Résolu", IncidentVisuel.PourEtat(true).Libelle);
-        Assert.Equal("BrosseSucces", IncidentVisuel.PourEtat(true).CleCouleur);
+        Assert.Equal("BrosseTexteSuccesAccessible", IncidentVisuel.PourEtat(true).CleCouleur);
     }
 
     [Fact]

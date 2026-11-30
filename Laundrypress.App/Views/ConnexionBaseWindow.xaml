@@ -10,7 +10,7 @@
         SizeToContent="Height"
         Width="580"
         WindowStartupLocation="CenterScreen"
-        KeyDown="Fenetre_KeyDown">
+        KeyDown="Fenetre_KeyDown" Icon="/Laundrypress.App;component/Resources/app.ico">
     <Window.Resources>
         <BooleanToVisibilityConverter x:Key="BoolVersVisibilite" />
     </Window.Resources>

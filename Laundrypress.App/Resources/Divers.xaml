@@ -1,6 +1,10 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
+    <Style TargetType="Window">
+        <Setter Property="Icon" Value="/Laundrypress.App;component/Resources/app.ico" />
+    </Style>
+
     <!-- ==================== CARTES ==================== -->
     <Style x:Key="StyleCarte" TargetType="Border">
         <Setter Property="Background" Value="{StaticResource BrosseCarte}" />
