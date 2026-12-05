@@ -27,12 +27,12 @@ public partial class GraphiqueBarres : UserControl
         const double gauche=58,droite=12,haut=14,bas=38;
         var w=Math.Max(1,largeur-gauche-droite);var h=Math.Max(1,hauteur-haut-bas);
         var echelle=EchelleHelper.CalculerGraduations(donnees.Max(d=>Math.Max(0,d.Valeur)));
-        var couleur=TryFindResource("BrossePrimaire") as Brush??Brushes.Teal;var accent=TryFindResource("BrosseAccent") as Brush??Brushes.Orange;
+        var couleur=TryFindResource("BrosseAccentSurvol") as Brush??Brushes.DarkOrange;var accent=TryFindResource("BrosseTexte") as Brush??Brushes.DarkSlateGray;
         foreach(var graduation in echelle.Graduations)
         {
             var y=haut+h-(double)(graduation/echelle.Maximum)*h;
             var ligne=new Line{X1=gauche,X2=largeur-droite,Y1=y,Y2=y,Stroke=new SolidColorBrush(Color.FromArgb(35,80,95,110)),StrokeThickness=1};Dessin.Children.Add(ligne);
-            var texte=new TextBlock{Text=MonnaieHelper.FormatCompact(graduation),FontSize=11,Foreground=TryFindResource("BrosseTexteSecondaire") as Brush??Brushes.Gray};Canvas.SetLeft(texte,0);Canvas.SetTop(texte,y-8);Dessin.Children.Add(texte);
+            var texte=new TextBlock{Text=MonnaieHelper.FormatCompact(graduation),FontSize=12,Foreground=TryFindResource("BrosseTexteSecondaire") as Brush??Brushes.Gray};Canvas.SetLeft(texte,0);Canvas.SetTop(texte,y-8);Dessin.Children.Add(texte);
         }
         var largeBarre=Math.Max(2,w/donnees.Count*.56);var pasEtiquette=Math.Max(1,(int)Math.Ceiling(donnees.Count/10d));_animation=new Storyboard();
         for(var i=0;i<donnees.Count;i++)
@@ -45,7 +45,7 @@ public partial class GraphiqueBarres : UserControl
                 Canvas.SetLeft(barre,centre-largeBarre/2);Canvas.SetTop(barre,y);Dessin.Children.Add(barre);
                 if(animer){var a=new DoubleAnimation(0,1,TimeSpan.FromMilliseconds(400)){BeginTime=TimeSpan.FromMilliseconds(25*i),EasingFunction=new CubicEase{EasingMode=EasingMode.EaseOut}};Storyboard.SetTarget(a,barre);Storyboard.SetTargetProperty(a,new PropertyPath("(UIElement.RenderTransform).(ScaleTransform.ScaleY)"));_animation.Children.Add(a);}
             }
-            if(i%pasEtiquette==0||i==donnees.Count-1){var label=new TextBlock{Text=d.Etiquette,FontSize=10,Foreground=TryFindResource("BrosseTexteSecondaire") as Brush??Brushes.Gray,Width=Math.Max(34,w/donnees.Count+8),TextAlignment=TextAlignment.Center};Canvas.SetLeft(label,centre-label.Width/2);Canvas.SetTop(label,hauteur-bas+4);Dessin.Children.Add(label);}
+            if(i%pasEtiquette==0||i==donnees.Count-1){var label=new TextBlock{Text=d.Etiquette,FontSize=12,Foreground=TryFindResource("BrosseTexteSecondaire") as Brush??Brushes.Gray,Width=Math.Max(34,w/donnees.Count+8),TextAlignment=TextAlignment.Center};Canvas.SetLeft(label,centre-label.Width/2);Canvas.SetTop(label,hauteur-bas+4);Dessin.Children.Add(label);}
         }
         if(animer&&_animation.Children.Count>0)_animation.Begin(Dessin,true);
     }

@@ -75,7 +75,7 @@ public partial class BadgeStatut : UserControl
             StatutCommande.Annule => "BrosseStatutAnnuleFond",
             _ => "BrosseStatutRetireFond"
         };
-        var couleur = (Color)ColorConverter.ConvertFromString(CouleursStatut.PourStatut(Statut));
+        var couleur = (Color)ColorConverter.ConvertFromString(CouleursStatut.PourIndicateur(Statut));
         PastilleStatut.Background = (Brush)FindResource(cleFond);
         PastilleStatut.BorderBrush = (Brush)FindResource(cleTexte);
         TexteStatut.Foreground = (Brush)FindResource(cleTexte);

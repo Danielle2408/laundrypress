@@ -46,7 +46,7 @@ public sealed class RecuService
     public static FlowDocument GenererFlowDocument(RecuModele modele)
     {
         var document = new FlowDocument { PageWidth = 302, PagePadding = new Thickness(12), ColumnWidth = 278,
-            FontFamily = new FontFamily("Segoe UI"), FontSize = 10, Foreground = Brushes.Black, Background = Brushes.White };
+            FontFamily = new FontFamily("Segoe UI"), FontSize = 12, Foreground = Brushes.Black, Background = Brushes.White };
         Ajouter(document, modele.NomPressing, true, 14, TextAlignment.Center);
         Ajouter(document, modele.Adresse, false, 9, TextAlignment.Center);
         Ajouter(document, modele.Telephone, false, 9, TextAlignment.Center);

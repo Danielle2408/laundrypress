@@ -18,7 +18,7 @@
                 <DatePicker x:Name="DateFin" SelectedDateChanged="DateChangee" Visibility="Collapsed"/>
                 <Button x:Name="Appliquer" Style="{StaticResource BoutonSecondaire}" Content="Appliquer" Click="Appliquer_Click" Visibility="Collapsed" Margin="8,0,0,0"/>
             </WrapPanel>
-            <TextBlock Text="{Binding Erreur, Mode=OneWay}" Foreground="{StaticResource BrosseDanger}" Margin="0,0,0,8" TextWrapping="Wrap"/>
+            <TextBlock Text="{Binding Erreur, Mode=OneWay}" Foreground="{StaticResource BrosseTexteDangerAccessible}" Margin="0,0,0,8" TextWrapping="Wrap"/>
             <UniformGrid Columns="4" Margin="0,0,0,12">
                 <Border Style="{StaticResource StyleCarte}" Margin="0,0,8,0"><StackPanel><TextBlock Text="Encaissé · paiements reçus" ToolTip="Somme réellement reçue sur la période"/><controls:CompteurAnime Valeur="{Binding Resume.Encaisse, Mode=OneWay}"/></StackPanel></Border>
                 <Border Style="{StaticResource StyleCarte}" Margin="0,0,8,0"><StackPanel><TextBlock Text="Facturé · commandes déposées" ToolTip="Montant total des commandes déposées sur la période"/><controls:CompteurAnime Valeur="{Binding Resume.Facture, Mode=OneWay}"/></StackPanel></Border>

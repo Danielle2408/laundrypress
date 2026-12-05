@@ -10,7 +10,7 @@
         <Setter Property="Background" Value="{StaticResource BrosseCarte}" />
         <Setter Property="BorderBrush" Value="{StaticResource BrosseBordure}" />
         <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="CaretBrush" Value="{StaticResource BrossePrimaire}" />
+        <Setter Property="CaretBrush" Value="{StaticResource BrosseAccentSurvol}" />
         <Setter Property="SelectionBrush" Value="{StaticResource BrossePrimaireClair}" />
         <Setter Property="Height" Value="40" />
         <Setter Property="Padding" Value="12,0" />
@@ -42,7 +42,7 @@
                             <Setter TargetName="BordureChamp" Property="BorderBrush" Value="{StaticResource BrosseBordureSurvol}" />
                         </Trigger>
                         <Trigger Property="IsKeyboardFocused" Value="True">
-                            <Setter TargetName="BordureChamp" Property="BorderBrush" Value="{StaticResource BrossePrimaire}" />
+                            <Setter TargetName="BordureChamp" Property="BorderBrush" Value="{StaticResource BrosseAccentSurvol}" />
                             <Setter TargetName="BordureChamp" Property="BorderThickness" Value="1.5" />
                             <Setter TargetName="AnneauFocus" Property="Opacity" Value="1" />
                         </Trigger>
@@ -69,7 +69,7 @@
         <Setter Property="Background" Value="{StaticResource BrosseCarte}" />
         <Setter Property="BorderBrush" Value="{StaticResource BrosseBordure}" />
         <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="CaretBrush" Value="{StaticResource BrossePrimaire}" />
+        <Setter Property="CaretBrush" Value="{StaticResource BrosseAccentSurvol}" />
         <Setter Property="SelectionBrush" Value="{StaticResource BrossePrimaireClair}" />
         <Setter Property="Height" Value="40" />
         <Setter Property="Padding" Value="12,0" />
@@ -100,7 +100,7 @@
                             <Setter TargetName="BordureChamp" Property="BorderBrush" Value="{StaticResource BrosseBordureSurvol}" />
                         </Trigger>
                         <Trigger Property="IsKeyboardFocused" Value="True">
-                            <Setter TargetName="BordureChamp" Property="BorderBrush" Value="{StaticResource BrossePrimaire}" />
+                            <Setter TargetName="BordureChamp" Property="BorderBrush" Value="{StaticResource BrosseAccentSurvol}" />
                             <Setter TargetName="BordureChamp" Property="BorderThickness" Value="1.5" />
                             <Setter TargetName="AnneauFocus" Property="Opacity" Value="1" />
                         </Trigger>
@@ -142,7 +142,7 @@
                         </Trigger>
                         <Trigger Property="IsSelected" Value="True">
                             <Setter TargetName="FondItem" Property="Background" Value="{StaticResource BrossePrimaireClair}" />
-                            <Setter Property="Foreground" Value="{StaticResource BrossePrimaire}" />
+                            <Setter Property="Foreground" Value="{StaticResource BrosseAccentSurvol}" />
                             <Setter Property="FontWeight" Value="SemiBold" />
                         </Trigger>
                     </ControlTemplate.Triggers>
@@ -238,7 +238,7 @@
                                         CornerRadius="10"
                                         Padding="0,4">
                                     <Border.Effect>
-                                        <DropShadowEffect BlurRadius="14" ShadowDepth="3" Opacity="0.12" Color="#1F2D3D" />
+                                        <DropShadowEffect BlurRadius="14" ShadowDepth="3" Opacity="0.12" Color="{StaticResource CouleurMenuFond}" />
                                     </Border.Effect>
                                     <ScrollViewer SnapsToDevicePixels="True">
                                         <StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Contained" />
@@ -256,12 +256,12 @@
                             <Setter TargetName="BordureChamp" Property="BorderBrush" Value="{StaticResource BrosseBordureSurvol}" />
                         </Trigger>
                         <Trigger Property="IsKeyboardFocusWithin" Value="True">
-                            <Setter TargetName="BordureChamp" Property="BorderBrush" Value="{StaticResource BrossePrimaire}" />
+                            <Setter TargetName="BordureChamp" Property="BorderBrush" Value="{StaticResource BrosseAccentSurvol}" />
                             <Setter TargetName="BordureChamp" Property="BorderThickness" Value="1.5" />
                             <Setter TargetName="AnneauFocus" Property="Opacity" Value="1" />
                         </Trigger>
                         <Trigger Property="IsDropDownOpen" Value="True">
-                            <Setter TargetName="BordureChamp" Property="BorderBrush" Value="{StaticResource BrossePrimaire}" />
+                            <Setter TargetName="BordureChamp" Property="BorderBrush" Value="{StaticResource BrosseAccentSurvol}" />
                             <Setter TargetName="BordureChamp" Property="BorderThickness" Value="1.5" />
                             <Setter TargetName="AnneauFocus" Property="Opacity" Value="1" />
                         </Trigger>
@@ -321,17 +321,17 @@
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsChecked" Value="True">
                             <Setter TargetName="Boite" Property="Background" Value="{StaticResource BrossePrimaire}" />
-                            <Setter TargetName="Boite" Property="BorderBrush" Value="{StaticResource BrossePrimaire}" />
+                            <Setter TargetName="Boite" Property="BorderBrush" Value="{StaticResource BrosseAccentSurvol}" />
                             <Setter TargetName="Coche" Property="Visibility" Value="Visible" />
                         </Trigger>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Boite" Property="BorderBrush" Value="{StaticResource BrossePrimaire}" />
+                            <Setter TargetName="Boite" Property="BorderBrush" Value="{StaticResource BrosseAccentSurvol}" />
                         </Trigger>
                         <Trigger Property="IsKeyboardFocused" Value="True">
                             <Setter TargetName="AnneauFocus" Property="Opacity" Value="1" />
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
-                            <Setter Property="Opacity" Value="0.5" />
+                            <Setter TargetName="Boite" Property="BorderBrush" Value="{StaticResource BrosseTexteDiscretAccessible}" />
                             <Setter Property="Cursor" Value="Arrow" />
                         </Trigger>
                     </ControlTemplate.Triggers>
@@ -368,7 +368,7 @@
                                 <Ellipse x:Name="Point"
                                          Width="10"
                                          Height="10"
-                                         Fill="{StaticResource BrossePrimaire}"
+                                         Fill="{StaticResource BrosseAccentSurvol}"
                                          Visibility="Collapsed" />
                             </Border>
                         </Grid>
@@ -377,17 +377,17 @@
                     </StackPanel>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsChecked" Value="True">
-                            <Setter TargetName="Cercle" Property="BorderBrush" Value="{StaticResource BrossePrimaire}" />
+                            <Setter TargetName="Cercle" Property="BorderBrush" Value="{StaticResource BrosseAccentSurvol}" />
                             <Setter TargetName="Point" Property="Visibility" Value="Visible" />
                         </Trigger>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Cercle" Property="BorderBrush" Value="{StaticResource BrossePrimaire}" />
+                            <Setter TargetName="Cercle" Property="BorderBrush" Value="{StaticResource BrosseAccentSurvol}" />
                         </Trigger>
                         <Trigger Property="IsKeyboardFocused" Value="True">
                             <Setter TargetName="AnneauFocus" Property="Opacity" Value="1" />
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
-                            <Setter Property="Opacity" Value="0.5" />
+                            <Setter TargetName="Cercle" Property="BorderBrush" Value="{StaticResource BrosseTexteDiscretAccessible}" />
                             <Setter Property="Cursor" Value="Arrow" />
                         </Trigger>
                     </ControlTemplate.Triggers>
@@ -513,7 +513,7 @@
                             <Setter TargetName="BordureChamp" Property="BorderBrush" Value="{StaticResource BrosseBordureSurvol}" />
                         </Trigger>
                         <Trigger Property="IsKeyboardFocusWithin" Value="True">
-                            <Setter TargetName="BordureChamp" Property="BorderBrush" Value="{StaticResource BrossePrimaire}" />
+                            <Setter TargetName="BordureChamp" Property="BorderBrush" Value="{StaticResource BrosseAccentSurvol}" />
                             <Setter TargetName="BordureChamp" Property="BorderThickness" Value="1.5" />
                             <Setter TargetName="AnneauFocus" Property="Opacity" Value="1" />
                         </Trigger>
@@ -552,7 +552,7 @@
                         </Trigger>
                         <Trigger Property="IsToday" Value="True">
                             <Setter TargetName="FondJour" Property="Background" Value="{StaticResource BrossePrimaireClair}" />
-                            <Setter Property="Foreground" Value="{StaticResource BrossePrimaire}" />
+                            <Setter Property="Foreground" Value="{StaticResource BrosseAccentSurvol}" />
                             <Setter Property="FontWeight" Value="SemiBold" />
                         </Trigger>
                         <Trigger Property="IsMouseOver" Value="True">
@@ -564,7 +564,7 @@
                             <Setter Property="FontWeight" Value="SemiBold" />
                         </Trigger>
                         <Trigger Property="IsBlackedOut" Value="True">
-                            <Setter Property="Opacity" Value="0.35" />
+                            <Setter Property="Foreground" Value="{StaticResource BrosseTexteDiscretAccessible}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>

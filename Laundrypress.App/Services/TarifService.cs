@@ -12,7 +12,7 @@ namespace Laundrypress.App.Services;
 public class TarifService : ITarifLecture
 {
     private const string MessageAccesRefuse = "Accès refusé";
-    private const string MessageBaseInjoignable = "Base de données injoignable. Vérifiez la connexion au serveur.";
+    private const string MessageBaseInjoignable = "Une erreur est survenue lors de l’accès aux données. Consultez le journal pour le détail.";
 
     private readonly ITarifRepository _depot;
     private readonly Func<bool> _aAutorisation;

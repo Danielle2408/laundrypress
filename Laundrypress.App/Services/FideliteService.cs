@@ -14,7 +14,7 @@ namespace Laundrypress.App.Services;
 public class FideliteService : IFideliteService
 {
     private const decimal TrancheParPointFcfa = 1000m;
-    private const string MessageBaseInjoignable = "Base de données injoignable. Vérifiez la connexion au serveur.";
+    private const string MessageBaseInjoignable = "Une erreur est survenue lors de l’accès aux données. Consultez le journal pour le détail.";
 
     private readonly IClientRepository _depot;
     private readonly IParametresService _parametres;

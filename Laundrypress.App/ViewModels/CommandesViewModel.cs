@@ -165,7 +165,7 @@ public sealed class CommandesViewModel : ViewModelBase
     }
 
     private static FiltreStatut CreerFiltre(string libelle, StatutCommande? statut, int nombre, bool actif) =>
-        new($"{libelle} ({nombre})", statut, nombre, statut.HasValue ? CouleursStatut.PourStatut(statut.Value) : CouleursStatut.CouleurRecu, actif);
+        new($"{libelle} ({nombre})", statut, nombre, statut.HasValue ? CouleursStatut.PourIndicateur(statut.Value) : CouleursStatut.CouleurRecu, actif);
 
     private async Task ChargerDetailAsync(CommandeListeItem? commande)
     {

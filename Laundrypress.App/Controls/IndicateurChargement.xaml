@@ -26,7 +26,7 @@
                               Width="36"
                               Height="36"
                               Stretch="None"
-                              Stroke="{StaticResource BrossePrimaire}"
+                              Stroke="{StaticResource BrosseAccentSurvol}"
                               StrokeThickness="3.5"
                               StrokeStartLineCap="Round"
                               StrokeEndLineCap="Round" />

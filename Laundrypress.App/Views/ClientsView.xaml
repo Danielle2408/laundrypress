@@ -84,7 +84,7 @@
                 </Border.Style>
                 <StackPanel HorizontalAlignment="Center" Margin="0,8">
                     <TextBlock Style="{StaticResource StyleCorps}"
-                               Foreground="{StaticResource BrosseDanger}"
+                               Foreground="{StaticResource BrosseTexteDangerAccessible}"
                                FontWeight="SemiBold"
                                HorizontalAlignment="Center"
                                Margin="0,0,0,12"
@@ -230,7 +230,7 @@
                                                         Padding="8,3"
                                                         HorizontalAlignment="Left">
                                                     <TextBlock Style="{StaticResource StyleLegende}"
-                                                               Foreground="{StaticResource BrossePrimaire}"
+                                                               Foreground="{StaticResource BrosseAccentSurvol}"
                                                                FontWeight="SemiBold"
                                                                Text="{Binding PointsTexte, Mode=OneWay}" />
                                                 </Border>
@@ -316,11 +316,11 @@
 
                                 <StackPanel Grid.Column="1" VerticalAlignment="Top" HorizontalAlignment="Right">
                                     <Border Background="{StaticResource BrossePrimaireClair}"
-                                            BorderBrush="{StaticResource BrossePrimaire}"
+                                            BorderBrush="{StaticResource BrosseAccentSurvol}"
                                             BorderThickness="1" CornerRadius="12" Padding="10,4"
                                             Visibility="{Binding EstNouveauClient, Converter={StaticResource BoolVersVisibilite}}">
                                         <TextBlock Style="{StaticResource StyleLegende}"
-                                                   Foreground="{StaticResource BrossePrimaire}"
+                                                   Foreground="{StaticResource BrosseAccentSurvol}"
                                                    FontWeight="SemiBold" Text="Nouvelle fiche" />
                                     </Border>
                                     <Button Style="{StaticResource BoutonSecondaire}" Content="Nouveau dépôt"
@@ -351,7 +351,7 @@
                                                        Text="Fidélité : " />
                                             <TextBlock Style="{StaticResource StyleCorps}"
                                                        FontWeight="Bold"
-                                                       Foreground="{StaticResource BrossePrimaire}"
+                                                       Foreground="{StaticResource BrosseAccentSurvol}"
                                                        Text="{Binding TextePointsCourant, Mode=OneWay}" />
                                         </StackPanel>
 
@@ -432,7 +432,7 @@
                                                     Margin="0,0,0,16"
                                                     Visibility="{Binding AErreurFormulaire, Converter={StaticResource BoolVersVisibilite}}">
                                                 <TextBlock Style="{StaticResource StyleCorps}"
-                                                           Foreground="{StaticResource BrosseDanger}"
+                                                           Foreground="{StaticResource BrosseTexteDangerAccessible}"
                                                            FontWeight="SemiBold"
                                                            Text="{Binding ErreurFormulaire, Mode=OneWay}" />
                                             </Border>
@@ -509,7 +509,7 @@
                                                 VerticalAlignment="Top"
                                                 Visibility="{Binding AErreurHistorique, Converter={StaticResource BoolVersVisibilite}}">
                                             <TextBlock Style="{StaticResource StyleCorps}"
-                                                       Foreground="{StaticResource BrosseDanger}"
+                                                       Foreground="{StaticResource BrosseTexteDangerAccessible}"
                                                        FontWeight="SemiBold"
                                                        Text="{Binding ErreurHistorique, Mode=OneWay}" />
                                         </Border>

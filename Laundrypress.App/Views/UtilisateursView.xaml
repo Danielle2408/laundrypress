@@ -31,7 +31,7 @@
                 <TextBlock Text="Rôle"/><ComboBox x:Name="Role" Margin="0,4,0,12" Height="36"/>
                 <TextBlock x:Name="LibelleMotDePasse" Text="Mot de passe temporaire"/><PasswordBox x:Name="MotDePasse" Margin="0,4,0,8" Height="36"/>
                 <StackPanel Orientation="Horizontal" Margin="0,0,0,14"><Button Style="{StaticResource BoutonSecondaire}" Content="Générer" Click="Generer_Click"/><Button Style="{StaticResource BoutonSecondaire}" Content="Copier" Margin="8,0,0,0" Click="Copier_Click"/></StackPanel>
-                <TextBlock x:Name="Erreur" Foreground="{StaticResource BrosseDanger}" TextWrapping="Wrap" Margin="0,0,0,10"/>
+                <TextBlock x:Name="Erreur" Foreground="{StaticResource BrosseTexteDangerAccessible}" TextWrapping="Wrap" Margin="0,0,0,10"/>
                 <Button Style="{StaticResource BoutonPrimaire}" Content="Enregistrer" Click="Enregistrer_Click"/>
                 <Button x:Name="EtatBouton" Style="{StaticResource BoutonSecondaire}" Content="Désactiver" Margin="0,8,0,0" Click="ChangerEtat_Click"/>
                 <Button x:Name="ResetBouton" Style="{StaticResource BoutonSecondaire}" Content="Réinitialiser le mot de passe" Margin="0,8,0,0" Click="Reset_Click"/>

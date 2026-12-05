@@ -40,7 +40,7 @@ public sealed class PaiementRepository : IPaiementRepository
             p.utilisateur_id AS UtilisateurId, c.numero_ticket AS NumeroTicket, cl.nom AS ClientNom, u.nom AS UtilisateurNom
             FROM paiement p JOIN commande c ON c.id=p.commande_id JOIN client cl ON cl.id=c.client_id
             JOIN utilisateur u ON u.id=p.utilisateur_id WHERE p.commande_id=@commandeId ORDER BY p.date_paiement, p.id;";
-        using var connexion = _fabrique.Creer();
+        using var connexion = _fabrique.CreerOuverte();
         return connexion.Query<PaiementDetail>(sql, new { commandeId }).AsList();
     }
 
@@ -50,7 +50,7 @@ public sealed class PaiementRepository : IPaiementRepository
             p.utilisateur_id AS UtilisateurId, c.numero_ticket AS NumeroTicket, cl.nom AS ClientNom, u.nom AS UtilisateurNom
             FROM paiement p JOIN commande c ON c.id=p.commande_id JOIN client cl ON cl.id=c.client_id
             JOIN utilisateur u ON u.id=p.utilisateur_id WHERE p.id=@paiementId;";
-        using var connexion = _fabrique.Creer();
+        using var connexion = _fabrique.CreerOuverte();
         return connexion.QuerySingleOrDefault<PaiementDetail>(sql, new { paiementId });
     }
 
@@ -61,8 +61,9 @@ public sealed class PaiementRepository : IPaiementRepository
             FROM paiement p JOIN commande c ON c.id=p.commande_id JOIN client cl ON cl.id=c.client_id
             JOIN utilisateur u ON u.id=p.utilisateur_id WHERE p.date_paiement >= @debut AND p.date_paiement < @fin
             ORDER BY p.date_paiement, p.id;";
-        using var connexion = _fabrique.Creer();
-        return connexion.Query<PaiementDetail>(sql, new { debut = jour.Date, fin = jour.Date.AddDays(1) }).AsList();
+        using var connexion = _fabrique.CreerOuverte();
+        var debut = DateTime.SpecifyKind(jour.Date, DateTimeKind.Unspecified);
+        return connexion.Query<PaiementDetail>(sql, new { debut, fin = debut.AddDays(1) }).AsList();
     }
 
     public List<CommandeListeItem> ObtenirCommandesImpayees()
@@ -73,7 +74,7 @@ public sealed class PaiementRepository : IPaiementRepository
             c.montant_total AS MontantTotal, c.montant_paye AS MontantPaye
             FROM commande c JOIN client cl ON cl.id=c.client_id
             WHERE c.statut <> 'Annule' AND c.montant_paye < c.montant_total ORDER BY c.date_prevue, c.id;";
-        using var connexion = _fabrique.Creer();
+        using var connexion = _fabrique.CreerOuverte();
         return connexion.Query<CommandeListeItem>(sql).AsList();
     }
 
@@ -84,8 +85,8 @@ public sealed class PaiementRepository : IPaiementRepository
             var connexionTransaction = transaction.Connection ?? throw new InvalidOperationException("Transaction sans connexion associée.");
             return action(connexionTransaction, transaction);
         }
-        using var connexion = _fabrique.Creer();
-        connexion.Open();
+        using var connexion = _fabrique.CreerOuverte();
+
         using var tx = connexion.BeginTransaction();
         try { var resultat = action(connexion, tx); tx.Commit(); return resultat; }
         catch { tx.Rollback(); throw; }

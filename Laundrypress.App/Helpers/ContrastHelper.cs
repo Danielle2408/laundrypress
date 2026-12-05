@@ -49,7 +49,7 @@ public static class ContrastHelper
     public static string MeilleurTexte(string hexFond)
     {
         const string blanc = "#FFFFFF";
-        const string sombre = "#1F2D3D";
+        const string sombre = "#1F2937";
         return Ratio(blanc, hexFond) >= Ratio(sombre, hexFond) ? blanc : sombre;
     }
 

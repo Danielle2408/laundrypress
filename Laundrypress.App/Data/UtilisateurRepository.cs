@@ -41,7 +41,7 @@ public class UtilisateurRepository : IUtilisateurRepository
             WHERE LOWER(login) = LOWER(@login)
             LIMIT 1;";
 
-        using var connexion = _fabrique.Creer();
+        using var connexion = _fabrique.CreerOuverte();
         return connexion.QuerySingleOrDefault<Utilisateur>(sql, new { login = propre });
     }
 
@@ -53,7 +53,7 @@ public class UtilisateurRepository : IUtilisateurRepository
                 doit_changer_mot_de_passe = @doitChanger
             WHERE id = @utilisateurId;";
 
-        using var connexion = _fabrique.Creer();
+        using var connexion = _fabrique.CreerOuverte();
         connexion.Execute(sql, new { utilisateurId, nouveauHash, doitChanger });
     }
 
@@ -66,7 +66,7 @@ public class UtilisateurRepository : IUtilisateurRepository
             VALUES (@Nom, @Login, @MotDePasseHash, @RoleTexte, @Actif, @DoitChangerMotDePasse)
             RETURNING id;";
 
-        using var connexion = _fabrique.Creer();
+        using var connexion = _fabrique.CreerOuverte();
         using var tx = connexion.BeginTransaction();
         try
         {
@@ -92,32 +92,32 @@ public class UtilisateurRepository : IUtilisateurRepository
     public IReadOnlyList<UtilisateurListeItem> ObtenirTous()
     {
         const string sql = "SELECT id, nom, login, role, actif, doit_changer_mot_de_passe AS \"DoitChangerMotDePasse\", cree_le AS \"CreeLe\" FROM utilisateur ORDER BY actif DESC, nom, id;";
-        using var connexion = _fabrique.Creer();
+        using var connexion = _fabrique.CreerOuverte();
         return connexion.Query<UtilisateurListeItem>(sql).ToList();
     }
 
     public Utilisateur? ObtenirParId(int id)
     {
         const string sql = "SELECT id, nom, login, '' AS mot_de_passe_hash, role, actif, doit_changer_mot_de_passe, cree_le FROM utilisateur WHERE id=@id;";
-        using var connexion = _fabrique.Creer();
+        using var connexion = _fabrique.CreerOuverte();
         return connexion.QuerySingleOrDefault<Utilisateur>(sql, new { id });
     }
 
     public int CompterAdminsActifs()
     {
-        using var connexion = _fabrique.Creer();
+        using var connexion = _fabrique.CreerOuverte();
         return connexion.ExecuteScalar<int>("SELECT COUNT(*) FROM utilisateur WHERE actif AND role='Admin';");
     }
 
     public bool LoginExiste(string login, int? saufId = null)
     {
-        using var connexion = _fabrique.Creer();
-        return connexion.ExecuteScalar<bool>("SELECT EXISTS(SELECT 1 FROM utilisateur WHERE LOWER(login)=LOWER(@login) AND (@saufId IS NULL OR id<>@saufId));", new { login = login.Trim(), saufId });
+        using var connexion = _fabrique.CreerOuverte();
+        return connexion.ExecuteScalar<bool>("SELECT EXISTS(SELECT 1 FROM utilisateur WHERE LOWER(login)=LOWER(CAST(@login AS text)) AND (CAST(@saufId AS integer) IS NULL OR id<>CAST(@saufId AS integer)));", new { login = login.Trim(), saufId });
     }
 
     public ResultatChangementAdmin Modifier(UtilisateurListeItem utilisateur, int utilisateurCourantId)
     {
-        using var connexion = _fabrique.Creer();
+        using var connexion = _fabrique.CreerOuverte();
         using var tx = connexion.BeginTransaction();
         connexion.Execute("SELECT pg_advisory_xact_lock(771204, 1);", transaction: tx);
         var ancien = connexion.QuerySingleOrDefault<EtatCompte>("SELECT role AS \"Role\", actif AS \"Actif\" FROM utilisateur WHERE id=@id FOR UPDATE;", new { utilisateur.Id }, tx);
@@ -134,7 +134,7 @@ public class UtilisateurRepository : IUtilisateurRepository
 
     public ResultatChangementAdmin ChangerEtat(int id, bool actif, int utilisateurCourantId)
     {
-        using var connexion = _fabrique.Creer();
+        using var connexion = _fabrique.CreerOuverte();
         using var tx = connexion.BeginTransaction();
         connexion.Execute("SELECT pg_advisory_xact_lock(771204, 1);", transaction: tx);
         var cible = connexion.QuerySingleOrDefault<EtatCompte>("SELECT role AS \"Role\", actif AS \"Actif\" FROM utilisateur WHERE id=@id FOR UPDATE;", new { id }, tx);

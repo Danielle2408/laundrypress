@@ -30,7 +30,7 @@ public class TarifRepository : ITarifRepository
             WHERE (@seulementActifs = false OR actif = true)
             ORDER BY actif DESC, LOWER(nom), id;";
 
-        using var connexion = _fabrique.Creer();
+        using var connexion = _fabrique.CreerOuverte();
         return connexion.Query<Service>(sql, new { seulementActifs }).AsList();
     }
 
@@ -43,7 +43,7 @@ public class TarifRepository : ITarifRepository
             VALUES (@Nom, @Description, @Actif)
             RETURNING id;";
 
-        using var connexion = _fabrique.Creer();
+        using var connexion = _fabrique.CreerOuverte();
         return connexion.ExecuteScalar<int>(sql, new
         {
             service.Nom,
@@ -63,7 +63,7 @@ public class TarifRepository : ITarifRepository
                 actif = @Actif
             WHERE id = @Id;";
 
-        using var connexion = _fabrique.Creer();
+        using var connexion = _fabrique.CreerOuverte();
         connexion.Execute(sql, new
         {
             service.Id,
@@ -82,7 +82,7 @@ public class TarifRepository : ITarifRepository
             FROM type_vetement
             ORDER BY LOWER(nom), id;";
 
-        using var connexion = _fabrique.Creer();
+        using var connexion = _fabrique.CreerOuverte();
         return connexion.Query<TypeVetement>(sql).AsList();
     }
 
@@ -93,7 +93,7 @@ public class TarifRepository : ITarifRepository
             VALUES (@nom)
             RETURNING id;";
 
-        using var connexion = _fabrique.Creer();
+        using var connexion = _fabrique.CreerOuverte();
         return connexion.ExecuteScalar<int>(sql, new { nom });
     }
 
@@ -106,7 +106,7 @@ public class TarifRepository : ITarifRepository
             SET nom = @Nom
             WHERE id = @Id;";
 
-        using var connexion = _fabrique.Creer();
+        using var connexion = _fabrique.CreerOuverte();
         connexion.Execute(sql, new { typeVetement.Id, typeVetement.Nom });
     }
 
@@ -121,7 +121,7 @@ public class TarifRepository : ITarifRepository
               AND type_vetement_id = @typeVetementId
             LIMIT 1;";
 
-        using var connexion = _fabrique.Creer();
+        using var connexion = _fabrique.CreerOuverte();
         return connexion.QuerySingleOrDefault<decimal?>(sql, new { serviceId, typeVetementId });
     }
 
@@ -132,7 +132,7 @@ public class TarifRepository : ITarifRepository
             FROM tarif
             ORDER BY service_id, type_vetement_id;";
 
-        using var connexion = _fabrique.Creer();
+        using var connexion = _fabrique.CreerOuverte();
         return connexion.Query<Tarif>(sql).AsList();
     }
 
@@ -147,7 +147,7 @@ public class TarifRepository : ITarifRepository
             ON CONFLICT (service_id, type_vetement_id)
             DO UPDATE SET prix = EXCLUDED.prix;";
 
-        using var connexion = _fabrique.Creer();
+        using var connexion = _fabrique.CreerOuverte();
         connexion.Execute(sql, new { serviceId, typeVetementId, prix });
     }
 
@@ -158,7 +158,7 @@ public class TarifRepository : ITarifRepository
             WHERE service_id = @serviceId
               AND type_vetement_id = @typeVetementId;";
 
-        using var connexion = _fabrique.Creer();
+        using var connexion = _fabrique.CreerOuverte();
         connexion.Execute(sql, new { serviceId, typeVetementId });
     }
 
@@ -187,8 +187,8 @@ public class TarifRepository : ITarifRepository
             WHERE service_id = @ServiceId
               AND type_vetement_id = @TypeVetementId;";
 
-        using var connexion = _fabrique.Creer();
-        connexion.Open();
+        using var connexion = _fabrique.CreerOuverte();
+
 
         // Toutes les écritures et suppressions s'exécutent dans UNE seule transaction :
         // soit toute la grille est enregistrée, soit rien n'est modifié en cas d'erreur.

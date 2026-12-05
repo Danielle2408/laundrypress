@@ -18,7 +18,7 @@ public sealed class UtilisateurService
     {
         if (!Autoriser()) return new ResultatUtilisateurs<IReadOnlyList<UtilisateurListeItem>>(false, "Accès refusé");
         try { return new ResultatUtilisateurs<IReadOnlyList<UtilisateurListeItem>>(true, "", _depot.ObtenirTous()); }
-        catch (Exception ex) { Journal.Erreur("Chargement des comptes utilisateurs impossible", ex); return new(false, "Base de données injoignable. Vérifiez la connexion au serveur."); }
+        catch (Exception ex) { Journal.Erreur("Chargement des comptes utilisateurs impossible", ex); return new(false, "Une erreur est survenue lors de l’accès aux données. Consultez le journal pour le détail."); }
     });
     public Task<ResultatUtilisateurs<UtilisateurListeItem>> CreerAsync(string nom,string login,RoleUtilisateur role,string motDePasseInitial)=>Task.Run(()=>Creer(nom,login,role,motDePasseInitial));
     public Task<ResultatUtilisateurs<UtilisateurListeItem>> ModifierAsync(int id,string nom,string login,RoleUtilisateur role)=>Task.Run(()=>Modifier(id,nom,login,role));
@@ -41,7 +41,7 @@ public sealed class UtilisateurService
             return new(true, "Utilisateur créé.", Projection(u));
         }
         catch (LoginDejaPrisException) { return new(false, "Cet identifiant est déjà utilisé", ErreursChamps: new Dictionary<string,string>{{"Login","Cet identifiant est déjà utilisé"}}); }
-        catch(Exception ex) { Journal.Erreur("Création utilisateur impossible",ex); return new(false,"Base de données injoignable. Vérifiez la connexion au serveur."); }
+        catch(Exception ex) { Journal.Erreur("Création utilisateur impossible",ex); return new(false,"Une erreur est survenue lors de l’accès aux données. Consultez le journal pour le détail."); }
     }
 
     public ResultatUtilisateurs<UtilisateurListeItem> Modifier(int id, string nom, string login, RoleUtilisateur role)
@@ -52,23 +52,23 @@ public sealed class UtilisateurService
         var erreurs = Valider(nom,login,null);
         if(!Enum.IsDefined(role)) erreurs["Role"]="Le rôle est invalide.";
         try { if (_depot.LoginExiste(login,id)) erreurs["Login"]="Cet identifiant est déjà utilisé"; }
-        catch(Exception ex) { Journal.Erreur("Vérification de l'identifiant utilisateur impossible",ex); return new(false,"Base de données injoignable. Vérifiez la connexion au serveur."); }
+        catch(Exception ex) { Journal.Erreur("Vérification de l'identifiant utilisateur impossible",ex); return new(false,"Une erreur est survenue lors de l’accès aux données. Consultez le journal pour le détail."); }
         if (erreurs.Count>0) return new(false,"Vérifiez les champs signalés.",ErreursChamps:erreurs);
         Utilisateur? existant;
         try { existant=_depot.ObtenirParId(id); }
-        catch(Exception ex) { Journal.Erreur("Lecture du compte utilisateur impossible",ex); return new(false,"Base de données injoignable. Vérifiez la connexion au serveur."); }
+        catch(Exception ex) { Journal.Erreur("Lecture du compte utilisateur impossible",ex); return new(false,"Une erreur est survenue lors de l’accès aux données. Consultez le journal pour le détail."); }
         if (existant is null) return new(false,"Utilisateur introuvable.");
         if (id==courant.Id && role!=courant.Role) return new(false,ReglesUtilisateurs.RaisonComptePropre);
         int adminsActifs;
         try { adminsActifs=_depot.CompterAdminsActifs(); }
-        catch(Exception ex) { Journal.Erreur("Comptage des administrateurs actifs impossible",ex); return new(false,"Base de données injoignable. Vérifiez la connexion au serveur."); }
+        catch(Exception ex) { Journal.Erreur("Comptage des administrateurs actifs impossible",ex); return new(false,"Une erreur est survenue lors de l’accès aux données. Consultez le journal pour le détail."); }
         var evaluation=ReglesUtilisateurs.Evaluer(existant,courant,adminsActifs);
         if(role!=existant.Role && !evaluation.PeutChangerRole) return new(false,evaluation.RaisonChangerRole??ReglesUtilisateurs.RaisonDernierAdmin);
         var item = Projection(existant); item.Nom=nom.Trim(); item.Login=login.Trim(); item.Role=role;
         ResultatChangementAdmin resultat;
         try { resultat=_depot.Modifier(item,courant.Id); }
         catch(LoginDejaPrisException) { return new(false,"Cet identifiant est déjà utilisé",ErreursChamps:new Dictionary<string,string>{{"Login","Cet identifiant est déjà utilisé"}}); }
-        catch(Exception ex) { Journal.Erreur("Modification du compte utilisateur impossible",ex); return new(false,"Base de données injoignable. Vérifiez la connexion au serveur."); }
+        catch(Exception ex) { Journal.Erreur("Modification du compte utilisateur impossible",ex); return new(false,"Une erreur est survenue lors de l’accès aux données. Consultez le journal pour le détail."); }
         if (resultat==ResultatChangementAdmin.DernierAdmin) return new(false,ReglesUtilisateurs.RaisonDernierAdmin);
         if (resultat==ResultatChangementAdmin.NonTrouve) return new(false,"Utilisateur introuvable.");
         Journal.Info($"Modification utilisateur '{item.Login}' par '{courant.Login}'.");
@@ -83,16 +83,16 @@ public sealed class UtilisateurService
         if(id==courant.Id && !actif) return new(false,ReglesUtilisateurs.RaisonComptePropre);
         Utilisateur? cible;
         try { cible=_depot.ObtenirParId(id); }
-        catch(Exception ex) { Journal.Erreur("Lecture du compte utilisateur impossible",ex); return new(false,"Base de données injoignable. Vérifiez la connexion au serveur."); }
+        catch(Exception ex) { Journal.Erreur("Lecture du compte utilisateur impossible",ex); return new(false,"Une erreur est survenue lors de l’accès aux données. Consultez le journal pour le détail."); }
         if(cible is null) return new(false,"Utilisateur introuvable.");
         int adminsActifs;
         try { adminsActifs=_depot.CompterAdminsActifs(); }
-        catch(Exception ex) { Journal.Erreur("Comptage des administrateurs actifs impossible",ex); return new(false,"Base de données injoignable. Vérifiez la connexion au serveur."); }
+        catch(Exception ex) { Journal.Erreur("Comptage des administrateurs actifs impossible",ex); return new(false,"Une erreur est survenue lors de l’accès aux données. Consultez le journal pour le détail."); }
         var evaluation=ReglesUtilisateurs.Evaluer(cible,courant,adminsActifs);
         if(!actif && !evaluation.PeutDesactiver) return new(false,evaluation.RaisonDesactiver??ReglesUtilisateurs.RaisonDernierAdmin);
         ResultatChangementAdmin resultat;
         try { resultat=_depot.ChangerEtat(id,actif,courant.Id); }
-        catch(Exception ex) { Journal.Erreur("Modification de l'état du compte impossible",ex); return new(false,"Base de données injoignable. Vérifiez la connexion au serveur."); }
+        catch(Exception ex) { Journal.Erreur("Modification de l'état du compte impossible",ex); return new(false,"Une erreur est survenue lors de l’accès aux données. Consultez le journal pour le détail."); }
         ResultatUtilisateurs<bool> reponse=resultat switch { ResultatChangementAdmin.Ok=>new(true,actif?"Compte réactivé.":"Compte désactivé.",true), ResultatChangementAdmin.DernierAdmin=>new(false,ReglesUtilisateurs.RaisonDernierAdmin), _=>new(false,"Utilisateur introuvable.") };
         if(reponse.Succes) Journal.Info($"Compte {(actif?"réactivé":"désactivé")} '{_depot.ObtenirParId(id)?.Login}' par '{courant.Login}'.");
         return reponse;
@@ -113,7 +113,7 @@ public sealed class UtilisateurService
             Journal.Info($"Réinitialisation du mot de passe de '{cible.Login}' par '{courant.Login}'.");
             return new(true,"Mot de passe temporaire généré.",temporaire);
         }
-        catch(Exception ex) { Journal.Erreur("Réinitialisation du mot de passe utilisateur impossible",ex); return new(false,"Base de données injoignable. Vérifiez la connexion au serveur."); }
+        catch(Exception ex) { Journal.Erreur("Réinitialisation du mot de passe utilisateur impossible",ex); return new(false,"Une erreur est survenue lors de l’accès aux données. Consultez le journal pour le détail."); }
     }
 
     private ResultatUtilisateurs<bool> ReinitialiserMotDePasseAvecValeur(int id,string nouveauMotDePasse)
@@ -124,7 +124,7 @@ public sealed class UtilisateurService
         if(courant.Id==id) return new(false,ReglesUtilisateurs.RaisonMotDePassePropre);
         if(RegleMotDePasse.Valider(nouveauMotDePasse) is { } message) return new(false,message,ErreursChamps:new Dictionary<string,string>{{"MotDePasse",message}});
         try { var cible=_depot.ObtenirParId(id); if(cible is null)return new(false,"Utilisateur introuvable."); _depot.ReinitialiserMotDePasse(id,MotDePasseHelper.Hacher(nouveauMotDePasse)); Journal.Info($"Réinitialisation du mot de passe de '{cible.Login}' par '{courant.Login}'."); return new(true,"Mot de passe temporaire enregistré.",true); }
-        catch(Exception ex){Journal.Erreur("Réinitialisation du mot de passe utilisateur impossible",ex);return new(false,"Base de données injoignable. Vérifiez la connexion au serveur.");}
+        catch(Exception ex){Journal.Erreur("Réinitialisation du mot de passe utilisateur impossible",ex);return new(false,"Une erreur est survenue lors de l’accès aux données. Consultez le journal pour le détail.");}
     }
 
     private bool Autoriser()=>_contexte.UtilisateurCourant is not null && _autorise();

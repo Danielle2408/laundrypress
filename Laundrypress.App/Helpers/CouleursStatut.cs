@@ -31,4 +31,21 @@ public static class CouleursStatut
         StatutCommande.Annule       => CouleurAnnule,
         _ => CouleurRetire
     };
+
+    /// <summary>Teinte de texte lisible associée au badge clair du statut.</summary>
+    public static string PourTexte(StatutCommande statut) => statut switch
+    {
+        StatutCommande.Recu => "#1E4A8A",
+        StatutCommande.EnTraitement => "#754000",
+        StatutCommande.Pret => "#176138",
+        StatutCommande.Annule => "#8C2626",
+        _ => "#4B5563"
+    };
+
+    /// <summary>Renforce l'indicateur ambre pour qu'il reste distinct sur un fond clair.</summary>
+    public static string PourIndicateur(StatutCommande statut) => statut switch
+    {
+        StatutCommande.EnTraitement => "#8A4B00",
+        _ => PourStatut(statut)
+    };
 }

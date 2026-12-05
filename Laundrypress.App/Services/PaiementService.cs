@@ -7,7 +7,7 @@ namespace Laundrypress.App.Services;
 
 public sealed class PaiementService
 {
-    private const string MessageBase = "Base de données injoignable. Vérifiez la connexion au serveur.";
+    private const string MessageBase = "Une erreur est survenue lors de l’accès aux données. Consultez le journal pour le détail.";
     private readonly IPaiementRepository _paiements;
     private readonly ICommandeRepository _commandes;
     private readonly IParametresService _parametres;

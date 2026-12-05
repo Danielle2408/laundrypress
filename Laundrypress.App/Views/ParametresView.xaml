@@ -221,7 +221,7 @@
                                     <Path Style="{StaticResource StyleIconeTrait}"
                                           Data="{StaticResource IconeSauvegarde}"
                                           Width="24" Height="24"
-                                          Stroke="{StaticResource BrossePrimaire}"
+                                          Stroke="{StaticResource BrosseAccentSurvol}"
                                           HorizontalAlignment="Center"
                                           VerticalAlignment="Center" />
                                 </Border>
@@ -256,14 +256,18 @@
 
                 <Border Style="{StaticResource StyleCarte}" Margin="0,16,0,0"
                         Visibility="{Binding EstAdmin, Converter={StaticResource BoolVersVisibilite}, Mode=OneWay}">
-                    <StackPanel>
-                        <TextBlock Style="{StaticResource StyleCorps}" FontWeight="SemiBold" Text="À propos" />
-                        <TextBlock Style="{StaticResource StyleLegende}" Margin="0,8,0,0" Text="{Binding VersionApplication, Mode=OneWay, StringFormat={}{0} · Laundrypress}" />
-                        <TextBlock Style="{StaticResource StyleLegende}" Text="{Binding AnneeApplication, Mode=OneWay, StringFormat={}© {0}}" />
-                        <TextBlock Style="{StaticResource StyleLegende}" Text="C# / WPF / .NET 10 / PostgreSQL" />
-                        <TextBlock Style="{StaticResource StyleLegende}"><Run Text="Version du schéma : " /><Run Text="{Binding VersionSchemaBase, Mode=OneWay}" /></TextBlock>
-                        <TextBlock Style="{StaticResource StyleLegende}" Margin="0,8,0,0" Text="Le journal des erreurs se trouve dans le dossier logs à côté de l’exécutable." TextWrapping="Wrap" />
-                    </StackPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                        <controls:LogoLP Grid.Column="0" Taille="52" Margin="0,0,18,0" VerticalAlignment="Top" />
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Style="{StaticResource StyleCorps}" FontWeight="SemiBold" Text="À propos" />
+                            <TextBlock Style="{StaticResource StyleLegende}" Margin="0,8,0,0" Text="{Binding VersionApplication, Mode=OneWay, StringFormat={}{0} · Laundrypress}" />
+                            <TextBlock Style="{StaticResource StyleLegende}" Text="{Binding AnneeApplication, Mode=OneWay, StringFormat={}© {0}}" />
+                            <TextBlock Style="{StaticResource StyleLegende}" Text="C# / WPF / .NET 10 / PostgreSQL" />
+                            <TextBlock Style="{StaticResource StyleLegende}"><Run Text="Version du schéma : " /><Run Text="{Binding VersionSchemaBase, Mode=OneWay}" /></TextBlock>
+                            <TextBlock Style="{StaticResource StyleLegende}" Margin="0,8,0,0" Text="Le journal des erreurs se trouve dans le dossier logs à côté de l’exécutable." TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Grid>
                 </Border>
 
                 <!-- Bouton de la vue provisoire conservé discrètement en bas de la page -->

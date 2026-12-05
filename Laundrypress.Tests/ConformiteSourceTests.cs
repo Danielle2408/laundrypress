@@ -46,6 +46,18 @@ public sealed class ConformiteSourceTests
     }
 
     [Fact]
+    public void DepotsUtilisentLaFabriqueDeConnexionDejaOuverte()
+    {
+        var repertoire = Path.Combine(RacineDepot.Trouver(), "Laundrypress.App", "Data");
+        var violations = Directory.EnumerateFiles(repertoire, "*Repository.cs")
+            .Where(f => !Path.GetFileName(f).Equals("DbConnectionFactory.cs", StringComparison.OrdinalIgnoreCase))
+            .SelectMany(f => Regex.Matches(File.ReadAllText(f), @"_fabrique\.Creer\(\)")
+                .Select(_ => $"{Path.GetFileName(f)}: utilise Creer() sans garantir l'ouverture"))
+            .ToArray();
+        Assert.Empty(violations);
+    }
+
+    [Fact]
     public void SourcesNeContiennentPasAdressesOuSecretsEnDur()
     {
         var violations = new List<string>();

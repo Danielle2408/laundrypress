@@ -47,7 +47,7 @@
                             </Trigger>
                             <Trigger Property="IsSelected" Value="True">
                                 <Setter TargetName="Fond" Property="Background" Value="{StaticResource BrossePrimaireClair}" />
-                                <Setter TargetName="Fond" Property="BorderBrush" Value="{StaticResource BrossePrimaire}" />
+                                <Setter TargetName="Fond" Property="BorderBrush" Value="{StaticResource BrosseAccentSurvol}" />
                                 <Setter TargetName="Fond" Property="BorderThickness" Value="1.5" />
                             </Trigger>
                         </ControlTemplate.Triggers>
@@ -156,7 +156,7 @@
                     Visibility="{Binding AErreurChargement, Converter={StaticResource BoolVersVisibilite}}">
                 <StackPanel HorizontalAlignment="Center" Margin="0,8">
                     <TextBlock Style="{StaticResource StyleCorps}"
-                               Foreground="{StaticResource BrosseDanger}"
+                               Foreground="{StaticResource BrosseTexteDangerAccessible}"
                                FontWeight="SemiBold"
                                HorizontalAlignment="Center"
                                Margin="0,0,0,12"
@@ -326,7 +326,7 @@
                                         Margin="0,0,0,16"
                                         Visibility="{Binding AErreurFormulaireService, Converter={StaticResource BoolVersVisibilite}}">
                                     <TextBlock Style="{StaticResource StyleCorps}"
-                                               Foreground="{StaticResource BrosseDanger}"
+                                               Foreground="{StaticResource BrosseTexteDangerAccessible}"
                                                FontWeight="SemiBold"
                                                Text="{Binding ErreurFormulaireService, Mode=OneWay}" />
                                 </Border>
@@ -412,7 +412,7 @@
                                         Margin="0,0,0,16"
                                         Visibility="{Binding AErreurFormulaireType, Converter={StaticResource BoolVersVisibilite}}">
                                     <TextBlock Style="{StaticResource StyleCorps}"
-                                               Foreground="{StaticResource BrosseDanger}"
+                                               Foreground="{StaticResource BrosseTexteDangerAccessible}"
                                                FontWeight="SemiBold"
                                                Text="{Binding ErreurFormulaireType, Mode=OneWay}" />
                                 </Border>
@@ -459,7 +459,7 @@
 
                                 <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
                                     <Border Background="{StaticResource BrosseAccentClair}"
-                                            BorderBrush="{StaticResource BrosseAccent}"
+                                            BorderBrush="{StaticResource BrosseAccentSurvol}"
                                             BorderThickness="1"
                                             CornerRadius="8"
                                             Padding="12,6"
@@ -479,7 +479,7 @@
                                             Visibility="{Binding AUneErreurGrille, Converter={StaticResource BoolVersVisibilite}}">
                                         <TextBlock Style="{StaticResource StyleCorps}"
                                                    FontWeight="SemiBold"
-                                                   Foreground="{StaticResource BrosseDanger}"
+                                                   Foreground="{StaticResource BrosseTexteDangerAccessible}"
                                                    Text="Montant invalide dans la grille" />
                                     </Border>
                                 </StackPanel>

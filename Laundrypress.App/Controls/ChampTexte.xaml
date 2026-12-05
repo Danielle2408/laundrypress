@@ -36,7 +36,7 @@
         <!-- Message d'erreur rouge affiché sous le champ (jamais de dialogue) -->
         <TextBlock x:Name="TexteErreur"
                    Style="{StaticResource StyleLegende}"
-                   Foreground="{StaticResource BrosseDanger}"
+                   Foreground="{StaticResource BrosseTexteDangerAccessible}"
                    Margin="0,4,0,0"
                    Text="{Binding MessageErreur, ElementName=Racine}" />
     </StackPanel>

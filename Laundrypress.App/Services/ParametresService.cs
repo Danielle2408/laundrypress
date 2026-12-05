@@ -58,7 +58,7 @@ public class ParametresService : IParametresService
         {
             // Base injoignable : on conserve les valeurs actuelles en mémoire
             Journal.Erreur("Impossible de charger les paramètres depuis la base", ex);
-            return new ResultatOperation(false, "Base de données injoignable. Les paramètres par défaut sont utilisés.");
+            return new ResultatOperation(false, "Impossible de charger les paramètres. Les valeurs par défaut sont utilisées.");
         }
     }
 
@@ -117,7 +117,7 @@ public class ParametresService : IParametresService
         catch (Exception ex)
         {
             Journal.Erreur("Impossible d'enregistrer les paramètres en base", ex);
-            return new ResultatOperation(false, "Base de données injoignable. Vérifiez la connexion au serveur.");
+            return new ResultatOperation(false, "Une erreur est survenue lors de l’accès aux données. Consultez le journal pour le détail.");
         }
     }
 

@@ -159,7 +159,7 @@ public sealed class CaisseTests
         depot.ExceptionSimulee = new IOException("Base hors ligne");
         var erreur = await service.ObtenirJourneeAsync(aujourdhui);
         Assert.False(erreur.Succes);
-        Assert.Contains("Base de données injoignable", erreur.Message);
+        Assert.Contains("Une erreur est survenue", erreur.Message);
     }
 
     [Fact]

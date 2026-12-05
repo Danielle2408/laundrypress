@@ -31,8 +31,7 @@ public class DatabaseInitializer
     {
         try
         {
-            await using var connexion = _fabrique.Creer();
-            await connexion.OpenAsync();
+            await using var connexion = await _fabrique.CreerOuverteAsync();
             await using var transaction = await connexion.BeginTransactionAsync();
 
             // Verrou consultatif transactionnel : empêche deux démarrages
@@ -78,6 +77,22 @@ public class DatabaseInitializer
 
                 Journal.Info("Administrateur par défaut créé (login : admin, mot de passe temporaire)");
             }
+
+            // Les imports peuvent renseigner les identifiants explicitement ; réaligner chaque séquence évite les collisions ensuite.
+            await connexion.ExecuteAsync(@"DO $bloc$
+DECLARE r record; seq text; maxi bigint;
+BEGIN
+  FOR r IN SELECT table_name FROM information_schema.columns
+           WHERE table_schema='public' AND column_name='id'
+             AND (is_identity='YES' OR column_default LIKE 'nextval(%')
+  LOOP
+    seq := pg_get_serial_sequence(format('%I.%I','public',r.table_name), 'id');
+    IF seq IS NOT NULL THEN
+      EXECUTE format('SELECT MAX(id) FROM %I.%I', 'public', r.table_name) INTO maxi;
+      PERFORM setval(seq, COALESCE(maxi, 1), maxi IS NOT NULL);
+    END IF;
+  END LOOP;
+END $bloc$;", transaction: transaction);
 
             await transaction.CommitAsync();
         }

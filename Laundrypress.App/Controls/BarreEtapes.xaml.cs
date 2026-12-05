@@ -48,7 +48,7 @@ public partial class BarreEtapes : UserControl
             else
                 pastille.Child = new TextBlock { Text = (numero + 1).ToString(), Foreground = (Brush)FindResource(numero <= EtapeCourante ? "BrosseTexteSurPrimaire" : "BrosseTexteSecondaire"), FontWeight = FontWeights.Bold, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
             colonne.Children.Add(pastille);
-            colonne.Children.Add(new TextBlock { Text = etapes[numero], Style = (Style)FindResource("StyleLegende"), HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 6, 0, 0), Foreground = (Brush)FindResource(numero == EtapeCourante ? "BrossePrimaire" : "BrosseTexteSecondaire"), FontWeight = numero == EtapeCourante ? FontWeights.SemiBold : FontWeights.Normal });
+            colonne.Children.Add(new TextBlock { Text = etapes[numero], Style = (Style)FindResource("StyleLegende"), HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 6, 0, 0), Foreground = (Brush)FindResource(numero == EtapeCourante ? "BrosseAccentSurvol" : "BrosseTexteSecondaire"), FontWeight = numero == EtapeCourante ? FontWeights.SemiBold : FontWeights.Normal });
             bouton.Content = colonne;
             Pastilles.Children.Add(bouton);
         }

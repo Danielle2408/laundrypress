@@ -23,7 +23,7 @@ public sealed class DonneesDemoService
         if (!_estAutorise()) return new(false, "Cette action est réservée à un administrateur.", 0, 0);
         try
         {
-            await using var c=_fabrique.Creer();await c.OpenAsync();await using var tx=await c.BeginTransactionAsync();
+            await using var c=await _fabrique.CreerOuverteAsync();await using var tx=await c.BeginTransactionAsync();
             var avantClients=await c.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM client WHERE email LIKE '%@demo.laundrypress'",transaction:tx);
             var avantCommandes=await c.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM commande WHERE remarque LIKE '%[DEMO]%'",transaction:tx);
             await c.ExecuteAsync(DatabaseInitializer.LireRessourceEmbarquee("seed_demo.sql"),transaction:tx);await tx.CommitAsync();
@@ -31,14 +31,14 @@ public sealed class DonneesDemoService
             var apresCommandes=await c.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM commande WHERE remarque LIKE '%[DEMO]%'");
             return new(true,apresCommandes==avantCommandes?"Les données de démonstration sont déjà présentes.":"Données de démonstration chargées.",apresClients-avantClients,apresCommandes-avantCommandes);
         }
-        catch(Exception ex){Journal.Erreur("Chargement des données de démonstration impossible",ex);return new(false,"Base de données injoignable ou script de démonstration invalide.",0,0);}
+        catch(Exception ex){Journal.Erreur("Chargement des données de démonstration impossible",ex);return new(false,"Une erreur est survenue pendant le chargement des données de démonstration. Consultez le journal.",0,0);}
     }
     public async Task<ResultatDonneesDemo> SupprimerAsync()
     {
         if (!_estAutorise()) return new(false, "Cette action est réservée à un administrateur.", 0, 0);
         try
         {
-            await using var c=_fabrique.Creer();await c.OpenAsync();await using var tx=await c.BeginTransactionAsync();
+            await using var c=await _fabrique.CreerOuverteAsync();await using var tx=await c.BeginTransactionAsync();
             var commandes=await c.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM commande WHERE remarque LIKE '%[DEMO]%'",transaction:tx);
             var clients=await c.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM client WHERE email LIKE '%@demo.laundrypress'",transaction:tx);
             await c.ExecuteAsync(@"

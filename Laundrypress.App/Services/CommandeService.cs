@@ -21,7 +21,7 @@ public record ResultatRechercheCommandes(
 /// </summary>
 public class CommandeService
 {
-    private const string MessageBaseInjoignable = "Base de données injoignable. Vérifiez la connexion au serveur.";
+    private const string MessageBaseInjoignable = "Une erreur est survenue lors de l’accès aux données. Consultez le journal pour le détail.";
     private const int EssaisMaxTicket = 5;
     private const int QuantiteMin = 1;
     private const int QuantiteMax = 999;

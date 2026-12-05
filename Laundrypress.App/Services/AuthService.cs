@@ -84,7 +84,7 @@ public class AuthService
         catch (Exception ex)
         {
             Journal.Erreur("Erreur d'accès à la base lors de la connexion", ex);
-            return new ResultatConnexion(false, "Base de données injoignable. Vérifiez la connexion au serveur.");
+            return new ResultatConnexion(false, "Une erreur est survenue lors de l’accès aux données. Consultez le journal pour le détail.");
         }
 
         if (utilisateur is null)
@@ -173,7 +173,7 @@ public class AuthService
         catch (Exception ex)
         {
             Journal.Erreur("Impossible de mettre à jour le mot de passe en base", ex);
-            return new ResultatOperation(false, "Base de données injoignable. Vérifiez la connexion au serveur.");
+            return new ResultatOperation(false, "Une erreur est survenue lors de l’accès aux données. Consultez le journal pour le détail.");
         }
 
         utilisateur.MotDePasseHash = nouveauHash;

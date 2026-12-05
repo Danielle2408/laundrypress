@@ -15,8 +15,8 @@ public sealed class AccessibilitePaletteTests
     [Fact]
     public void Ratio_EstSymetriqueEtPrimaireLisible()
     {
-        Assert.Equal(ContrastHelper.Ratio("#0E7C86", "#FFFFFF"), ContrastHelper.Ratio("#FFFFFF", "#0E7C86"), 10);
-        Assert.True(ContrastHelper.Ratio("#FFFFFF", "#0E7C86") > 4.5);
+        Assert.Equal(ContrastHelper.Ratio("#F97316", "#FFFFFF"), ContrastHelper.Ratio("#FFFFFF", "#F97316"), 10);
+        Assert.True(ContrastHelper.Ratio("#1F2937", "#F97316") > 4.5);
     }
 
     [Theory]
@@ -34,8 +34,9 @@ public sealed class AccessibilitePaletteTests
     [Fact]
     public void MeilleurTexte_ChoisitLaCouleurLaPlusLisible()
     {
-        Assert.Equal("#1F2D3D", ContrastHelper.MeilleurTexte("#F59E0B"));
-        Assert.Equal("#FFFFFF", ContrastHelper.MeilleurTexte("#0E7C86"));
+        Assert.Equal("#1F2937", ContrastHelper.MeilleurTexte("#F59E0B"));
+        Assert.Equal("#1F2937", ContrastHelper.MeilleurTexte("#F97316"));
+        Assert.Equal("#FFFFFF", ContrastHelper.MeilleurTexte("#111827"));
     }
 
     [Fact]
@@ -77,5 +78,20 @@ public sealed class AccessibilitePaletteTests
         Assert.Null(Type.GetType("Laundrypress.App.Views.GalerieWindow, Laundrypress.App"));
         Assert.Null(Type.GetType("Laundrypress.App.ViewModels.GalerieViewModel, Laundrypress.App"));
 #endif
+    }
+
+    [Fact]
+    public void PaletteNouvelleIdentiteContientLesClesGrisOrangeAttendue()
+    {
+        var chemin = Path.Combine(RacineDepot.Trouver(), "Laundrypress.App", "Resources", "Couleurs.xaml");
+        var xml = XDocument.Load(chemin);
+        XNamespace x = "http://schemas.microsoft.com/winfx/2006/xaml";
+        var couleurs = xml.Root!.Elements().Where(e => e.Name.LocalName == "Color")
+            .ToDictionary(e => (string)e.Attribute(x + "Key")!, e => e.Value.Trim(), StringComparer.Ordinal);
+        Assert.Equal("#F97316", couleurs["CouleurPrimaire"]);
+        Assert.Equal("#C2410C", couleurs["CouleurAccentSurvol"]);
+        Assert.Equal("#1F2937", couleurs["CouleurTexteSurPrimaire"]);
+        Assert.Equal("#F3F4F6", couleurs["CouleurFondApp"]);
+        Assert.Equal("#FFFFFF", couleurs["CouleurCarte"]);
     }
 }

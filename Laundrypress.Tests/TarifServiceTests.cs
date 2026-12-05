@@ -395,7 +395,7 @@ public class TarifServiceTests
         Assert.False(resType.Succes);
         Assert.False(resPrix.Succes);
         Assert.False(resGrille.Succes);
-        Assert.Contains("Base de données injoignable", resService.Message);
+        Assert.Contains("Une erreur est survenue", resService.Message);
     }
 
     // ==================== LECTURE POUR LE DÉPÔT ====================

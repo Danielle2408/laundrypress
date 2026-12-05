@@ -2,20 +2,27 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <!-- ==================== COULEURS PRINCIPALES ==================== -->
-    <Color x:Key="CouleurPrimaire">#0E7C86</Color>
-    <Color x:Key="CouleurPrimaireSurvol">#095A62</Color>
-    <Color x:Key="CouleurPrimaireFonce">#07474E</Color>
-    <Color x:Key="CouleurPrimaireClair">#E6F3F4</Color>
-    <Color x:Key="CouleurPrimaireAnneau">#330E7C86</Color>
-    <Color x:Key="CouleurVoileChargement">#99F4F8FA</Color>
+    <Color x:Key="CouleurPrimaire">#F97316</Color>
+    <Color x:Key="CouleurPrimaireSurvol">#FF8A3D</Color>
+    <Color x:Key="CouleurPrimaireFonce">#FF7A1A</Color>
+    <Color x:Key="CouleurPrimaireClair">#FFEDD5</Color>
+    <Color x:Key="CouleurPrimaireAnneau">#C2410C</Color>
+    <Color x:Key="CouleurVoileChargement">#99F3F4F6</Color>
 
-    <Color x:Key="CouleurFondApp">#F4F8FA</Color>
+    <Color x:Key="CouleurFondApp">#F3F4F6</Color>
     <Color x:Key="CouleurCarte">#FFFFFF</Color>
+    <Color x:Key="CouleurAnthraciteProfond">#111827</Color>
+    <Color x:Key="CouleurMenuFond">#1F2937</Color>
+    <Color x:Key="CouleurMenuSurvolSolide">#374151</Color>
+    <Color x:Key="CouleurGrisSecondaire">#4B5563</Color>
+    <Color x:Key="CouleurGrisIndication">#626B76</Color>
+    <Color x:Key="CouleurGrisBordure">#D1D5DB</Color>
+    <Color x:Key="CouleurGrisSeparateur">#E5E7EB</Color>
 
-    <Color x:Key="CouleurAccent">#FF9F1C</Color>
-    <Color x:Key="CouleurAccentSurvol">#E0860D</Color>
-    <Color x:Key="CouleurAccentClair">#26FF9F1C</Color>
-    <Color x:Key="CouleurAccentVetementTransparente">#22FF9F1C</Color>
+    <Color x:Key="CouleurAccent">#F97316</Color>
+    <Color x:Key="CouleurAccentSurvol">#C2410C</Color>
+    <Color x:Key="CouleurAccentClair">#FFEDD5</Color>
+    <Color x:Key="CouleurAccentVetementTransparente">#FED7AA</Color>
     <Color x:Key="CouleurPantalonTransparente">#181F2D3D</Color>
 
     <Color x:Key="CouleurSucces">#2E9E5B</Color>
@@ -30,23 +37,25 @@
     <Color x:Key="CouleurInfo">#3B82F6</Color>
     <Color x:Key="CouleurInfoClair">#EFF6FF</Color>
 
-    <Color x:Key="CouleurTexte">#1F2D3D</Color>
-    <Color x:Key="CouleurTexteSecondaire">#5B6B7C</Color>
-    <Color x:Key="CouleurTexteDiscret">#8A99A8</Color>
-    <Color x:Key="CouleurTexteSurPrimaire">#FFFFFF</Color>
-    <Color x:Key="CouleurTexteDiscretAccessible">#657586</Color>
+    <Color x:Key="CouleurTexte">#1F2937</Color>
+    <Color x:Key="CouleurTexteSecondaire">#4B5563</Color>
+    <Color x:Key="CouleurTexteDiscret">#626B76</Color>
+    <Color x:Key="CouleurTexteSurPrimaire">#1F2937</Color>
+    <Color x:Key="CouleurTexteDiscretAccessible">#626B76</Color>
     <Color x:Key="CouleurTexteMenuAccessible">#FFFFFF</Color>
-    <Color x:Key="CouleurTexteAccentAccessible">#1F2D3D</Color>
+    <Color x:Key="CouleurTexteSurAnthracite">#FFFFFF</Color>
+    <Color x:Key="CouleurTexteAccentAccessible">#1F2937</Color>
     <Color x:Key="CouleurTexteDangerAccessible">#8C2626</Color>
     <Color x:Key="CouleurTexteSuccesAccessible">#176138</Color>
     <Color x:Key="CouleurTexteInfoAccessible">#1D4FA3</Color>
-    <Color x:Key="CouleurFondAccentAccessible">#FFF1D6</Color>
+    <Color x:Key="CouleurFondAccentAccessible">#FFEDD5</Color>
     <Color x:Key="CouleurDangerBouton">#A52F32</Color>
     <Color x:Key="CouleurDangerBoutonSurvol">#8C2626</Color>
     <Color x:Key="CouleurDangerBoutonPresse">#711E22</Color>
     <Color x:Key="CouleurStatutRecuTexte">#1E4A8A</Color>
     <Color x:Key="CouleurStatutRecuFond">#EAF2FF</Color>
     <Color x:Key="CouleurStatutEnTraitementTexte">#754000</Color>
+    <Color x:Key="CouleurStatutEnTraitementIndicateur">#8A4B00</Color>
     <Color x:Key="CouleurStatutEnTraitementFond">#FFF3D6</Color>
     <Color x:Key="CouleurStatutPretTexte">#176138</Color>
     <Color x:Key="CouleurStatutPretFond">#EAF7EF</Color>
@@ -55,23 +64,23 @@
     <Color x:Key="CouleurStatutAnnuleTexte">#8C2626</Color>
     <Color x:Key="CouleurStatutAnnuleFond">#FDECEC</Color>
     <Color x:Key="CouleurTypeIncidentPerteFond">#FDECEC</Color>
-    <Color x:Key="CouleurTypeIncidentDommageFond">#FFF1D6</Color>
-    <Color x:Key="CouleurTypeIncidentAutreFond">#F0F4F7</Color>
+    <Color x:Key="CouleurTypeIncidentDommageFond">#FFEDD5</Color>
+    <Color x:Key="CouleurTypeIncidentAutreFond">#F3F4F6</Color>
 
     <!-- Variantes dérivées pour bordures et surfaces interactives -->
-    <Color x:Key="CouleurBordure">#DCE5EC</Color>
-    <Color x:Key="CouleurBordureSurvol">#B9C9D6</Color>
-    <Color x:Key="CouleurSeparateur">#EDF4F7</Color>
-    <Color x:Key="CouleurFondSurvol">#EDF4F7</Color>
-    <Color x:Key="CouleurFondDesactive">#F0F4F7</Color>
-    <Color x:Key="CouleurPrimaireDesactive">#9EC9CD</Color>
-    <Color x:Key="CouleurDangerDesactive">#EBAAAA</Color>
+    <Color x:Key="CouleurBordure">#D1D5DB</Color>
+    <Color x:Key="CouleurBordureSurvol">#9CA3AF</Color>
+    <Color x:Key="CouleurSeparateur">#E5E7EB</Color>
+    <Color x:Key="CouleurFondSurvol">#E5E7EB</Color>
+    <Color x:Key="CouleurFondDesactive">#F3F4F6</Color>
+    <Color x:Key="CouleurPrimaireDesactive">#FFEDD5</Color>
+    <Color x:Key="CouleurDangerDesactive">#FDECEC</Color>
 
     <!-- Menu latéral (sur fond primaire) -->
-    <Color x:Key="CouleurMenuSurvol">#1FFFFFFF</Color>
-    <Color x:Key="CouleurMenuActif">#2EFFFFFF</Color>
-    <Color x:Key="CouleurMenuTexte">#E8F5F6</Color>
-    <Color x:Key="CouleurMenuSeparateur">#33FFFFFF</Color>
+    <Color x:Key="CouleurMenuSurvol">#374151</Color>
+    <Color x:Key="CouleurMenuActif">#374151</Color>
+    <Color x:Key="CouleurMenuTexte">#FFFFFF</Color>
+    <Color x:Key="CouleurMenuSeparateur">#4B5563</Color>
 
     <!-- ==================== STATUTS DE COMMANDE ==================== -->
     <Color x:Key="CouleurStatutRecu">#3B82F6</Color>
@@ -90,6 +99,9 @@
 
     <SolidColorBrush x:Key="BrosseFondApp" Color="{StaticResource CouleurFondApp}" />
     <SolidColorBrush x:Key="BrosseCarte" Color="{StaticResource CouleurCarte}" />
+    <SolidColorBrush x:Key="BrosseAnthraciteProfond" Color="{StaticResource CouleurAnthraciteProfond}" />
+    <SolidColorBrush x:Key="BrosseMenuFond" Color="{StaticResource CouleurMenuFond}" />
+    <SolidColorBrush x:Key="BrosseMenuSurvolSolide" Color="{StaticResource CouleurMenuSurvolSolide}" />
 
     <SolidColorBrush x:Key="BrosseAccent" Color="{StaticResource CouleurAccent}" />
     <SolidColorBrush x:Key="BrosseAccentSurvol" Color="{StaticResource CouleurAccentSurvol}" />
@@ -115,6 +127,7 @@
     <SolidColorBrush x:Key="BrosseTexteSurPrimaire" Color="{StaticResource CouleurTexteSurPrimaire}" />
     <SolidColorBrush x:Key="BrosseTexteDiscretAccessible" Color="{StaticResource CouleurTexteDiscretAccessible}" />
     <SolidColorBrush x:Key="BrosseTexteMenuAccessible" Color="{StaticResource CouleurTexteMenuAccessible}" />
+    <SolidColorBrush x:Key="BrosseTexteSurAnthracite" Color="{StaticResource CouleurTexteSurAnthracite}" />
     <SolidColorBrush x:Key="BrosseTexteAccentAccessible" Color="{StaticResource CouleurTexteAccentAccessible}" />
     <SolidColorBrush x:Key="BrosseTexteDangerAccessible" Color="{StaticResource CouleurTexteDangerAccessible}" />
     <SolidColorBrush x:Key="BrosseTexteSuccesAccessible" Color="{StaticResource CouleurTexteSuccesAccessible}" />
@@ -126,6 +139,7 @@
     <SolidColorBrush x:Key="BrosseStatutRecuTexte" Color="{StaticResource CouleurStatutRecuTexte}" />
     <SolidColorBrush x:Key="BrosseStatutRecuFond" Color="{StaticResource CouleurStatutRecuFond}" />
     <SolidColorBrush x:Key="BrosseStatutEnTraitementTexte" Color="{StaticResource CouleurStatutEnTraitementTexte}" />
+    <SolidColorBrush x:Key="BrosseStatutEnTraitementIndicateur" Color="{StaticResource CouleurStatutEnTraitementIndicateur}" />
     <SolidColorBrush x:Key="BrosseStatutEnTraitementFond" Color="{StaticResource CouleurStatutEnTraitementFond}" />
     <SolidColorBrush x:Key="BrosseStatutPretTexte" Color="{StaticResource CouleurStatutPretTexte}" />
     <SolidColorBrush x:Key="BrosseStatutPretFond" Color="{StaticResource CouleurStatutPretFond}" />
@@ -156,4 +170,8 @@
     <SolidColorBrush x:Key="BrosseStatutRetire" Color="{StaticResource CouleurStatutRetire}" />
     <SolidColorBrush x:Key="BrosseStatutAnnule" Color="{StaticResource CouleurStatutAnnule}" />
 
+    <Color x:Key="CouleurTexteSurDanger">#FFFFFF</Color>
+    <Color x:Key="CouleurFocus">#C2410C</Color>
+    <SolidColorBrush x:Key="BrosseTexteSurDanger" Color="{StaticResource CouleurTexteSurDanger}" />
+    <SolidColorBrush x:Key="BrosseFocus" Color="{StaticResource CouleurFocus}" />
 </ResourceDictionary>

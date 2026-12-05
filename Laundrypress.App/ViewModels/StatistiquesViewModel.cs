@@ -54,7 +54,7 @@ public sealed class StatistiquesViewModel : ViewModelBase
         Recettes.Clear();foreach(var r in s.Recettes)Recettes.Add(new DonneeGraphique(r.Jour.ToString("dd/MM"),r.Montant,r.Jour.Date==_horloge().Date,$"{FormatDate.Court(r.Jour)} : {MonnaieHelper.Formater(r.Montant)} ({r.NombrePaiements} paiements)"));
         RemplirServices(s);
         Clients.Clear();var maxC=s.TopClients.Select(x=>x.TotalFacture).DefaultIfEmpty(0).Max();foreach(var x in s.TopClients)Clients.Add(new(x.Nom,$"{TelephoneHelper.Formater(x.Telephone)} · {x.NombreCommandes} commandes",MonnaieHelper.Formater(x.TotalFacture),Percent(x.TotalFacture,maxC),Brushes.SteelBlue));
-        var repartis=s.RepartitionStatuts;var pourcentages=Pourcentages.Repartir(repartis.Select(x=>x.Nombre).ToArray());Statuts.Clear();for(var i=0;i<repartis.Count;i++)Statuts.Add(new(repartis[i].Statut.Libelle(),$"{repartis[i].Nombre} commandes",$"{pourcentages[i]} %",pourcentages[i],new BrushConverter().ConvertFromString(CouleursStatut.PourStatut(repartis[i].Statut)) as Brush??Brushes.Gray));
+        var repartis=s.RepartitionStatuts;var pourcentages=Pourcentages.Repartir(repartis.Select(x=>x.Nombre).ToArray());Statuts.Clear();for(var i=0;i<repartis.Count;i++)Statuts.Add(new(repartis[i].Statut.Libelle(),$"{repartis[i].Nombre} commandes",$"{pourcentages[i]} %",pourcentages[i],new BrushConverter().ConvertFromString(CouleursStatut.PourIndicateur(repartis[i].Statut)) as Brush??Brushes.Gray));
     }
     private void RemplirServices(StatsPeriode s)
     {

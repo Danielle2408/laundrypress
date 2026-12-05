@@ -49,6 +49,9 @@ public partial class ChampMotDePasse : UserControl
             typeof(ChampMotDePasse),
             new PropertyMetadata(false));
 
+    public static readonly DependencyProperty AfficherMotDePasseProperty = DependencyProperty.Register(
+        nameof(AfficherMotDePasse), typeof(bool), typeof(ChampMotDePasse), new PropertyMetadata(false, OnAffichageChange));
+
     public ChampMotDePasse()
     {
         InitializeComponent();
@@ -60,7 +63,8 @@ public partial class ChampMotDePasse : UserControl
     /// </summary>
     public void DonnerFocus()
     {
-        BoiteMotDePasse.Focus();
+        if (AfficherMotDePasse) TexteMotDePasse.Focus();
+        else BoiteMotDePasse.Focus();
     }
 
     public string Libelle
@@ -92,6 +96,8 @@ public partial class ChampMotDePasse : UserControl
         get => (bool)GetValue(AUneErreurProperty);
         private set => SetValue(AUneErreurProperty, value);
     }
+
+    public bool AfficherMotDePasse { get => (bool)GetValue(AfficherMotDePasseProperty); set => SetValue(AfficherMotDePasseProperty, value); }
 
     private static void OnLibelleChange(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
@@ -126,8 +132,14 @@ public partial class ChampMotDePasse : UserControl
 
         _enMiseAJour = true;
         MotDePasse = BoiteMotDePasse.Password;
+        TexteMotDePasse.Text = MotDePasse;
         _enMiseAJour = false;
         MettreAJourVisibilites();
+    }
+
+    private static void OnAffichageChange(DependencyObject d, DependencyPropertyChangedEventArgs e)
+    {
+        if (d is ChampMotDePasse champ) champ.MettreAJourVisibilites();
     }
 
     private void MettreAJourVisibilites()
@@ -136,7 +148,9 @@ public partial class ChampMotDePasse : UserControl
             ? Visibility.Collapsed
             : Visibility.Visible;
 
-        TextePlaceholder.Visibility = string.IsNullOrEmpty(BoiteMotDePasse.Password)
+        BoiteMotDePasse.Visibility = AfficherMotDePasse ? Visibility.Collapsed : Visibility.Visible;
+        TexteMotDePasse.Visibility = AfficherMotDePasse ? Visibility.Visible : Visibility.Collapsed;
+        TextePlaceholder.Visibility = string.IsNullOrEmpty(MotDePasse)
             ? Visibility.Visible
             : Visibility.Collapsed;
 

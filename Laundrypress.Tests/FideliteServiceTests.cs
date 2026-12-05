@@ -183,8 +183,8 @@ public class FideliteServiceTests
         var r2 = service.AjouterPointsPourRetrait(1, 5000m);
 
         Assert.False(r1.Succes);
-        Assert.Contains("Base de données injoignable", r1.Message);
+        Assert.Contains("Une erreur est survenue", r1.Message);
         Assert.False(r2.Succes);
-        Assert.Contains("Base de données injoignable", r2.Message);
+        Assert.Contains("Une erreur est survenue", r2.Message);
     }
 }

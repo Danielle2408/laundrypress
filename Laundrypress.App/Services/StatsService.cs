@@ -20,7 +20,7 @@ public sealed class StatsService
             var inclure=_peutVoirRecette();
             return new(true,"",await Task.Run(()=>_depot.ObtenirResumeDuJour(jour.Date,inclure)));
         }
-        catch(Exception ex){Journal.Erreur("Lecture des statistiques du jour impossible",ex);return new(false,"Base de données injoignable. Vérifiez la connexion au serveur.");}
+        catch(Exception ex){Journal.Erreur("Lecture des statistiques du jour impossible",ex);return new(false,ErreurBaseHelper.Message(ex));}
     }
     public async Task<ResultatStats<StatsPeriode>> ObtenirStatsPeriodeAsync(PeriodeStats periode)
     {
@@ -42,7 +42,7 @@ public sealed class StatsService
                 return new ResultatStats<StatsPeriode>(true,"",stats);
             });
         }
-        catch(Exception ex){Journal.Erreur("Lecture des statistiques de période impossible",ex);return new(false,"Base de données injoignable. Vérifiez la connexion au serveur.");}
+        catch(Exception ex){Journal.Erreur("Lecture des statistiques de période impossible",ex);return new(false,ErreurBaseHelper.Message(ex));}
     }
     public Task<ResultatOperation> ExporterRecettesCsvAsync(StatsPeriode stats,string chemin)
     {

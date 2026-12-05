@@ -21,7 +21,7 @@
         </Grid.ColumnDefinitions>
 
         <!-- ==================== MENU LATÉRAL GAUCHE ==================== -->
-        <Grid Grid.Column="0" Background="{StaticResource BrossePrimaire}">
+        <Grid Grid.Column="0" Background="{StaticResource BrosseMenuFond}">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="*" />
@@ -31,27 +31,13 @@
             <!-- Logo animé en haut -->
             <Grid Grid.Row="0" Margin="20,24,16,20" VerticalAlignment="Center">
                 <Grid.ColumnDefinitions><ColumnDefinition Width="38"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                <Border x:Name="LogoCintre"
-                        Grid.Column="0"
-                        Width="38"
-                        Height="38"
-                        CornerRadius="10"
-                        Background="{StaticResource BrosseMenuActif}"
-                        Margin="0,0,12,0">
-                    <Path Style="{StaticResource StyleIconeTrait}"
-                          Data="{StaticResource IconeCintre}"
-                          Width="22"
-                          Height="22"
-                          Stroke="{StaticResource BrosseTexteSurPrimaire}"
-                          HorizontalAlignment="Center"
-                          VerticalAlignment="Center" />
-                </Border>
+                <controls:LogoLP x:Name="LogoCintre" Grid.Column="0" Taille="38" Margin="0,0,12,0" />
                 <TextBlock Grid.Column="1" Style="{StaticResource StyleCorps}"
                            FontWeight="SemiBold"
                            MaxHeight="40"
                            Margin="12,0,0,0"
                            ToolTip="{Binding NomPressing}"
-                           Foreground="{StaticResource BrosseTexteSurPrimaire}"
+                           Foreground="{StaticResource BrosseMenuTexte}"
                            VerticalAlignment="Center"
                            TextTrimming="CharacterEllipsis"
                            TextWrapping="Wrap"
@@ -96,7 +82,7 @@
                     <TextBlock FontFamily="{StaticResource PolicePrincipale}"
                                FontSize="14"
                                FontWeight="SemiBold"
-                               Foreground="{StaticResource BrosseTexteSurPrimaire}"
+                               Foreground="{StaticResource BrosseMenuTexte}"
                                TextTrimming="CharacterEllipsis"
                                Text="{Binding UtilisateurAffiche, Mode=OneWay}" />
                     <TextBlock FontFamily="{StaticResource PolicePrincipale}"

@@ -1015,7 +1015,7 @@ public class CommandeServiceTests
         });
 
         Assert.False(res.Succes);
-        Assert.Contains("Base de données injoignable", res.Message);
+        Assert.Contains("Une erreur est survenue", res.Message);
     }
 
     // ==================== CHANGEMENT DE STATUT ====================
@@ -1161,7 +1161,7 @@ public class CommandeServiceTests
         _depot.ExceptionSimulee = new InvalidOperationException("Panne réseau");
         var resErreur = await service.ChangerStatutAsync(1, StatutCommande.EnTraitement);
         Assert.False(resErreur.Succes);
-        Assert.Contains("Base de données injoignable", resErreur.Message);
+        Assert.Contains("Une erreur est survenue", resErreur.Message);
     }
 
     // ==================== ANNULATION ====================
