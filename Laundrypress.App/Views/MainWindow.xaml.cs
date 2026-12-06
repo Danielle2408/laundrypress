@@ -2,6 +2,7 @@ using System.Windows;
 using Laundrypress.App.Helpers;
 using Laundrypress.App.Services;
 using Laundrypress.App.ViewModels;
+using Laundrypress.App.Data;
 
 namespace Laundrypress.App.Views;
 
@@ -11,6 +12,7 @@ namespace Laundrypress.App.Views;
 public partial class MainWindow : Window
 {
     private readonly MainViewModel _viewModel;
+    private SessionGardeService? _gardeSession;
 
     public MainWindow()
     {
@@ -23,6 +25,9 @@ public partial class MainWindow : Window
             Close();
         };
         DataContext = _viewModel;
+#if DEBUG
+        GalerieDemoButton.Visibility=Visibility.Visible;
+#endif
 
         Loaded += (_, _) =>
         {
@@ -30,11 +35,14 @@ public partial class MainWindow : Window
             NavigationService.Initialiser(ZoneContenu);
             NotificationService.Initialiser(ZoneNotifications);
             NavigationService.Naviguer(Ecrans.Dashboard);
+            _gardeSession = new SessionGardeService(new UtilisateurRepository(App.Connexions), new ContexteSessionUtilisateur(App.Auth), _ => _viewModel.DeconnecterDeForce(), Dispatcher);
+            _gardeSession.Demarrer();
         };
 
         Closed += (_, _) =>
         {
             NotificationService.Desinscrire(ZoneNotifications);
+            _gardeSession?.Dispose();
             _viewModel.Dispose();
         };
     }
@@ -44,4 +52,11 @@ public partial class MainWindow : Window
     /// ou pour quitter définitivement l'application.
     /// </summary>
     public bool EstFermeturePourDeconnexion { get; private set; }
+
+    private void GalerieDemo_Click(object sender,RoutedEventArgs e)
+    {
+#if DEBUG
+        var fenetre=new GalerieWindow{Owner=this};fenetre.ShowDialog();
+#endif
+    }
 }

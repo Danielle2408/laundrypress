@@ -37,7 +37,11 @@ public sealed class CommandesViewModel : ViewModelBase
     public CommandesViewModel()
     {
         EstAutorise = App.Auth.PeutAcceder(Ecrans.Commandes);
-        _ticketDepuisIncidents = ParametreNavigation.Consommer<string>();
+        var parametre=ParametreNavigation.ConsommerObjet();
+        _ticketDepuisIncidents=parametre switch { string ticket=>ticket, ParametreIncidentTicket incident=>incident.NumeroTicket, _=>null };
+        var filtreInitial=FiltreCommandes.VersEtat(parametre as ParametreCommandesFiltre);
+        _statutFiltre=filtreInitial.Statut;
+        _enRetardSeulement=filtreInitial.EnRetardSeulement;
         _texteRecherche = _ticketDepuisIncidents ?? string.Empty;
         NouveauDepotCommand = new RelayCommand(() => NavigationService.Naviguer(Ecrans.Depot), () => App.Auth.PeutAcceder(Ecrans.Depot));
         ActualiserCommand = new RelayCommand(async () => await ActualiserAsync());
@@ -161,7 +165,7 @@ public sealed class CommandesViewModel : ViewModelBase
     }
 
     private static FiltreStatut CreerFiltre(string libelle, StatutCommande? statut, int nombre, bool actif) =>
-        new($"{libelle} ({nombre})", statut, nombre, statut.HasValue ? CouleursStatut.PourStatut(statut.Value) : CouleursStatut.CouleurRecu, actif);
+        new($"{libelle} ({nombre})", statut, nombre, statut.HasValue ? CouleursStatut.PourIndicateur(statut.Value) : CouleursStatut.CouleurRecu, actif);
 
     private async Task ChargerDetailAsync(CommandeListeItem? commande)
     {

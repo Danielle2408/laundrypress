@@ -89,14 +89,14 @@
                     <DataGridTemplateColumn Header="Client" Width="2*">
                         <DataGridTemplateColumn.CellTemplate><DataTemplate>
                             <StackPanel VerticalAlignment="Center">
-                                <TextBlock Style="{StaticResource StyleCorps}" Text="{Binding ClientNom}" />
-                            <TextBlock Style="{StaticResource StyleLegende}" Text="{Binding ClientTelephone, Converter={StaticResource TelephoneAfficheConverter}}" />
+                                <TextBlock Style="{StaticResource StyleCorps}" Text="{Binding ClientNom, Mode=OneWay}" />
+                            <TextBlock Style="{StaticResource StyleLegende}" Text="{Binding ClientTelephone, Converter={StaticResource TelephoneAfficheConverter}, Mode=OneWay}" />
                             </StackPanel>
                         </DataTemplate></DataGridTemplateColumn.CellTemplate>
                     </DataGridTemplateColumn>
                     <DataGridTemplateColumn Header="Date prévue" Width="140">
                         <DataGridTemplateColumn.CellTemplate><DataTemplate>
-                            <TextBlock Text="{Binding DatePrevue, Converter={StaticResource DateCourteConverter}}">
+                            <TextBlock Text="{Binding DatePrevue, Converter={StaticResource DateCourteConverter}, Mode=OneWay}">
                                 <TextBlock.Style><Style TargetType="TextBlock" BasedOn="{StaticResource StyleCorps}"><Style.Triggers>
                                     <DataTrigger Binding="{Binding EstEnRetard}" Value="True"><Setter Property="Foreground" Value="{StaticResource BrosseDanger}" /></DataTrigger>
                                 </Style.Triggers></Style></TextBlock.Style>
@@ -104,11 +104,11 @@
                         </DataTemplate></DataGridTemplateColumn.CellTemplate>
                     </DataGridTemplateColumn>
                     <DataGridTemplateColumn Header="Total" Width="130">
-                        <DataGridTemplateColumn.CellTemplate><DataTemplate><TextBlock Style="{StaticResource StyleCorps}" Text="{Binding MontantTotal, Converter={StaticResource MonnaieAfficheConverter}}" /></DataTemplate></DataGridTemplateColumn.CellTemplate>
+                        <DataGridTemplateColumn.CellTemplate><DataTemplate><TextBlock Style="{StaticResource StyleCorps}" Text="{Binding MontantTotal, Converter={StaticResource MonnaieAfficheConverter}, Mode=OneWay}" /></DataTemplate></DataGridTemplateColumn.CellTemplate>
                     </DataGridTemplateColumn>
                     <DataGridTemplateColumn Header="Reste à payer" Width="140">
                         <DataGridTemplateColumn.CellTemplate><DataTemplate>
-                            <TextBlock Text="{Binding ResteAPayer, Converter={StaticResource MonnaieAfficheConverter}}">
+                            <TextBlock Text="{Binding ResteAPayer, Converter={StaticResource MonnaieAfficheConverter}, Mode=OneWay}">
                                 <TextBlock.Style><Style TargetType="TextBlock" BasedOn="{StaticResource StyleCorps}">
                                     <Setter Property="Foreground" Value="{StaticResource BrosseDanger}" />
                                     <Style.Triggers>
@@ -143,34 +143,34 @@
                     <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="24">
                         <StackPanel DataContext="{Binding Detail}">
                             <Grid Margin="0,0,0,16"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                <TextBlock Style="{StaticResource StyleCorps}" FontWeight="SemiBold" Text="{Binding Commande.NumeroTicket}" />
+                                <TextBlock Style="{StaticResource StyleCorps}" FontWeight="SemiBold" Text="{Binding Commande.NumeroTicket, Mode=OneWay}" />
                                 <Button Grid.Column="1" Style="{StaticResource BoutonIconeRond}" Content="×" Command="{Binding DataContext.FermerDetailCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" />
                             </Grid>
                             <controls:ConveyorStatus Statut="{Binding Commande.Statut}" Margin="0,0,0,8" />
                             <StackPanel Orientation="Horizontal"><controls:BadgeStatut Statut="{Binding Commande.Statut}" EstEnRetard="{Binding Commande.EstEnRetard}"/><Border Background="{StaticResource BrosseAccentClair}" CornerRadius="10" Padding="8,3" Margin="8,0,0,0" Visibility="{Binding Commande.Urgent, Converter={StaticResource BoolVisibilite}}"><TextBlock Style="{StaticResource StyleLegende}" Text="Urgent"/></Border></StackPanel>
-                            <TextBlock Style="{StaticResource StyleCorps}" FontWeight="SemiBold" Margin="0,18,0,0" Text="{Binding Commande.ClientNom}" />
-                            <TextBlock Style="{StaticResource StyleLegende}" Text="{Binding Commande.ClientTelephone, Converter={StaticResource TelephoneAfficheConverter}}" />
-                            <TextBlock Style="{StaticResource StyleLegende}" Margin="0,16,0,0" Text="{Binding Commande.DateDepot, Converter={StaticResource DateCompleteConverter}, StringFormat=Déposée le {0}}" />
-                            <TextBlock Text="{Binding Commande.DatePrevue, Converter={StaticResource DateCourteConverter}, StringFormat=Prévue le {0}}"><TextBlock.Style><Style TargetType="TextBlock" BasedOn="{StaticResource StyleLegende}"><Style.Triggers><DataTrigger Binding="{Binding Commande.EstEnRetard}" Value="True"><Setter Property="Foreground" Value="{StaticResource BrosseDanger}"/></DataTrigger></Style.Triggers></Style></TextBlock.Style></TextBlock>
-                            <TextBlock Style="{StaticResource StyleLegende}" Text="{Binding Commande.DateRetrait, Converter={StaticResource DateCompleteConverter}, StringFormat=Retirée le {0}}" Visibility="{Binding Commande.DateRetrait, Converter={StaticResource ValeurPresenteVisibiliteConverter}}" />
+                            <TextBlock Style="{StaticResource StyleCorps}" FontWeight="SemiBold" Margin="0,18,0,0" Text="{Binding Commande.ClientNom, Mode=OneWay}" />
+                            <TextBlock Style="{StaticResource StyleLegende}" Text="{Binding Commande.ClientTelephone, Converter={StaticResource TelephoneAfficheConverter}, Mode=OneWay}" />
+                            <TextBlock Style="{StaticResource StyleLegende}" Margin="0,16,0,0" Text="{Binding Commande.DateDepot, Converter={StaticResource DateCompleteConverter}, StringFormat=Déposée le {0}, Mode=OneWay}" />
+                            <TextBlock Text="{Binding Commande.DatePrevue, Converter={StaticResource DateCourteConverter}, StringFormat=Prévue le {0}, Mode=OneWay}"><TextBlock.Style><Style TargetType="TextBlock" BasedOn="{StaticResource StyleLegende}"><Style.Triggers><DataTrigger Binding="{Binding Commande.EstEnRetard}" Value="True"><Setter Property="Foreground" Value="{StaticResource BrosseDanger}"/></DataTrigger></Style.Triggers></Style></TextBlock.Style></TextBlock>
+                            <TextBlock Style="{StaticResource StyleLegende}" Text="{Binding Commande.DateRetrait, Converter={StaticResource DateCompleteConverter}, StringFormat=Retirée le {0}, Mode=OneWay}" Visibility="{Binding Commande.DateRetrait, Converter={StaticResource ValeurPresenteVisibiliteConverter}}" />
                             <ItemsControl ItemsSource="{Binding Lignes}" Margin="0,18,0,0">
                                 <ItemsControl.ItemTemplate><DataTemplate>
                                     <Border Style="{StaticResource StyleCarte}" Padding="12" Margin="0,0,0,8">
                                         <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                            <StackPanel><TextBlock Style="{StaticResource StyleCorps}" FontWeight="SemiBold"><Run Text="{Binding Quantite}"/><Run Text=" × "/><Run Text="{Binding TypeVetementNom}"/><Run Text=" — "/><Run Text="{Binding ServiceNom}"/></TextBlock><TextBlock Style="{StaticResource StyleLegende}" Text="{Binding PrixUnitaire, Converter={StaticResource MonnaieAfficheConverter}, StringFormat=Prix unitaire : {0}}"/><TextBlock Style="{StaticResource StyleLegende}" Text="{Binding SousTotal, Converter={StaticResource MonnaieAfficheConverter}, StringFormat=Sous-total : {0}}"/><TextBlock Style="{StaticResource StyleLegende}" Text="{Binding Couleur, StringFormat=Couleur : {0}}"/><TextBlock Style="{StaticResource StyleLegende}" Text="{Binding Remarque}"/></StackPanel>
+                                            <StackPanel><TextBlock Style="{StaticResource StyleCorps}" FontWeight="SemiBold"><Run Text="{Binding Quantite, Mode=OneWay}"/><Run Text=" × "/><Run Text="{Binding TypeVetementNom, Mode=OneWay}"/><Run Text=" — "/><Run Text="{Binding ServiceNom, Mode=OneWay}"/></TextBlock><TextBlock Style="{StaticResource StyleLegende}" Text="{Binding PrixUnitaire, Converter={StaticResource MonnaieAfficheConverter}, StringFormat=Prix unitaire : {0}, Mode=OneWay}"/><TextBlock Style="{StaticResource StyleLegende}" Text="{Binding SousTotal, Converter={StaticResource MonnaieAfficheConverter}, StringFormat=Sous-total : {0}, Mode=OneWay}"/><TextBlock Style="{StaticResource StyleLegende}" Text="{Binding Couleur, StringFormat=Couleur : {0}, Mode=OneWay}"/><TextBlock Style="{StaticResource StyleLegende}" Text="{Binding Remarque, Mode=OneWay}"/></StackPanel>
                                             <Button Grid.Column="1" Padding="0" Width="64" Height="64" BorderThickness="0" Background="Transparent" Click="Photo_Click" Tag="{Binding Photo}" Visibility="{Binding Photo, Converter={StaticResource ImageExisteConverter}}"><Image Source="{Binding Photo, Converter={StaticResource OctetsVersImageConverter}, ConverterParameter=96}" Stretch="UniformToFill" /></Button>
                                         </Grid>
                                     </Border>
                                 </DataTemplate></ItemsControl.ItemTemplate>
                             </ItemsControl>
-                            <TextBlock Style="{StaticResource StyleCorps}" FontWeight="SemiBold" Margin="0,12,0,0" Text="{Binding Commande.MontantTotal, Converter={StaticResource MonnaieAfficheConverter}, StringFormat=Total : {0}}" />
-                            <TextBlock Style="{StaticResource StyleLegende}" Text="{Binding Commande.MontantPaye, Converter={StaticResource MonnaieAfficheConverter}, StringFormat=Déjà payé : {0}}" />
-                            <TextBlock Text="{Binding Commande.ResteAPayer, Converter={StaticResource MonnaieAfficheConverter}, StringFormat=Reste à payer : {0}}"><TextBlock.Style><Style TargetType="TextBlock" BasedOn="{StaticResource StyleTitre}"><Setter Property="Foreground" Value="{StaticResource BrosseDanger}"/><Style.Triggers><DataTrigger Binding="{Binding Commande.ResteAPayer}" Value="0"><Setter Property="Foreground" Value="{StaticResource BrosseSucces}"/></DataTrigger></Style.Triggers></Style></TextBlock.Style></TextBlock>
-                            <TextBlock Style="{StaticResource StyleLegende}" Text="{Binding Commande.RemisePourcent, StringFormat=Remise de {0} %}" Visibility="{Binding Commande.RemisePourcent, Converter={StaticResource PositifVisibiliteConverter}}" />
-                            <TextBlock Style="{StaticResource StyleLegende}" Text="{Binding Remarque}" TextWrapping="Wrap" Margin="0,12,0,0" />
+                            <TextBlock Style="{StaticResource StyleCorps}" FontWeight="SemiBold" Margin="0,12,0,0" Text="{Binding Commande.MontantTotal, Converter={StaticResource MonnaieAfficheConverter}, StringFormat=Total : {0}, Mode=OneWay}" />
+                            <TextBlock Style="{StaticResource StyleLegende}" Text="{Binding Commande.MontantPaye, Converter={StaticResource MonnaieAfficheConverter}, StringFormat=Déjà payé : {0}, Mode=OneWay}" />
+                            <TextBlock Text="{Binding Commande.ResteAPayer, Converter={StaticResource MonnaieAfficheConverter}, StringFormat=Reste à payer : {0}, Mode=OneWay}"><TextBlock.Style><Style TargetType="TextBlock" BasedOn="{StaticResource StyleTitre}"><Setter Property="Foreground" Value="{StaticResource BrosseDanger}"/><Style.Triggers><DataTrigger Binding="{Binding Commande.ResteAPayer}" Value="0"><Setter Property="Foreground" Value="{StaticResource BrosseSucces}"/></DataTrigger></Style.Triggers></Style></TextBlock.Style></TextBlock>
+                            <TextBlock Style="{StaticResource StyleLegende}" Text="{Binding Commande.RemisePourcent, StringFormat=Remise de {0} %, Mode=OneWay}" Visibility="{Binding Commande.RemisePourcent, Converter={StaticResource PositifVisibiliteConverter}}" />
+                            <TextBlock Style="{StaticResource StyleLegende}" Text="{Binding Remarque, Mode=OneWay}" TextWrapping="Wrap" Margin="0,12,0,0" />
                             <TextBlock Style="{StaticResource StyleCorps}" FontWeight="SemiBold" Margin="0,20,0,8" Text="Historique" />
                             <ItemsControl ItemsSource="{Binding Historique}"><ItemsControl.ItemTemplate><DataTemplate>
-                                <StackPanel Orientation="Horizontal" Margin="0,0,0,12"><Ellipse Width="10" Height="10" Fill="{Binding NouveauStatut, Converter={StaticResource CouleurStatutConverter}}" Margin="0,5,10,0"/><StackPanel><TextBlock Style="{StaticResource StyleCorps}" Text="{Binding ., Converter={StaticResource HistoriqueDescriptionConverter}}"/><TextBlock Style="{StaticResource StyleLegende}" Text="{Binding DateChangement, Converter={StaticResource DateCompleteConverter}}"/><TextBlock Style="{StaticResource StyleLegende}" Text="{Binding UtilisateurNom, StringFormat=par {0}}"/><TextBlock Style="{StaticResource StyleLegende}" FontStyle="Italic" Text="{Binding Commentaire}"/></StackPanel></StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,12"><Ellipse Width="10" Height="10" Fill="{Binding NouveauStatut, Converter={StaticResource CouleurStatutConverter}}" Margin="0,5,10,0"/><StackPanel><TextBlock Style="{StaticResource StyleCorps}" Text="{Binding ., Converter={StaticResource HistoriqueDescriptionConverter}, Mode=OneWay}"/><TextBlock Style="{StaticResource StyleLegende}" Text="{Binding DateChangement, Converter={StaticResource DateCompleteConverter}, Mode=OneWay}"/><TextBlock Style="{StaticResource StyleLegende}" Text="{Binding UtilisateurNom, StringFormat=par {0}, Mode=OneWay}"/><TextBlock Style="{StaticResource StyleLegende}" FontStyle="Italic" Text="{Binding Commentaire, Mode=OneWay}"/></StackPanel></StackPanel>
                             </DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
                         </StackPanel>
                     </ScrollViewer>
@@ -180,13 +180,13 @@
                         <Button Style="{StaticResource BoutonPrimaire}" Content="Aller au retrait" Command="{Binding RetraitCommand}" Margin="0,0,0,8" Visibility="{Binding Actions.PeutAllerAuRetrait, Converter={StaticResource BoolVisibilite}}" IsEnabled="{Binding ActionEnCours, Converter={StaticResource InverseBoolConverter}}" />
                         <Button Style="{StaticResource BoutonSecondaire}" Content="Renvoyer en traitement" Command="{Binding RelaverCommand}" Margin="0,0,0,8" Visibility="{Binding Actions.PeutRelaver, Converter={StaticResource BoolVisibilite}}" IsEnabled="{Binding ActionEnCours, Converter={StaticResource InverseBoolConverter}}" />
                         <Button Style="{StaticResource BoutonDanger}" Content="Annuler la commande" Command="{Binding AnnulerCommand}" ToolTip="{Binding Actions.RaisonAnnulationImpossible}" IsEnabled="{Binding Actions.PeutAnnuler}" Visibility="{Binding Actions, Converter={StaticResource ActionsAnnulationVisibiliteConverter}}" />
-                        <TextBlock Style="{StaticResource StyleLegende}" Text="{Binding TexteFin}" Visibility="{Binding SelectionTerminee, Converter={StaticResource BoolVisibilite}}" />
+                        <TextBlock Style="{StaticResource StyleLegende}" Text="{Binding TexteFin, Mode=OneWay}" Visibility="{Binding SelectionTerminee, Converter={StaticResource BoolVisibilite}}" />
                     </StackPanel>
                 </Grid>
             </Border>
         </Grid>
         <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,4,0">
-            <TextBlock Style="{StaticResource StyleLegende}" Text="{Binding Compteur}" />
+            <TextBlock Style="{StaticResource StyleLegende}" Text="{Binding Compteur, Mode=OneWay}" />
             <TextBlock Style="{StaticResource StyleLegende}" Text=" · Affichage des 200 premiers résultats" Visibility="{Binding AfficherPlusDe200, Converter={StaticResource BoolVisibilite}}" />
         </StackPanel>
     </Grid>

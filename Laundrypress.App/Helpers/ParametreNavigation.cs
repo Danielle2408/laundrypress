@@ -14,5 +14,10 @@ public static class ParametreNavigation
         return valeur is T resultat ? resultat : default;
     }
 
+    public static object? ConsommerObjet()
+    {
+        var valeur=_valeur;_valeur=null;return valeur;
+    }
+
     public static void Effacer() => _valeur = null;
 }

@@ -3,6 +3,7 @@ using System.Windows;
 using System.Windows.Media;
 using Laundrypress.App.Helpers;
 using Laundrypress.App.Services;
+using Laundrypress.App.Views;
 
 namespace Laundrypress.App.ViewModels;
 
@@ -28,8 +29,15 @@ public class MainViewModel : ViewModelBase, IDisposable
                 if (param is string nomEcran)
                     NavigationService.Naviguer(nomEcran);
             });
+        ActualiserEcranCommand = new RelayCommand(() =>
+        {
+            if (!string.IsNullOrWhiteSpace(NavigationService.EcranCourant))
+                NavigationService.Naviguer(NavigationService.EcranCourant);
+        });
+        NouveauDepotCommand = new RelayCommand(() => NavigationService.Naviguer(Ecrans.Depot));
 
         DeconnecterCommand = new RelayCommand(Deconnecter, () => Session.EstConnecte);
+        ChangerMotDePasseCommand = new RelayCommand(ChangerMotDePasse, () => Session.EstConnecte);
 
         NavigationService.EcranChange += OnEcranChange;
         Session.Changee += OnSessionChangee;
@@ -41,8 +49,17 @@ public class MainViewModel : ViewModelBase, IDisposable
     public ObservableCollection<EntreeMenu> EntreesMenu { get; }
 
     public RelayCommand NaviguerCommand { get; }
+    public RelayCommand ActualiserEcranCommand { get; }
+    public RelayCommand NouveauDepotCommand { get; }
 
     public RelayCommand DeconnecterCommand { get; }
+    public RelayCommand ChangerMotDePasseCommand { get; }
+
+    public void DeconnecterDeForce()
+    {
+        App.Auth.Deconnecter();
+        DeconnexionDemandee?.Invoke(this, EventArgs.Empty);
+    }
 
     /// <summary>
     /// Nom commercial du pressing utilisé pour le titre de la fenêtre et le logo latéral.
@@ -107,6 +124,15 @@ public class MainViewModel : ViewModelBase, IDisposable
         DeconnexionDemandee?.Invoke(this, EventArgs.Empty);
     }
 
+    private void ChangerMotDePasse()
+    {
+        var utilisateur=Session.UtilisateurCourant;
+        if(utilisateur is null) return;
+        var fenetre=new ChangerMotDePasseWindow(utilisateur,changementObligatoire:false);
+        if(Application.Current?.MainWindow is { IsVisible:true } principale) fenetre.Owner=principale;
+        if(fenetre.ShowDialog()==true) NotificationService.Succes("Mot de passe modifié");
+    }
+
     private void ChargerEntreesMenu()
     {
         EntreesMenu.Clear();
@@ -138,5 +164,6 @@ public class MainViewModel : ViewModelBase, IDisposable
         OnPropertyChanged(nameof(UtilisateurAffiche));
         OnPropertyChanged(nameof(RoleAffiche));
         DeconnecterCommand.RaiseCanExecuteChanged();
+        ChangerMotDePasseCommand.RaiseCanExecuteChanged();
     }
 }

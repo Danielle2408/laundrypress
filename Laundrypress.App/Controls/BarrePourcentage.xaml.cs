@@ -15,7 +15,7 @@ public partial class BarrePourcentage : UserControl
     public BarrePourcentage()
     {
         InitializeComponent();
-        Pinceau = Application.Current?.TryFindResource("BrossePrimaire") as Brush ?? Brushes.Teal;
+        Pinceau = Application.Current?.TryFindResource("BrosseAccentSurvol") as Brush ?? Brushes.DarkOrange;
     }
     public double Fraction { get => (double)GetValue(FractionProperty); set => SetValue(FractionProperty, value); }
     public Brush? Pinceau { get => (Brush?)GetValue(PinceauProperty); set => SetValue(PinceauProperty, value); }

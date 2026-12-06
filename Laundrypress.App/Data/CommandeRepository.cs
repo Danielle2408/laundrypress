@@ -120,7 +120,7 @@ public class CommandeRepository : ICommandeRepository
             WHERE id = @id
             LIMIT 1;";
 
-        using var connexion = _fabrique.Creer();
+        using var connexion = _fabrique.CreerOuverte();
         return connexion.QuerySingleOrDefault<Commande>(sql, new { id });
     }
 
@@ -140,7 +140,7 @@ public class CommandeRepository : ICommandeRepository
             WHERE UPPER(numero_ticket) = @ticket
             LIMIT 1;";
 
-        using var connexion = _fabrique.Creer();
+        using var connexion = _fabrique.CreerOuverte();
         return connexion.QuerySingleOrDefault<Commande>(sql, new { ticket = ticketPropre });
     }
 
@@ -176,7 +176,7 @@ public class CommandeRepository : ICommandeRepository
                      c.id ASC
             LIMIT @limite;";
 
-        using var connexion = _fabrique.Creer();
+        using var connexion = _fabrique.CreerOuverte();
         return connexion.Query<CommandeListeItem>(sql, parametres).AsList();
     }
 
@@ -190,7 +190,7 @@ public class CommandeRepository : ICommandeRepository
             INNER JOIN client cl ON cl.id = c.client_id
             {clauseWhere};";
 
-        using var connexion = _fabrique.Creer();
+        using var connexion = _fabrique.CreerOuverte();
         return connexion.ExecuteScalar<int>(sql, parametres);
     }
 
@@ -206,7 +206,7 @@ public class CommandeRepository : ICommandeRepository
             FROM commande
             GROUP BY statut;";
 
-        using var connexion = _fabrique.Creer();
+        using var connexion = _fabrique.CreerOuverte();
         foreach (var ligne in connexion.Query<ComptageStatutRow>(sql))
             resultat[ligne.Statut] = ligne.Nombre;
 
@@ -233,7 +233,7 @@ public class CommandeRepository : ICommandeRepository
             WHERE l.commande_id = @commandeId
             ORDER BY l.id ASC;";
 
-        using var connexion = _fabrique.Creer();
+        using var connexion = _fabrique.CreerOuverte();
         return connexion.Query<LigneCommandeDetail>(sql, new { commandeId }).AsList();
     }
 
@@ -253,7 +253,7 @@ public class CommandeRepository : ICommandeRepository
             WHERE h.commande_id = @commandeId
             ORDER BY h.date_changement ASC, h.id ASC;";
 
-        using var connexion = _fabrique.Creer();
+        using var connexion = _fabrique.CreerOuverte();
         return connexion.Query<HistoriqueStatutDetail>(sql, new { commandeId }).AsList();
     }
 
@@ -273,7 +273,7 @@ public class CommandeRepository : ICommandeRepository
             const string sqlUpdate = @"
                 UPDATE commande
                 SET statut = @nouveau,
-                    date_retrait = COALESCE(@dateRetrait, date_retrait)
+                    date_retrait = COALESCE(CAST(@dateRetrait AS timestamp), date_retrait)
                 WHERE id = @id
                   AND statut = @ancien;";
 
@@ -307,18 +307,16 @@ public class CommandeRepository : ICommandeRepository
         });
     }
 
-    public int CompterTicketsDuJour(DateTime jour)
+    public int ObtenirDernierNumeroTicket(DateTime jour)
     {
-        var prefixe = $"PR-{jour:yyyyMMdd}-";
-        var motif = $"{SqlLikeHelper.Echapper(prefixe)}%";
-
         const string sql = @"
-            SELECT COUNT(*)::int
+            SELECT COALESCE(MAX(RIGHT(numero_ticket, 4)::int), 0)
             FROM commande
-            WHERE numero_ticket LIKE @motif ESCAPE '\';";
+            WHERE numero_ticket LIKE @prefixe || '%'
+              AND numero_ticket ~ ('^PR-' || @date || '-[0-9]{4}$');";
 
-        using var connexion = _fabrique.Creer();
-        return connexion.ExecuteScalar<int>(sql, new { motif });
+        using var connexion = _fabrique.CreerOuverte();
+        return connexion.ExecuteScalar<int>(sql, new { prefixe = $"PR-{jour:yyyyMMdd}-", date = jour.ToString("yyyyMMdd") });
     }
 
     public List<CommandeListeItem> ObtenirEnRetard()
@@ -343,8 +341,15 @@ public class CommandeRepository : ICommandeRepository
               AND c.date_prevue < @maintenant
             ORDER BY c.date_prevue ASC, c.id ASC;";
 
-        using var connexion = _fabrique.Creer();
+        using var connexion = _fabrique.CreerOuverte();
         return connexion.Query<CommandeListeItem>(sql, new { maintenant = DateTime.Now }).AsList();
+    }
+
+    public List<CommandeListeItem> ObtenirEnCoursLesPlusAnciennes(int limite=5)
+    {
+        const string sql=@"SELECT c.id,c.numero_ticket,c.client_id,cl.nom AS client_nom,cl.telephone AS client_telephone,c.date_depot,c.date_prevue,c.date_retrait,c.statut,c.urgent,c.remise_pourcent,c.montant_total,c.montant_paye FROM commande c JOIN client cl ON cl.id=c.client_id WHERE c.statut IN ('Recu','EnTraitement','Pret') ORDER BY c.date_depot ASC,c.id ASC LIMIT @limite;";
+        using var connexion=_fabrique.CreerOuverte();
+        return connexion.Query<CommandeListeItem>(sql,new{limite=Math.Clamp(limite,0,100)}).AsList();
     }
 
     // ==================== HELPERS PRIVÉS ====================
@@ -359,8 +364,8 @@ public class CommandeRepository : ICommandeRepository
             return action(connexionTx, transactionExterne);
         }
 
-        using var connexion = _fabrique.Creer();
-        connexion.Open();
+        using var connexion = _fabrique.CreerOuverte();
+
         using var tx = connexion.BeginTransaction();
         var resultat = action(connexion, tx);
         tx.Commit();
@@ -389,7 +394,7 @@ public class CommandeRepository : ICommandeRepository
                 AND (c.numero_ticket ILIKE @motifTexte ESCAPE '\'
                      OR cl.nom ILIKE @motifTexte ESCAPE '\'
                      OR (@avecChiffres AND cl.telephone LIKE @motifTelephone ESCAPE '\')
-                     OR (@telNormalise IS NOT NULL AND cl.telephone = @telNormalise))");
+                     OR (CAST(@telNormalise AS text) IS NOT NULL AND cl.telephone = CAST(@telNormalise AS text)))");
 
             parametres.Add("motifTexte", motifTexte);
             parametres.Add("avecChiffres", avecChiffres);

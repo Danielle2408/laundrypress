@@ -18,7 +18,7 @@
                       Data="{Binding Icone, ElementName=Racine}"
                       Width="32"
                       Height="32"
-                      Stroke="{StaticResource BrossePrimaire}"
+                      Stroke="{StaticResource BrosseAccentSurvol}"
                       HorizontalAlignment="Center"
                       VerticalAlignment="Center" />
             </Border>

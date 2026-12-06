@@ -7,12 +7,12 @@ public static class IncidentVisuel
 {
     public static (string Libelle, string CleIcone, string CleCouleur) PourType(TypeIncident type) => type switch
     {
-        TypeIncident.Perte => ("Perte", "IconeErreur", "BrosseDanger"),
-        TypeIncident.Dommage => ("Dommage", "IconeIncidents", "BrosseAccent"),
-        TypeIncident.Autre => ("Autre", "IconeInfo", "BrosseTexteSecondaire"),
-        _ => ("Inconnu", "IconeInfo", "BrosseTexteSecondaire")
+        TypeIncident.Perte => ("Perte", "IconeErreur", "BrosseTexteDangerAccessible"),
+        TypeIncident.Dommage => ("Dommage", "IconeIncidents", "BrosseTexteAccentAccessible"),
+        TypeIncident.Autre => ("Autre", "IconeInfo", "BrosseTexteDiscretAccessible"),
+        _ => ("Inconnu", "IconeInfo", "BrosseTexteDiscretAccessible")
     };
 
     public static (string Libelle, string CleCouleur) PourEtat(bool resolu) =>
-        resolu ? ("Résolu", "BrosseSucces") : ("Ouvert", "BrosseDanger");
+        resolu ? ("Résolu", "BrosseTexteSuccesAccessible") : ("Ouvert", "BrosseTexteDangerAccessible");
 }

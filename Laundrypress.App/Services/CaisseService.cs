@@ -6,7 +6,7 @@ namespace Laundrypress.App.Services;
 
 public sealed class CaisseService
 {
-    private const string MessageBase = "Base de données injoignable. Vérifiez la connexion au serveur.";
+    private const string MessageBase = "Une erreur est survenue lors de l’accès aux données. Consultez le journal pour le détail.";
     private const string MessageEcriture = "Impossible d'écrire le fichier : fermez-le s'il est ouvert dans un autre programme";
     private readonly IPaiementRepository _paiements;
     private readonly IParametresService _parametres;

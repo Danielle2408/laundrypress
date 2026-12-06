@@ -46,7 +46,7 @@ public record ResultatRechercheClients(
 public partial class ClientService
 {
     private const string MessageAccesRefuse = "Accès refusé";
-    private const string MessageBaseInjoignable = "Base de données injoignable. Vérifiez la connexion au serveur.";
+    private const string MessageBaseInjoignable = "Une erreur est survenue lors de l’accès aux données. Consultez le journal pour le détail.";
     private const int LongueurMaxNom = 100;
     private const int LongueurMaxEmail = 150;
     private const int LongueurMaxAdresse = 250;

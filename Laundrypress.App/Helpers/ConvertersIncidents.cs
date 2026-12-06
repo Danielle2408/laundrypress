@@ -37,6 +37,13 @@ public sealed class IncidentEtatCouleurConverter : IValueConverter
     public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) => Binding.DoNothing;
 }
 
+public sealed class IncidentEtatFondConverter : IValueConverter
+{
+    public object Convert(object value, Type targetType, object parameter, CultureInfo culture) =>
+        TypeIncidentCouleurConverter.Brosse(value is true ? "BrosseSuccesClair" : "BrosseDangerClair");
+    public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) => Binding.DoNothing;
+}
+
 public sealed class TexteTronqueConverter : IValueConverter
 {
     public object Convert(object value, Type targetType, object parameter, CultureInfo culture) => TexteHelper.Tronquer(value as string, int.TryParse(parameter?.ToString(), out var max) ? max : 60);
@@ -53,8 +60,8 @@ public sealed class JoursAbandonCouleurConverter : IValueConverter
 {
     public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
     {
-        if (value is not int jours || !int.TryParse(parameter?.ToString(), out var seuil)) return TypeIncidentCouleurConverter.Brosse("BrosseDanger");
-        return TypeIncidentCouleurConverter.Brosse(jours > seuil * 2 ? "BrosseDangerFonce" : "BrosseDanger");
+        if (value is not int jours || !int.TryParse(parameter?.ToString(), out var seuil)) return TypeIncidentCouleurConverter.Brosse("BrosseDangerClair");
+        return TypeIncidentCouleurConverter.Brosse(jours > seuil * 2 ? "BrosseDangerClair" : "BrosseAccentClair");
     }
     public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) => Binding.DoNothing;
 }
@@ -65,7 +72,7 @@ public sealed class JoursAbandonCouleurMultiConverter : IMultiValueConverter
     {
         var jours = values.Length > 0 && values[0] is int j ? j : 0;
         var seuil = values.Length > 1 && values[1] is int s ? s : 30;
-        return TypeIncidentCouleurConverter.Brosse(jours > seuil * 2 ? "BrosseDangerFonce" : "BrosseDanger");
+        return TypeIncidentCouleurConverter.Brosse(jours > seuil * 2 ? "BrosseDangerClair" : "BrosseAccentClair");
     }
     public object[] ConvertBack(object value, Type[] targetTypes, object parameter, CultureInfo culture) => throw new NotSupportedException();
 }

@@ -4,7 +4,7 @@
     <Grid x:Name="Racine" Height="88" SizeChanged="Racine_SizeChanged">
         <Grid.RowDefinitions><RowDefinition Height="36"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
         <Border x:Name="LigneFond" Height="3" Background="{StaticResource BrosseBordure}" VerticalAlignment="Center" Margin="48,0"/>
-        <Border x:Name="LigneRemplie" Height="3" Width="0" HorizontalAlignment="Left" Background="{StaticResource BrossePrimaire}" VerticalAlignment="Center" Margin="48,0"/>
+        <Border x:Name="LigneRemplie" Height="3" Width="0" HorizontalAlignment="Left" Background="{StaticResource BrosseAccentSurvol}" VerticalAlignment="Center" Margin="48,0"/>
         <StackPanel x:Name="Pastilles" Grid.RowSpan="2" Orientation="Horizontal" HorizontalAlignment="Stretch"/>
     </Grid>
 </UserControl>

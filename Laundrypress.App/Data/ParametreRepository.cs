@@ -20,7 +20,7 @@ public class ParametreRepository : IParametreRepository
     {
         const string sql = "SELECT cle, valeur FROM parametre;";
 
-        using var connexion = _fabrique.Creer();
+        using var connexion = _fabrique.CreerOuverte();
         var lignes = connexion.Query<(string cle, string valeur)>(sql);
 
         var resultat = new Dictionary<string, string>(StringComparer.Ordinal);
@@ -34,7 +34,7 @@ public class ParametreRepository : IParametreRepository
     {
         const string sql = "SELECT valeur FROM parametre WHERE cle = @cle;";
 
-        using var connexion = _fabrique.Creer();
+        using var connexion = _fabrique.CreerOuverte();
         return connexion.QuerySingleOrDefault<string>(sql, new { cle });
     }
 
@@ -45,7 +45,7 @@ public class ParametreRepository : IParametreRepository
             VALUES (@cle, @valeur)
             ON CONFLICT (cle) DO UPDATE SET valeur = EXCLUDED.valeur;";
 
-        using var connexion = _fabrique.Creer();
+        using var connexion = _fabrique.CreerOuverte();
         connexion.Execute(sql, new { cle, valeur });
     }
 
@@ -58,8 +58,8 @@ public class ParametreRepository : IParametreRepository
             VALUES (@cle, @valeur)
             ON CONFLICT (cle) DO UPDATE SET valeur = EXCLUDED.valeur;";
 
-        using var connexion = _fabrique.Creer();
-        connexion.Open();
+        using var connexion = _fabrique.CreerOuverte();
+
 
         // Transaction unique pour garantir la cohérence de l'ensemble des paramètres
         using var transaction = connexion.BeginTransaction();

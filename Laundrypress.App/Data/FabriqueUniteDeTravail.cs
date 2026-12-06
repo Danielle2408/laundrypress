@@ -10,10 +10,9 @@ public sealed class FabriqueUniteDeTravail : IFabriqueUniteDeTravail
 
     public async Task<IUniteDeTravail> DemarrerAsync()
     {
-        var connexion = _connexions.Creer();
+        var connexion = await _connexions.CreerOuverteAsync().ConfigureAwait(false);
         try
         {
-            await connexion.OpenAsync().ConfigureAwait(false);
             var transaction = await connexion.BeginTransactionAsync().ConfigureAwait(false);
             return new UniteDeTravail(connexion, transaction);
         }

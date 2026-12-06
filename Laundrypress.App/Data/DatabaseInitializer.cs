@@ -31,8 +31,7 @@ public class DatabaseInitializer
     {
         try
         {
-            await using var connexion = _fabrique.Creer();
-            await connexion.OpenAsync();
+            await using var connexion = await _fabrique.CreerOuverteAsync();
             await using var transaction = await connexion.BeginTransactionAsync();
 
             // Verrou consultatif transactionnel : empêche deux démarrages
@@ -48,7 +47,7 @@ public class DatabaseInitializer
                 transaction: transaction);
 
             // Applique le schéma (idempotent grâce à IF NOT EXISTS)
-            var scriptSchema = LireRessource("schema.sql");
+            var scriptSchema = LireRessourceEmbarquee("schema.sql");
             await connexion.ExecuteAsync(scriptSchema, transaction: transaction);
 
             Journal.Info("Schéma de la base appliqué avec succès");
@@ -56,7 +55,7 @@ public class DatabaseInitializer
             // Données de départ uniquement si la base était vierge
             if (baseVierge)
             {
-                var scriptSeed = LireRessource("seed.sql");
+                var scriptSeed = LireRessourceEmbarquee("seed.sql");
                 await connexion.ExecuteAsync(scriptSeed, transaction: transaction);
                 Journal.Info("Données de départ insérées (base vierge)");
             }
@@ -68,6 +67,7 @@ public class DatabaseInitializer
 
             if (nombreUtilisateurs == 0)
             {
+                // Mot de passe initial imposé par le cahier; changement obligatoire à la première connexion.
                 var hashAdmin = MotDePasseHelper.Hacher("admin123");
                 await connexion.ExecuteAsync(
                     @"INSERT INTO utilisateur (nom, login, mot_de_passe_hash, role, actif, doit_changer_mot_de_passe)
@@ -77,6 +77,22 @@ public class DatabaseInitializer
 
                 Journal.Info("Administrateur par défaut créé (login : admin, mot de passe temporaire)");
             }
+
+            // Les imports peuvent renseigner les identifiants explicitement ; réaligner chaque séquence évite les collisions ensuite.
+            await connexion.ExecuteAsync(@"DO $bloc$
+DECLARE r record; seq text; maxi bigint;
+BEGIN
+  FOR r IN SELECT table_name FROM information_schema.columns
+           WHERE table_schema='public' AND column_name='id'
+             AND (is_identity='YES' OR column_default LIKE 'nextval(%')
+  LOOP
+    seq := pg_get_serial_sequence(format('%I.%I','public',r.table_name), 'id');
+    IF seq IS NOT NULL THEN
+      EXECUTE format('SELECT MAX(id) FROM %I.%I', 'public', r.table_name) INTO maxi;
+      PERFORM setval(seq, COALESCE(maxi, 1), maxi IS NOT NULL);
+    END IF;
+  END LOOP;
+END $bloc$;", transaction: transaction);
 
             await transaction.CommitAsync();
         }
@@ -93,7 +109,7 @@ public class DatabaseInitializer
     /// <summary>
     /// Lit un script SQL embarqué en tant que ressource de l'assembly.
     /// </summary>
-    private static string LireRessource(string nom)
+    public static string LireRessourceEmbarquee(string nom)
     {
         var assembly = Assembly.GetExecutingAssembly();
         using var flux = assembly.GetManifestResourceStream(nom)

@@ -8,7 +8,7 @@
             <Setter.Value>
                 <ControlTemplate>
                     <Rectangle Margin="-3"
-                               Stroke="{StaticResource BrosseAccent}"
+                               Stroke="{StaticResource BrosseFocus}"
                                StrokeThickness="2"
                                RadiusX="10"
                                RadiusY="10"
@@ -23,7 +23,7 @@
             <Setter.Value>
                 <ControlTemplate>
                     <Ellipse Margin="-3"
-                             Stroke="{StaticResource BrosseAccent}"
+                             Stroke="{StaticResource BrosseFocus}"
                              StrokeThickness="2"
                              SnapsToDevicePixels="True" />
                 </ControlTemplate>
@@ -67,7 +67,8 @@
                             <Setter TargetName="Fond" Property="Background" Value="{StaticResource BrossePrimaireFonce}" />
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
-                            <Setter TargetName="Fond" Property="Background" Value="{StaticResource BrossePrimaireDesactive}" />
+                            <Setter TargetName="Fond" Property="Background" Value="{StaticResource BrossePrimaireClair}" />
+                            <Setter Property="Foreground" Value="{StaticResource BrosseTexte}" />
                             <Setter Property="Cursor" Value="Arrow" />
                         </Trigger>
                     </ControlTemplate.Triggers>
@@ -81,9 +82,9 @@
         <Setter Property="FontFamily" Value="{StaticResource PolicePrincipale}" />
         <Setter Property="FontSize" Value="14" />
         <Setter Property="FontWeight" Value="SemiBold" />
-        <Setter Property="Foreground" Value="{StaticResource BrossePrimaire}" />
+        <Setter Property="Foreground" Value="{StaticResource BrosseAccentSurvol}" />
         <Setter Property="Background" Value="{StaticResource BrosseCarte}" />
-        <Setter Property="BorderBrush" Value="{StaticResource BrossePrimaire}" />
+        <Setter Property="BorderBrush" Value="{StaticResource BrosseAccentSurvol}" />
         <Setter Property="BorderThickness" Value="1.5" />
         <Setter Property="Padding" Value="18,8" />
         <Setter Property="MinHeight" Value="40" />
@@ -109,12 +110,12 @@
                             <Setter TargetName="Fond" Property="Background" Value="{StaticResource BrossePrimaireClair}" />
                         </Trigger>
                         <Trigger Property="IsPressed" Value="True">
-                            <Setter TargetName="Fond" Property="Background" Value="{StaticResource BrosseBordure}" />
+                            <Setter TargetName="Fond" Property="Background" Value="{StaticResource BrossePrimaireClair}" />
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter TargetName="Fond" Property="Background" Value="{StaticResource BrosseFondDesactive}" />
                             <Setter TargetName="Fond" Property="BorderBrush" Value="{StaticResource BrosseBordure}" />
-                            <Setter Property="Foreground" Value="{StaticResource BrosseTexteDiscret}" />
+                            <Setter Property="Foreground" Value="{StaticResource BrosseTexteSecondaire}" />
                             <Setter Property="Cursor" Value="Arrow" />
                         </Trigger>
                     </ControlTemplate.Triggers>
@@ -128,8 +129,8 @@
         <Setter Property="FontFamily" Value="{StaticResource PolicePrincipale}" />
         <Setter Property="FontSize" Value="14" />
         <Setter Property="FontWeight" Value="SemiBold" />
-        <Setter Property="Foreground" Value="{StaticResource BrosseTexteSurPrimaire}" />
-        <Setter Property="Background" Value="{StaticResource BrosseDanger}" />
+        <Setter Property="Foreground" Value="{StaticResource BrosseTexteSurAnthracite}" />
+        <Setter Property="Background" Value="{StaticResource BrosseDangerBouton}" />
         <Setter Property="BorderBrush" Value="Transparent" />
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="Padding" Value="18,8" />
@@ -151,13 +152,14 @@
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Fond" Property="Background" Value="{StaticResource BrosseDangerSurvol}" />
+                            <Setter TargetName="Fond" Property="Background" Value="{StaticResource BrosseDangerBoutonSurvol}" />
                         </Trigger>
                         <Trigger Property="IsPressed" Value="True">
-                            <Setter TargetName="Fond" Property="Background" Value="{StaticResource BrosseDangerFonce}" />
+                            <Setter TargetName="Fond" Property="Background" Value="{StaticResource BrosseDangerBoutonPresse}" />
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter TargetName="Fond" Property="Background" Value="{StaticResource BrosseDangerDesactive}" />
+                            <Setter Property="Foreground" Value="{StaticResource BrosseTexteDangerAccessible}" />
                             <Setter Property="Cursor" Value="Arrow" />
                         </Trigger>
                     </ControlTemplate.Triggers>
@@ -198,7 +200,7 @@
                             <Setter TargetName="Fond" Property="Background" Value="{StaticResource BrosseBordure}" />
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
-                            <Setter TargetName="Fond" Property="Opacity" Value="0.45" />
+                            <Setter Property="Foreground" Value="{StaticResource BrosseTexteSecondaire}" />
                             <Setter Property="Cursor" Value="Arrow" />
                         </Trigger>
                     </ControlTemplate.Triggers>
@@ -257,7 +259,7 @@
                         </Trigger>
                         <Trigger Property="helpers:ProprietesStyle.EstActif" Value="True">
                             <Setter TargetName="Fond" Property="Background" Value="{StaticResource BrosseMenuActif}" />
-                            <Setter Property="Foreground" Value="{StaticResource BrosseTexteSurPrimaire}" />
+                            <Setter Property="Foreground" Value="{StaticResource BrosseMenuTexte}" />
                             <Setter Property="FontWeight" Value="SemiBold" />
                             <Trigger.EnterActions>
                                 <BeginStoryboard>
@@ -293,7 +295,7 @@
                             </Trigger.ExitActions>
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
-                            <Setter Property="Opacity" Value="0.45" />
+                            <Setter Property="Foreground" Value="{StaticResource BrosseMenuTexte}" />
                             <Setter Property="Cursor" Value="Arrow" />
                         </Trigger>
                     </ControlTemplate.Triggers>
@@ -307,7 +309,7 @@
         <Setter Property="FontFamily" Value="{StaticResource PolicePrincipale}" />
         <Setter Property="FontSize" Value="14" />
         <Setter Property="FontWeight" Value="SemiBold" />
-        <Setter Property="Foreground" Value="{StaticResource BrossePrimaire}" />
+        <Setter Property="Foreground" Value="{StaticResource BrosseAccentSurvol}" />
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="Padding" Value="6,4" />
@@ -324,11 +326,12 @@
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter Property="Foreground" Value="{StaticResource BrossePrimaireSurvol}" />
+                            <Setter Property="Foreground" Value="{StaticResource BrosseAccentSurvol}" />
                             <Setter TargetName="Fond" Property="Background" Value="{StaticResource BrossePrimaireClair}" />
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
-                            <Setter Property="Opacity" Value="0.45" />
+                            <Setter Property="Foreground" Value="{StaticResource BrosseTexteSecondaire}" />
+                            <Setter TargetName="Fond" Property="Background" Value="{StaticResource BrosseFondDesactive}" />
                             <Setter Property="Cursor" Value="Arrow" />
                         </Trigger>
                     </ControlTemplate.Triggers>

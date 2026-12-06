@@ -28,6 +28,7 @@ public interface ICommandeRepository
         DateTime? dateRetrait,
         DbTransaction? transaction = null);
 
-    int CompterTicketsDuJour(DateTime jour);
+    int ObtenirDernierNumeroTicket(DateTime jour);
     List<CommandeListeItem> ObtenirEnRetard();
+    List<CommandeListeItem> ObtenirEnCoursLesPlusAnciennes(int limite=5);
 }

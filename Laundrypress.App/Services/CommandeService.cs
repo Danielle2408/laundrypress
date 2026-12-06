@@ -21,7 +21,7 @@ public record ResultatRechercheCommandes(
 /// </summary>
 public class CommandeService
 {
-    private const string MessageBaseInjoignable = "Base de données injoignable. Vérifiez la connexion au serveur.";
+    private const string MessageBaseInjoignable = "Une erreur est survenue lors de l’accès aux données. Consultez le journal pour le détail.";
     private const int EssaisMaxTicket = 5;
     private const int QuantiteMin = 1;
     private const int QuantiteMax = 999;
@@ -136,8 +136,8 @@ public class CommandeService
     /// </summary>
     public async Task<string> GenererNumeroTicketAsync(DateTime date)
     {
-        var existants = await Task.Run(() => _depot.CompterTicketsDuJour(date));
-        return $"PR-{date:yyyyMMdd}-{existants + 1:D4}";
+        var dernier = await Task.Run(() => _depot.ObtenirDernierNumeroTicket(date));
+        return $"PR-{date:yyyyMMdd}-{dernier + 1:D4}";
     }
 
     /// <summary>
@@ -447,6 +447,13 @@ public class CommandeService
             Journal.Erreur("Impossible de charger les commandes en retard", ex);
             return new ResultatOperation<List<CommandeListeItem>>(false, MessageBaseInjoignable, []);
         }
+    }
+
+    public async Task<ResultatOperation<List<CommandeListeItem>>> ObtenirEnCoursLesPlusAnciennesAsync(int limite=5)
+    {
+        if(_contexteUtilisateur.UtilisateurCourant is null)return new(false,"Vous devez être connecté.",null);
+        try { var result=await Task.Run(()=>_depot.ObtenirEnCoursLesPlusAnciennes(Math.Clamp(limite,0,100)));return new(true,string.Empty,result); }
+        catch(Exception ex){Journal.Erreur("Impossible de charger les commandes en cours les plus anciennes",ex);return new(false,MessageBaseInjoignable,null);}
     }
 
     // ==================== HELPERS PRIVÉS ====================

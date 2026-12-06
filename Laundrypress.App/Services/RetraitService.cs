@@ -6,7 +6,7 @@ namespace Laundrypress.App.Services;
 
 public sealed class RetraitService
 {
-    private const string MessageBase = "Base de données injoignable. Vérifiez la connexion au serveur.";
+    private const string MessageBase = "Une erreur est survenue lors de l’accès aux données. Consultez le journal pour le détail.";
     private readonly ICommandeRepository _commandes;
     private readonly IFideliteService _fidelite;
     private readonly IFabriqueUniteDeTravail _unites;

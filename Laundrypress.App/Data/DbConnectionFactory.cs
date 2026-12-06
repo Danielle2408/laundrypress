@@ -17,10 +17,17 @@ public record ResultatTest(bool Succes, string Message);
 public class DbConnectionFactory
 {
     private readonly ConfigService _configService;
+    private readonly ParametresConnexion? _parametresFixes;
 
     public DbConnectionFactory(ConfigService configService)
     {
         _configService = configService;
+    }
+
+    public DbConnectionFactory(ParametresConnexion parametres)
+    {
+        _configService = null!;
+        _parametresFixes = parametres ?? throw new ArgumentNullException(nameof(parametres));
     }
 
     /// <summary>
@@ -48,7 +55,7 @@ public class DbConnectionFactory
     /// </summary>
     public NpgsqlConnection Creer(ParametresConnexion? parametres = null)
     {
-        var p = parametres ?? _configService.Obtenir();
+        var p = parametres ?? _parametresFixes ?? _configService.Obtenir();
         return new NpgsqlConnection(ConstruireChaine(p));
     }
 
@@ -85,7 +92,7 @@ public class DbConnectionFactory
         catch (NpgsqlException ex) when (ex.SqlState == "3D000")
         {
             // La base spécifiée n'existe pas
-            var p = parametres ?? _configService.Obtenir();
+            var p = parametres ?? _parametresFixes ?? _configService.Obtenir();
             Journal.Erreur($"La base '{p.Base}' n'existe pas", ex);
             return new ResultatTest(false, $"La base '{p.Base}' n'existe pas sur ce serveur");
         }

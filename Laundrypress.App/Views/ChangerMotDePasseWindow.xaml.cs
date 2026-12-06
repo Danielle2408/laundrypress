@@ -11,11 +11,13 @@ namespace Laundrypress.App.Views;
 /// </summary>
 public partial class ChangerMotDePasseWindow : Window
 {
-    public ChangerMotDePasseWindow(Utilisateur utilisateur)
+    private readonly bool _changementObligatoire;
+    public ChangerMotDePasseWindow(Utilisateur utilisateur, bool changementObligatoire = true)
     {
+        _changementObligatoire = changementObligatoire;
         InitializeComponent();
 
-        var viewModel = new ChangerMotDePasseViewModel(utilisateur);
+        var viewModel = new ChangerMotDePasseViewModel(utilisateur, changementObligatoire: changementObligatoire);
         viewModel.FermerAvecResultat += resultat => DialogResult = resultat;
         DataContext = viewModel;
 
@@ -30,7 +32,7 @@ public partial class ChangerMotDePasseWindow : Window
     {
         if (e.Key == Key.Escape)
         {
-            App.Auth.Deconnecter();
+            if (_changementObligatoire) App.Auth.Deconnecter();
             DialogResult = false;
             e.Handled = true;
         }

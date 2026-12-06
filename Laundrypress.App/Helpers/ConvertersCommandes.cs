@@ -64,7 +64,7 @@ public sealed class HistoriqueDescriptionConverter : IValueConverter
 public sealed class CouleurStatutConverter : IValueConverter
 {
     public object Convert(object value, Type targetType, object parameter, CultureInfo culture) => value is StatutCommande statut
-        ? new SolidColorBrush((Color)ColorConverter.ConvertFromString(CouleursStatut.PourStatut(statut)))
+        ? new SolidColorBrush((Color)ColorConverter.ConvertFromString(CouleursStatut.PourIndicateur(statut)))
         : new SolidColorBrush((Color)ColorConverter.ConvertFromString(CouleursStatut.CouleurRetire));
     public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) => Binding.DoNothing;
 }

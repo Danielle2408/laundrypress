@@ -168,3 +168,16 @@ ON CONFLICT DO NOTHING;
 INSERT INTO schema_version (version, description)
 VALUES (3, 'Traçabilité des incidents')
 ON CONFLICT DO NOTHING;
+
+-- Laisse l'application démarrer même si une ancienne base contient des logins
+-- qui diffèrent seulement par la casse, le temps de corriger ces comptes.
+DO $$
+BEGIN
+    CREATE UNIQUE INDEX IF NOT EXISTS ux_utilisateur_login_lower ON utilisateur (lower(login));
+EXCEPTION WHEN unique_violation THEN
+    RAISE NOTICE 'Index ux_utilisateur_login_lower ignoré : doublons de login selon la casse.';
+END $$;
+
+INSERT INTO schema_version (version, description)
+VALUES (4, 'Unicité du login sans tenir compte de la casse')
+ON CONFLICT DO NOTHING;

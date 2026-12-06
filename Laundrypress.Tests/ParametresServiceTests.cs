@@ -272,7 +272,7 @@ public class ParametresServiceTests : IDisposable
         var resultat = await service.EnregistrerAsync(new ParametresPressing());
 
         Assert.False(resultat.Succes);
-        Assert.Contains("Base de données injoignable", resultat.Message);
+        Assert.Contains("Une erreur est survenue", resultat.Message);
     }
 
     [Fact]

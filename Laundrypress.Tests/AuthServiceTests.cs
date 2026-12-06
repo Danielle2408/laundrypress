@@ -179,7 +179,7 @@ public class AuthServiceTests : IDisposable
         var resultat = _auth.Connecter("admin", "Secret123");
 
         Assert.False(resultat.Succes);
-        Assert.Equal("Base de données injoignable. Vérifiez la connexion au serveur.", resultat.Message);
+        Assert.Contains("erreur", resultat.Message, StringComparison.OrdinalIgnoreCase);
     }
 
     [Fact]

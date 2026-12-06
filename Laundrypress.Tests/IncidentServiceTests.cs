@@ -36,9 +36,9 @@ public sealed class IncidentServiceTests
         Assert.Equal(3, visuels.Select(v => v.CleIcone).Distinct().Count());
         Assert.Equal(3, visuels.Select(v => v.CleCouleur).Distinct().Count());
         Assert.Equal("Ouvert", IncidentVisuel.PourEtat(false).Libelle);
-        Assert.Equal("BrosseDanger", IncidentVisuel.PourEtat(false).CleCouleur);
+        Assert.Equal("BrosseTexteDangerAccessible", IncidentVisuel.PourEtat(false).CleCouleur);
         Assert.Equal("Résolu", IncidentVisuel.PourEtat(true).Libelle);
-        Assert.Equal("BrosseSucces", IncidentVisuel.PourEtat(true).CleCouleur);
+        Assert.Equal("BrosseTexteSuccesAccessible", IncidentVisuel.PourEtat(true).CleCouleur);
     }
 
     [Fact]
@@ -175,7 +175,7 @@ public sealed class IncidentServiceTests
         depot.LancerException = true;
         var resultat = await service.ObtenirTousAsync(false, null);
         Assert.False(resultat.Succes);
-        Assert.StartsWith("Base de données injoignable", resultat.Message);
+        Assert.StartsWith("Une erreur est survenue", resultat.Message);
     }
 
     [Fact]
@@ -237,8 +237,9 @@ public sealed class IncidentServiceTests
         public List<LigneCommandeDetail> ObtenirLignes(int commandeId) => [];
         public List<HistoriqueStatutDetail> ObtenirHistorique(int commandeId) => [];
         public bool ChangerStatut(int commandeId, StatutCommande ancienStatut, StatutCommande nouveauStatut, int utilisateurId, string? commentaire, DateTime? dateRetrait, DbTransaction? transaction = null) => false;
-        public int CompterTicketsDuJour(DateTime jour) => 0;
+        public int ObtenirDernierNumeroTicket(DateTime jour) => 0;
         public List<CommandeListeItem> ObtenirEnRetard() => [];
+        public List<CommandeListeItem> ObtenirEnCoursLesPlusAnciennes(int limite=5) => [];
     }
 
     private sealed class ContexteTests : IContexteUtilisateur { public Utilisateur? UtilisateurCourant { get; set; } }

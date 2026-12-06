@@ -1,3 +1,4 @@
+#if DEBUG
 using System.Windows;
 using System.Windows.Controls;
 using Dapper;
@@ -20,6 +21,7 @@ public partial class GalerieWindow : Window
         DataContext = new GalerieViewModel();
 
 #if DEBUG
+        AjouterOutilsDonneesDemo();
         AjouterOutilComptesTest();
         AjouterOutilCommandesTest();
         AjouterOutilApercuTicket();
@@ -30,6 +32,28 @@ public partial class GalerieWindow : Window
     }
 
 #if DEBUG
+    // TEMPORAIRE : à supprimer avant la v1.0
+    private void AjouterOutilsDonneesDemo()
+    {
+        var charger=new Button{Style=TryFindResource("BoutonSecondaire") as Style,Content="Charger les données de démonstration",Margin=new Thickness(12,0,0,0)};
+        charger.Click+=async(_,_)=>
+        {
+            charger.IsEnabled=false;
+            try{var r=await App.DonneesDemo.ChargerAsync();NotificationService.Info(r.Succes?$"{r.Message} {r.Clients} clients, {r.Commandes} commandes.":r.Message);}
+            finally{charger.IsEnabled=true;}
+        };
+        ZoneOutilsDebug.Children.Add(charger);
+        var supprimer=new Button{Style=TryFindResource("BoutonDanger") as Style,Content="Supprimer les données de démonstration",Margin=new Thickness(12,0,0,0)};
+        supprimer.Click+=async(_,_)=>
+        {
+            if(!MessageService.Confirmer("Supprimer uniquement les commandes [DEMO] et les clients démo orphelins ?","Données de démonstration"))return;
+            supprimer.IsEnabled=false;
+            try{var r=await App.DonneesDemo.SupprimerAsync();NotificationService.Info(r.Message);}
+            finally{supprimer.IsEnabled=true;}
+        };
+        ZoneOutilsDebug.Children.Add(supprimer);
+    }
+
     // TEMPORAIRE : à supprimer avant la v1.0
     private void AjouterOutilApercuTicket()
     {
@@ -307,3 +331,4 @@ public partial class GalerieWindow : Window
     }
 #endif
 }
+#endif

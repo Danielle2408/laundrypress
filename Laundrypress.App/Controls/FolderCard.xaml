@@ -52,7 +52,7 @@
                             </DataTrigger>
                             <DataTrigger Binding="{Binding EstSelectionne, RelativeSource={RelativeSource AncestorType=controls:FolderCard}}" Value="True">
                                 <Setter Property="Background" Value="{StaticResource BrossePrimaireClair}" />
-                                <Setter Property="BorderBrush" Value="{StaticResource BrossePrimaire}" />
+                                <Setter Property="BorderBrush" Value="{StaticResource BrosseAccentSurvol}" />
                                 <Setter Property="BorderThickness" Value="1.5" />
                             </DataTrigger>
                         </Style.Triggers>

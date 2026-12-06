@@ -1,4 +1,5 @@
 using System.Windows;
+using System.Windows.Threading;
 using Laundrypress.App.Data;
 using Laundrypress.App.Helpers;
 using Laundrypress.App.Models;
@@ -14,8 +15,14 @@ namespace Laundrypress.App;
 /// </summary>
 public partial class App : Application
 {
+    private string _raisonArret = "Fermeture demandée";
+
     public App()
     {
+        DispatcherUnhandledException += GererExceptionDispatcher;
+        AppDomain.CurrentDomain.UnhandledException += GererExceptionDomaine;
+        TaskScheduler.UnobservedTaskException += GererExceptionTache;
+        SessionEnding += (_, _) => _raisonArret = "Fermeture de session Windows";
         Session.Changee += (_, _) =>
         {
             if (!Session.EstConnecte) BrouillonDepot.Reinitialiser();
@@ -39,6 +46,9 @@ public partial class App : Application
     /// Service d'authentification et de contrôle des droits d'accès.
     /// </summary>
     public static AuthService Auth { get; } = new AuthService(new UtilisateurRepository(Connexions));
+    public static UtilisateurService Utilisateurs { get; } = new(new UtilisateurRepository(Connexions), new ContexteSessionUtilisateur(Auth), () => Auth.PeutAcceder(Ecrans.Utilisateurs));
+    public static StatsService Stats { get; } = new(new StatsRepository(Connexions), () => Auth.PeutAcceder(Ecrans.Statistiques), new ContexteSessionUtilisateur(Auth), () => Auth.PeutVoirRecette());
+    public static DonneesDemoService DonneesDemo { get; } = new(Connexions, () => Auth.PeutAcceder(Ecrans.Parametres));
 
     /// <summary>
     /// Service centralisé des paramètres du pressing (chargés depuis la base).
@@ -100,6 +110,7 @@ public partial class App : Application
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
+        Journal.Info("Démarrage");
 
         // Mode explicite conservé sur toute la durée de vie pour éviter qu'une fenêtre
         // de dialogue, de connexion ou de déconnexion ne ferme l'application par erreur.
@@ -109,10 +120,11 @@ public partial class App : Application
 
         if (!InitialiserBaseAvecReessai())
         {
-            Shutdown();
+            ArreterApplication("Initialisation de la base annulée");
             return;
         }
 
+        Journal.Info("Base initialisée");
         DemarrerCycleAuthentification();
     }
 
@@ -145,12 +157,15 @@ public partial class App : Application
         {
             var fenetreConnexion = new LoginWindow();
             MainWindow = fenetreConnexion;
+            fenetreConnexion.Loaded += (_, _) => Journal.Info("LoginWindow affichée");
 
             if (fenetreConnexion.ShowDialog() != true || !Session.EstConnecte)
             {
-                Shutdown();
+                ArreterApplication("Authentification annulée ou session absente");
                 return;
             }
+
+            Journal.Info("Connexion réussie");
 
             if (Session.UtilisateurCourant!.DoitChangerMotDePasse)
             {
@@ -178,8 +193,48 @@ public partial class App : Application
             if (fenetrePrincipale.EstFermeturePourDeconnexion)
                 DemarrerCycleAuthentification();
             else
-                Shutdown();
+                ArreterApplication("Fermeture de MainWindow");
         };
         fenetrePrincipale.Show();
+        Journal.Info("MainWindow affichée");
+    }
+
+    private void GererExceptionDispatcher(object sender, DispatcherUnhandledExceptionEventArgs e)
+    {
+        Journal.Erreur("Exception WPF non gérée par le Dispatcher", e.Exception);
+        var recuperable = e.Exception is not (OutOfMemoryException or StackOverflowException or AccessViolationException);
+        if (recuperable)
+        {
+            try { MessageService.Erreur("Une erreur inattendue est survenue. Les détails ont été enregistrés dans le journal.", "Erreur de l’application"); }
+            catch (Exception affichage) { Journal.Erreur("Impossible d’afficher le message d’erreur", affichage); }
+            e.Handled = true;
+        }
+    }
+
+    private static void GererExceptionDomaine(object sender, UnhandledExceptionEventArgs e)
+    {
+        if (e.ExceptionObject is Exception ex)
+            Journal.Erreur($"Exception fatale du domaine (arrêt imminent: {e.IsTerminating})", ex);
+        else
+            Journal.Erreur($"Exception fatale du domaine (arrêt imminent: {e.IsTerminating}) : {e.ExceptionObject}");
+    }
+
+    private static void GererExceptionTache(object? sender, UnobservedTaskExceptionEventArgs e)
+    {
+        Journal.Erreur("Exception d’une tâche non observée", e.Exception);
+        e.SetObserved();
+    }
+
+    private void ArreterApplication(string raison, int code = 0)
+    {
+        _raisonArret = raison;
+        Journal.Info($"Arrêt demandé : raison={raison}, code={code}");
+        Shutdown(code);
+    }
+
+    protected override void OnExit(ExitEventArgs e)
+    {
+        Journal.Info($"Arrêt de l’application : raison={_raisonArret}, code={e.ApplicationExitCode}");
+        base.OnExit(e);
     }
 }

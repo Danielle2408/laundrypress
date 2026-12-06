@@ -1,4 +1,5 @@
 using System.IO;
+using System.Text.RegularExpressions;
 
 namespace Laundrypress.App.Helpers;
 
@@ -39,14 +40,18 @@ public static class Journal
             var chemin = Path.Combine(dossier, nomFichier);
 
             var horodatage = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss.fff");
-            var ligne = $"[{horodatage}] [{niveau}] {message}";
+            var ligne = $"[{horodatage}] [{niveau}] {Rediger(message)}";
 
             if (ex is not null)
-                ligne += $"{Environment.NewLine}  Exception : {ex}";
+                ligne += $"{Environment.NewLine}  Exception : {Rediger(ex.ToString())}";
 
             lock (_verrou)
             {
-                File.AppendAllText(chemin, ligne + Environment.NewLine);
+                using var flux = new FileStream(chemin, FileMode.Append, FileAccess.Write, FileShare.ReadWrite);
+                using var writer = new StreamWriter(flux);
+                writer.WriteLine(ligne);
+                writer.Flush();
+                flux.Flush(flushToDisk: true);
             }
         }
         catch
@@ -54,5 +59,15 @@ public static class Journal
             // On avale l'exception volontairement : un journal en panne
             // ne doit jamais faire planter l'application.
         }
+    }
+
+    // Le journal est synchrone pour conserver les incidents fatals, tout en retirant les secrets potentiellement présents dans un message tiers.
+    private static string Rediger(string valeur)
+    {
+        // Retire les secrets et les chaînes de connexion des messages/exception tiers.
+        valeur = Regex.Replace(valeur, @"(?i)\b(password|pwd|mot_de_passe)\s*=\s*([^;\r\n]+)", "$1=[REDACTED]");
+        return Regex.Replace(valeur,
+            @"(?i)(Host|Server|Data Source)\s*=\s*[^;\r\n]+;(?:[^\r\n]*?(?:Password|Pwd)\s*=\s*[^;\r\n]+;?[^\r\n]*)?",
+            "[CONNECTION STRING REDACTED]");
     }
 }

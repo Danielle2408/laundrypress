@@ -7,7 +7,7 @@ namespace Laundrypress.App.Services;
 /// <summary>Valide les opérations incident et transforme les erreurs de dépôt en résultats écran.</summary>
 public sealed class IncidentService
 {
-    private const string MessageBase = "Base de données injoignable. Vérifiez la connexion au serveur.";
+    private const string MessageBase = "Une erreur est survenue lors de l’accès aux données. Consultez le journal pour le détail.";
     private readonly IIncidentRepository _incidents;
     private readonly ICommandeRepository _commandes;
     private readonly IParametresService _parametres;

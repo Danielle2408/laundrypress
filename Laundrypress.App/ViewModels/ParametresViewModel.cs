@@ -1,5 +1,7 @@
 using System.Globalization;
+using System.Reflection;
 using System.Windows;
+using Dapper;
 using Microsoft.Win32;
 using Laundrypress.App.Data;
 using Laundrypress.App.Helpers;
@@ -20,6 +22,8 @@ public class ParametresViewModel : ViewModelBase
     private readonly ConfigService _configService;
     private readonly DbConnectionFactory _fabrique;
     private readonly SauvegardeService _sauvegardeService;
+    private readonly DonneesDemoService _donneesDemoService;
+    private readonly Func<Task<string>> _lireVersionSchema;
 
     // --- Carte identité ---
     private string _nomPressing = string.Empty;
@@ -57,9 +61,11 @@ public class ParametresViewModel : ViewModelBase
     private bool _sauvegardeEnCours;
     private bool _enregistrementIdentiteEnCours;
     private bool _enregistrementReglesEnCours;
+    private bool _donneesDemoEnCours;
+    private string _versionSchemaBase = "Lecture en cours…";
 
     public ParametresViewModel()
-        : this(App.Parametres, App.Auth, App.Config, App.Connexions)
+        : this(App.Parametres, App.Auth, App.Config, App.Connexions, App.DonneesDemo)
     {
     }
 
@@ -67,13 +73,17 @@ public class ParametresViewModel : ViewModelBase
         IParametresService parametresService,
         AuthService auth,
         ConfigService configService,
-        DbConnectionFactory fabrique)
+        DbConnectionFactory fabrique,
+        DonneesDemoService? donneesDemoService = null,
+        Func<Task<string>>? lireVersionSchema = null)
     {
         _parametresService = parametresService ?? throw new ArgumentNullException(nameof(parametresService));
         _auth = auth ?? throw new ArgumentNullException(nameof(auth));
         _configService = configService ?? throw new ArgumentNullException(nameof(configService));
         _fabrique = fabrique ?? throw new ArgumentNullException(nameof(fabrique));
         _sauvegardeService = new SauvegardeService(_configService);
+        _donneesDemoService = donneesDemoService ?? new DonneesDemoService(_fabrique, () => _auth.PeutAcceder(Ecrans.Parametres));
+        _lireVersionSchema = lireVersionSchema ?? LireVersionSchemaAsync;
 
         EnregistrerIdentiteCommand = new RelayCommand(() => _ = EnregistrerIdentiteAsync(), () => !EnregistrementIdentiteEnCours);
         AnnulerIdentiteCommand = new RelayCommand(ChargerIdentite, () => !EnregistrementIdentiteEnCours);
@@ -82,11 +92,18 @@ public class ParametresViewModel : ViewModelBase
         TesterConnexionCommand = new RelayCommand(() => _ = TesterConnexionAsync(), () => !TestServeurEnCours);
         ConfigurerServeurCommand = new RelayCommand(ConfigurerServeur, () => !TestServeurEnCours);
         SauvegarderCommand = new RelayCommand(() => _ = SauvegarderAsync(), () => !SauvegardeEnCours);
+#if DEBUG
         OuvrirGalerieCommand = new RelayCommand(OuvrirGalerie);
+#else
+        OuvrirGalerieCommand = new RelayCommand(() => { });
+#endif
+        ChargerDonneesDemoCommand = new RelayCommand(async () => await GererDonneesDemoAsync(charger: true), () => EstAdmin && !DonneesDemoEnCours);
+        SupprimerDonneesDemoCommand = new RelayCommand(async () => await GererDonneesDemoAsync(charger: false), () => EstAdmin && !DonneesDemoEnCours);
 
         ChargerIdentite();
         ChargerRegles();
         ChargerInfoServeur();
+        _ = ActualiserVersionSchemaAsync();
     }
 
     // ==================== COMMANDES ====================
@@ -99,6 +116,25 @@ public class ParametresViewModel : ViewModelBase
     public RelayCommand ConfigurerServeurCommand { get; }
     public RelayCommand SauvegarderCommand { get; }
     public RelayCommand OuvrirGalerieCommand { get; }
+    public RelayCommand ChargerDonneesDemoCommand { get; }
+    public RelayCommand SupprimerDonneesDemoCommand { get; }
+    public bool EstDebug => ModeCompilation.EstDebug;
+    public bool EstAdmin => _auth.PeutAcceder(Ecrans.Parametres);
+    public bool DonneesDemoEnCours
+    {
+        get => _donneesDemoEnCours;
+        private set
+        {
+            if (SetProperty(ref _donneesDemoEnCours, value))
+            {
+                ChargerDonneesDemoCommand.RaiseCanExecuteChanged();
+                SupprimerDonneesDemoCommand.RaiseCanExecuteChanged();
+            }
+        }
+    }
+    public string VersionApplication => Assembly.GetExecutingAssembly().GetName().Version?.ToString(3) ?? "1.0.0";
+    public int AnneeApplication => DateTime.Now.Year;
+    public string VersionSchemaBase { get => _versionSchemaBase; private set => SetProperty(ref _versionSchemaBase, value); }
 
     // ==================== PROPRIÉTÉS IDENTITÉ ====================
 
@@ -520,6 +556,7 @@ public class ParametresViewModel : ViewModelBase
         }
     }
 
+#if DEBUG
     private static void OuvrirGalerie()
     {
         var galerie = new GalerieWindow();
@@ -528,5 +565,60 @@ public class ParametresViewModel : ViewModelBase
             galerie.Owner = principale;
 
         galerie.Show();
+    }
+#endif
+
+    private async Task ActualiserVersionSchemaAsync()
+    {
+        try { VersionSchemaBase = await _lireVersionSchema(); }
+        catch { VersionSchemaBase = "Indisponible"; }
+    }
+
+    private async Task<string> LireVersionSchemaAsync()
+    {
+        try
+        {
+            return await Task.Run(async () =>
+            {
+                await using var connexion = _fabrique.Creer();
+                await connexion.OpenAsync();
+                var version = await connexion.ExecuteScalarAsync<int?>("SELECT MAX(version) FROM schema_version");
+                return version?.ToString(CultureInfo.InvariantCulture) ?? "Indisponible";
+            });
+        }
+        catch
+        {
+            // La carte À propos reste lisible même si la base n'est pas joignable.
+            return "Indisponible";
+        }
+    }
+
+    private async Task GererDonneesDemoAsync(bool charger)
+    {
+        if (!EstAdmin || DonneesDemoEnCours) return;
+        var question = charger
+            ? "Ajouter des clients et commandes d'exemple pour une présentation ?"
+            : "Supprimer les données de démonstration repérées dans la base ?";
+        if (!MessageService.Confirmer(question, "Mode démonstration")) return;
+
+        DonneesDemoEnCours = true;
+        try
+        {
+            var resultat = charger
+                ? await _donneesDemoService.ChargerAsync()
+                : await _donneesDemoService.SupprimerAsync();
+            if (!resultat.Succes)
+            {
+                NotificationService.Erreur(resultat.Message);
+                return;
+            }
+            NotificationService.Succes($"{resultat.Message} {resultat.Clients} clients, {resultat.Commandes} commandes.");
+        }
+        catch (Exception ex)
+        {
+            Journal.Erreur("Opération sur les données de démonstration impossible", ex);
+            NotificationService.Erreur("Impossible de terminer cette opération. Vérifiez la connexion à la base.");
+        }
+        finally { DonneesDemoEnCours = false; }
     }
 }

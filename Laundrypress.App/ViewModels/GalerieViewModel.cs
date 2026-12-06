@@ -1,3 +1,4 @@
+#if DEBUG
 using System.Collections.ObjectModel;
 using Laundrypress.App.Helpers;
 using Laundrypress.App.Models;
@@ -127,3 +128,4 @@ public class GalerieViewModel : ViewModelBase
     public RelayCommand TesterToastInfoCommand { get; }
     public RelayCommand BasculerChargementCommand { get; }
 }
+#endif

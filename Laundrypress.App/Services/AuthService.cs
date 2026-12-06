@@ -84,7 +84,7 @@ public class AuthService
         catch (Exception ex)
         {
             Journal.Erreur("Erreur d'accès à la base lors de la connexion", ex);
-            return new ResultatConnexion(false, "Base de données injoignable. Vérifiez la connexion au serveur.");
+            return new ResultatConnexion(false, "Une erreur est survenue lors de l’accès aux données. Consultez le journal pour le détail.");
         }
 
         if (utilisateur is null)
@@ -161,14 +161,8 @@ public class AuthService
         if (string.IsNullOrEmpty(ancien) || !Verifier(ancien, utilisateur.MotDePasseHash))
             return new ResultatOperation(false, "Le mot de passe actuel est incorrect.");
 
-        if (string.IsNullOrEmpty(nouveau) || nouveau.Length < 8)
-            return new ResultatOperation(false, "Le nouveau mot de passe doit contenir au moins 8 caractères.");
-
-        if (!nouveau.Any(char.IsLetter) || !nouveau.Any(char.IsDigit))
-            return new ResultatOperation(false, "Le nouveau mot de passe doit contenir au moins une lettre et un chiffre.");
-
-        if (string.Equals(nouveau, ancien, StringComparison.Ordinal))
-            return new ResultatOperation(false, "Le nouveau mot de passe doit être différent de l'ancien.");
+        if (RegleMotDePasse.Valider(nouveau, ancien) is { } erreurMotDePasse)
+            return new ResultatOperation(false, erreurMotDePasse);
 
         var nouveauHash = Hacher(nouveau);
 
@@ -179,7 +173,7 @@ public class AuthService
         catch (Exception ex)
         {
             Journal.Erreur("Impossible de mettre à jour le mot de passe en base", ex);
-            return new ResultatOperation(false, "Base de données injoignable. Vérifiez la connexion au serveur.");
+            return new ResultatOperation(false, "Une erreur est survenue lors de l’accès aux données. Consultez le journal pour le détail.");
         }
 
         utilisateur.MotDePasseHash = nouveauHash;

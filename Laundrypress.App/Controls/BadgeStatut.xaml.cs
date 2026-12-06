@@ -59,11 +59,26 @@ public partial class BadgeStatut : UserControl
 
     private void MettreAJourVisuel()
     {
-        var hex = CouleursStatut.PourStatut(Statut);
-        var couleur = (Color)ColorConverter.ConvertFromString(hex);
-
-        PastilleStatut.Background = new SolidColorBrush(Color.FromArgb(28, couleur.R, couleur.G, couleur.B));
-        PastilleStatut.BorderBrush = new SolidColorBrush(Color.FromArgb(95, couleur.R, couleur.G, couleur.B));
+        var cleTexte = Statut switch
+        {
+            StatutCommande.Recu => "BrosseStatutRecuTexte",
+            StatutCommande.EnTraitement => "BrosseStatutEnTraitementTexte",
+            StatutCommande.Pret => "BrosseStatutPretTexte",
+            StatutCommande.Annule => "BrosseStatutAnnuleTexte",
+            _ => "BrosseStatutRetireTexte"
+        };
+        var cleFond = Statut switch
+        {
+            StatutCommande.Recu => "BrosseStatutRecuFond",
+            StatutCommande.EnTraitement => "BrosseStatutEnTraitementFond",
+            StatutCommande.Pret => "BrosseStatutPretFond",
+            StatutCommande.Annule => "BrosseStatutAnnuleFond",
+            _ => "BrosseStatutRetireFond"
+        };
+        var couleur = (Color)ColorConverter.ConvertFromString(CouleursStatut.PourIndicateur(Statut));
+        PastilleStatut.Background = (Brush)FindResource(cleFond);
+        PastilleStatut.BorderBrush = (Brush)FindResource(cleTexte);
+        TexteStatut.Foreground = (Brush)FindResource(cleTexte);
         PointCouleur.Fill = new SolidColorBrush(couleur);
         TexteStatut.Text = Statut.Libelle();
 

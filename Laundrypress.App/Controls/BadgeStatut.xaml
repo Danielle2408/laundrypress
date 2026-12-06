@@ -26,12 +26,12 @@
         <Border x:Name="PastilleRetard"
                 Margin="8,0,0,0"
                 CornerRadius="12"
-                Background="{StaticResource BrosseDanger}"
+                Background="{StaticResource BrosseDangerClair}"
                 Padding="10,4"
                 VerticalAlignment="Center"
                 Visibility="Collapsed">
             <TextBlock Style="{StaticResource StyleLegende}"
-                       Foreground="{StaticResource BrosseTexteSurPrimaire}"
+                       Foreground="{StaticResource BrosseTexteDangerAccessible}"
                        FontWeight="SemiBold"
                        Text="En retard"
                        VerticalAlignment="Center" />

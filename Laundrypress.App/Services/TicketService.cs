@@ -61,7 +61,7 @@ public static class TicketService
             PagePadding = new Thickness(12),
             ColumnWidth = double.MaxValue,
             FontFamily = new FontFamily("Segoe UI"),
-            FontSize = 11,
+            FontSize = 12,
             Foreground = Brushes.Black
         };
 

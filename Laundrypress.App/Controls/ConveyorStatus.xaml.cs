@@ -92,7 +92,7 @@ public partial class ConveyorStatus : UserControl
         {
             Libelle = libelle,
             Pinceau = index <= position && !annule
-                ? new SolidColorBrush((Color)ColorConverter.ConvertFromString(CouleursStatut.PourStatut((StatutCommande)index)))
+                ? new SolidColorBrush((Color)ColorConverter.ConvertFromString(CouleursStatut.PourTexte((StatutCommande)index)))
                 : gris
         }).ToArray();
 
@@ -106,7 +106,7 @@ public partial class ConveyorStatus : UserControl
         {
             var x = marge + pas * i;
             var atteint = !annule && i <= position;
-            var couleur = atteint ? new SolidColorBrush((Color)ColorConverter.ConvertFromString(CouleursStatut.PourStatut((StatutCommande)i))) : gris;
+            var couleur = atteint ? new SolidColorBrush((Color)ColorConverter.ConvertFromString(CouleursStatut.PourIndicateur((StatutCommande)i))) : gris;
             var station = new Ellipse
             {
                 Width = 14, Height = 14,
@@ -129,7 +129,7 @@ public partial class ConveyorStatus : UserControl
             Width = 16, Height = 16,
             Data = (Geometry)FindResource("IconeCintre"),
             Fill = Brushes.Transparent,
-            Stroke = (Brush)FindResource("BrossePrimaire"),
+            Stroke = (Brush)FindResource("BrosseAccentSurvol"),
             StrokeThickness = 2,
             IsHitTestVisible = false,
             RenderTransformOrigin = new Point(0.5, 0.5)
