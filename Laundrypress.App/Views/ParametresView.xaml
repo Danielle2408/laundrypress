@@ -34,6 +34,8 @@
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="16" />
                         <RowDefinition Height="Auto" />
+                        <RowDefinition Height="16" />
+                        <RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
 
                     <!-- ==================== CARTE IDENTITÉ ==================== -->
@@ -236,6 +238,50 @@
                             <controls:IndicateurChargement EstActif="{Binding SauvegardeEnCours}"
                                                            Message="Sauvegarde en cours…" />
                         </Grid>
+                    </Border>
+
+                    <!-- Cette carte regroupe les seules coordonnées facultatives imprimées sur les factures. -->
+                    <Border Grid.Row="4" Grid.ColumnSpan="3" Style="{StaticResource StyleCarte}">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource StyleCorps}" FontWeight="SemiBold" Margin="0,0,0,16" Text="Facture" />
+                            <Grid>
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0">
+                                    <controls:ChampTexte Libelle="E-mail" Texte="{Binding EmailFacture}" MessageErreur="{Binding ErreurEmailFacture}" Margin="0,0,0,10" />
+                                    <controls:ChampTexte Libelle="NIU" Texte="{Binding NiuFacture}" MessageErreur="{Binding ErreurNiuFacture}" Margin="0,0,0,10" />
+                                    <controls:ChampTexte Libelle="RCCM" Texte="{Binding RccmFacture}" MessageErreur="{Binding ErreurRccmFacture}" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="2">
+                                    <controls:ChampTexte Libelle="Mention légale" Texte="{Binding MentionLegaleFacture}" MessageErreur="{Binding ErreurMentionLegaleFacture}" Placeholder="TVA non applicable" Margin="0,0,0,10" />
+                                    <controls:ChampTexte Libelle="Adresse en ligne des factures" Texte="{Binding UrlFacture}" MessageErreur="{Binding ErreurUrlFacture}" Placeholder="https://…" />
+                                </StackPanel>
+                            </Grid>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+                                <Button Style="{StaticResource BoutonSecondaire}" Content="Annuler" Command="{Binding AnnulerIdentiteCommand}" Margin="0,0,8,0" />
+                                <Button Style="{StaticResource BoutonPrimaire}" Content="Enregistrer" Command="{Binding EnregistrerIdentiteCommand}" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                    <Border Grid.Row="4" Grid.ColumnSpan="3" Style="{StaticResource StyleCarte}" Margin="0,0,0,0">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource StyleCorps}" FontWeight="SemiBold" Margin="0,0,0,16" Text="Facture" />
+                            <Grid>
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0">
+                                    <controls:ChampTexte Libelle="E-mail" Texte="{Binding EmailFacture}" MessageErreur="{Binding ErreurEmailFacture}" Margin="0,0,0,10" />
+                                    <controls:ChampTexte Libelle="NIU" Texte="{Binding NiuFacture}" MessageErreur="{Binding ErreurNiuFacture}" Margin="0,0,0,10" />
+                                    <controls:ChampTexte Libelle="RCCM" Texte="{Binding RccmFacture}" MessageErreur="{Binding ErreurRccmFacture}" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="2">
+                                    <controls:ChampTexte Libelle="Mention légale" Texte="{Binding MentionLegaleFacture}" MessageErreur="{Binding ErreurMentionLegaleFacture}" Placeholder="TVA non applicable" Margin="0,0,0,10" />
+                                    <controls:ChampTexte Libelle="Adresse en ligne des factures" Texte="{Binding UrlFacture}" MessageErreur="{Binding ErreurUrlFacture}" Placeholder="https://…" />
+                                </StackPanel>
+                            </Grid>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+                                <Button Style="{StaticResource BoutonSecondaire}" Content="Annuler" Command="{Binding AnnulerIdentiteCommand}" Margin="0,0,8,0" />
+                                <Button Style="{StaticResource BoutonPrimaire}" Content="Enregistrer" Command="{Binding EnregistrerIdentiteCommand}" />
+                            </StackPanel>
+                        </StackPanel>
                     </Border>
                 </Grid>
 

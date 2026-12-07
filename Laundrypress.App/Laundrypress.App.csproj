@@ -20,6 +20,11 @@
     <PackageReference Include="Npgsql" Version="9.*" />
     <PackageReference Include="Dapper" Version="2.*" />
     <PackageReference Include="BCrypt.Net-Next" Version="4.*" />
+    <PackageReference Include="QuestPDF" Version="2026.9.2" />
+    <PackageReference Include="QRCoder" Version="1.9.0" />
+    <PackageReference Include="OpenCvSharp4" Version="4.14.0.20261127" />
+    <PackageReference Include="OpenCvSharp4.runtime.win" Version="4.14.0.20261127" />
+    <PackageReference Include="OpenCvSharp4.WpfExtensions" Version="4.14.0.20261127" />
   </ItemGroup>
 
   <!-- La galerie et ses données/outils de test ne doivent pas exister dans Release. -->

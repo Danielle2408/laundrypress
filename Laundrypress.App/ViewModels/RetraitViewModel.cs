@@ -21,6 +21,8 @@ public sealed class RetraitViewModel : ViewModelBase
     private bool _paiementEnregistre;
     private ModePaiement _mode = ModePaiement.Especes;
     private int _revisionFocus;
+    private bool _factureEnCours;
+    private string _avertissementQr = string.Empty;
 
     public RetraitViewModel(string? ticketInitial = null)
     {
@@ -31,6 +33,7 @@ public sealed class RetraitViewModel : ViewModelBase
         NouveauRetraitCommand = new RelayCommand(NouveauRetrait);
         ImprimerDernierRecuCommand = new RelayCommand(async _ => await ImprimerRecuAsync(_dernierPaiementId), _ => _dernierPaiementId > 0);
         ImprimerRecuCommand = new RelayCommand(async p => { if (p is int id) await ImprimerRecuAsync(id); });
+        FactureCommand = new RelayCommand(async () => await GenererFactureAsync(), () => ACommande && !FactureEnCours && App.Auth.PeutVoirRecette());
         SelectionnerModeCommand = new RelayCommand(p => { if (p is ModePaiement mode) Mode = mode; });
         MontantRapideCommand = new RelayCommand(p => { if (p is decimal montant) Montant = MonnaieHelper.FormaterNombre(montant); });
         if (!App.Auth.PeutAcceder("Retrait"))
@@ -50,11 +53,15 @@ public sealed class RetraitViewModel : ViewModelBase
     public RelayCommand NouveauRetraitCommand { get; }
     public RelayCommand ImprimerDernierRecuCommand { get; }
     public RelayCommand ImprimerRecuCommand { get; }
+    public RelayCommand FactureCommand { get; }
     public RelayCommand SelectionnerModeCommand { get; }
     public RelayCommand MontantRapideCommand { get; }
 
     public string Ticket { get => _ticket; set { if (SetProperty(ref _ticket, value)) { ErreurRecherche = string.Empty; } } }
     public string ErreurRecherche { get => _erreurRecherche; private set => SetProperty(ref _erreurRecherche, value); }
+    public string AvertissementQr { get => _avertissementQr; private set { if (SetProperty(ref _avertissementQr, value)) OnPropertyChanged(nameof(AfficherAvertissementQr)); } }
+    public bool AfficherAvertissementQr => !string.IsNullOrWhiteSpace(AvertissementQr);
+    public bool FactureEnCours { get => _factureEnCours; private set { if (SetProperty(ref _factureEnCours, value)) FactureCommand.RaiseCanExecuteChanged(); } }
     public string Montant { get => _montant; set { if (SetProperty(ref _montant, value)) { ValiderMontant(); NotifierCommandes(); } } }
     public string ErreurMontant { get => _erreurMontant; private set => SetProperty(ref _erreurMontant, value); }
     public bool Chargement { get => _chargement; private set { if (SetProperty(ref _chargement, value)) NotifierCommandes(); } }
@@ -109,12 +116,25 @@ public sealed class RetraitViewModel : ViewModelBase
     public async Task RechercherAsync()
     {
         if (!App.Auth.PeutAcceder("Retrait")) { NotificationService.Erreur("Accès refusé"); return; }
-        Chargement = true; ErreurRecherche = string.Empty; SuccesRetrait = false; PaiementEnregistre = false; _dernierPaiementId = 0; Paiements.Clear(); Detail = null;
+        Chargement = true; ErreurRecherche = string.Empty; AvertissementQr = string.Empty; SuccesRetrait = false; PaiementEnregistre = false; _dernierPaiementId = 0; Paiements.Clear(); Detail = null;
         try
         {
+            var qr = QrFactureHelper.Analyser(Ticket);
+            decimal? totalEmission = null;
+            if (qr.Format != FormatQrFacture.Inconnu || QrFactureHelper.SembleCharge(Ticket))
+            {
+                var secret = await App.SecretQr.ObtenirAsync();
+                var validation = secret.Succes && secret.Valeur is not null ? ValidationScan.Evaluer(Ticket, secret.Valeur) : (false, null, secret.Message);
+                if (!validation.Item1) { ErreurRecherche = validation.Item3; return; }
+                if (qr.Total is null) { ErreurRecherche = "QR code non authentique : code de vérification invalide"; return; }
+                totalEmission = qr.Total;
+                Ticket = validation.Item2!;
+            }
             var resultat = await App.Retraits.ObtenirPourRetraitAsync(Ticket);
             if (!resultat.Succes || resultat.Valeur is null) { ErreurRecherche = resultat.Message; return; }
             Detail = resultat.Valeur;
+            if (totalEmission.HasValue && Math.Round(totalEmission.Value, 0, MidpointRounding.AwayFromZero) != Math.Round(Detail.Commande.MontantTotal, 0, MidpointRounding.AwayFromZero))
+                AvertissementQr = "Ce QR code correspond à une ancienne version de la facture.";
             Montant = MonnaieHelper.FormaterNombre(Detail.Commande.ResteAPayer);
             await ChargerPaiementsAsync();
             var client = await Task.Run(() => App.Clients.ObtenirParId(Detail.Commande.ClientId));
@@ -188,6 +208,20 @@ public sealed class RetraitViewModel : ViewModelBase
         if (!resultat.Succes) NotificationService.Erreur(resultat.Message);
     }
 
+    private async Task GenererFactureAsync()
+    {
+        if (Detail is null || !App.Auth.PeutVoirRecette() || FactureEnCours) return;
+        FactureEnCours = true;
+        try
+        {
+            var resultat = await App.Factures.SauvegarderAsync(Detail.Commande.Id);
+if (resultat.Succes) NotificationService.Succes("Facture enregistrée", "Ouvrir le dossier", () => FactureService.OuvrirDossier(resultat.Valeur));
+            else NotificationService.Erreur(resultat.Message);
+        }
+        catch (Exception ex) { Journal.Erreur("Création de la facture impossible", ex); NotificationService.Erreur("Impossible de créer la facture."); }
+        finally { FactureEnCours = false; }
+    }
+
     private void NouveauRetrait()
     {
         Detail = null; Paiements.Clear(); Ticket = string.Empty; Montant = string.Empty; ErreurRecherche = ErreurMontant = string.Empty;
@@ -207,7 +241,7 @@ public sealed class RetraitViewModel : ViewModelBase
     {
         OnPropertyChanged(nameof(Detail));
         foreach (var nom in new[] { nameof(ACommande), nameof(EstVide), nameof(ClientNom), nameof(ClientTelephone), nameof(TicketAffiche), nameof(TotalTexte), nameof(PayeTexte), nameof(ResteTexte), nameof(Solde), nameof(DateDepotTexte), nameof(DatePrevueTexte), nameof(DateRetraitTexte), nameof(Urgent), nameof(EnRetard), nameof(Evaluation), nameof(TexteRetrait), nameof(PeutEncaisser), nameof(PeutRetirer), nameof(AfficherPaiement), nameof(MontantsRapides), nameof(SoldeRapide), nameof(MoitieRapide), nameof(LibelleSoldeRapide), nameof(LibelleMoitieRapide), nameof(AUnRecu) }) OnPropertyChanged(nom);
-        RechercherCommand.RaiseCanExecuteChanged(); EncaisserCommand.RaiseCanExecuteChanged(); RetirerCommand.RaiseCanExecuteChanged();
+        RechercherCommand.RaiseCanExecuteChanged(); EncaisserCommand.RaiseCanExecuteChanged(); RetirerCommand.RaiseCanExecuteChanged(); FactureCommand.RaiseCanExecuteChanged();
         ImprimerDernierRecuCommand.RaiseCanExecuteChanged();
     }
     private void NotifierCommandes() { EncaisserCommand.RaiseCanExecuteChanged(); RetirerCommand.RaiseCanExecuteChanged(); }

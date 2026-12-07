@@ -19,6 +19,7 @@ public partial class App : Application
 
     public App()
     {
+        QuestPDF.Settings.License = QuestPDF.Infrastructure.LicenseType.Community;
         DispatcherUnhandledException += GererExceptionDispatcher;
         AppDomain.CurrentDomain.UnhandledException += GererExceptionDomaine;
         TaskScheduler.UnobservedTaskException += GererExceptionTache;
@@ -99,6 +100,8 @@ public partial class App : Application
         new ContexteSessionUtilisateur(Auth));
 
     public static RecuService Recus { get; } = new RecuService(new PaiementRepository(Connexions), Parametres);
+    public static QrSecretService SecretQr { get; } = new(new ParametreRepository(Connexions));
+    public static FactureService Factures { get; } = new(Commandes, Paiements, Parametres, SecretQr, () => Auth.PeutVoirRecette());
 
     public static CaisseService Caisse { get; } = new CaisseService(
         new PaiementRepository(Connexions), Parametres, () => Auth.PeutAcceder(Ecrans.Caisse));

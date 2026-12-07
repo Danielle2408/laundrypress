@@ -33,6 +33,7 @@ public sealed class CommandesViewModel : ViewModelBase
     private bool _chargementInitialTermine;
     private Dictionary<StatutCommande, int> _comptes = [];
     private string? _ticketDepuisIncidents;
+    private bool _factureEnCours;
 
     public CommandesViewModel()
     {
@@ -48,6 +49,7 @@ public sealed class CommandesViewModel : ViewModelBase
         ChoisirStatutCommand = new RelayCommand(p => { if (p is FiltreStatut f) StatutFiltre = f.Statut; });
         ReinitialiserFiltresCommand = new RelayCommand(ReinitialiserFiltres);
         FermerDetailCommand = new RelayCommand(() => Selection = null);
+        FactureCommand = new RelayCommand(async () => await EnregistrerFactureAsync(), () => Selection is not null && PeutVoirFacture && !FactureEnCours);
         AvancerCommand = new RelayCommand(async () => await ExecuterTransitionAsync(StatutAction));
         RetraitCommand = new RelayCommand(() => NavigationService.Naviguer(Ecrans.Retrait, Selection?.NumeroTicket));
         RelaverCommand = new RelayCommand(async () => await RelaverAsync());
@@ -67,6 +69,9 @@ public sealed class CommandesViewModel : ViewModelBase
     public RelayCommand ChoisirStatutCommand { get; }
     public RelayCommand ReinitialiserFiltresCommand { get; }
     public RelayCommand FermerDetailCommand { get; }
+    public RelayCommand FactureCommand { get; }
+    public bool PeutVoirFacture => App.Auth.PeutVoirRecette();
+    public bool FactureEnCours { get => _factureEnCours; private set { if (SetProperty(ref _factureEnCours, value)) FactureCommand.RaiseCanExecuteChanged(); } }
     public RelayCommand AvancerCommand { get; }
     public RelayCommand RetraitCommand { get; }
     public RelayCommand RelaverCommand { get; }
@@ -96,7 +101,7 @@ public sealed class CommandesViewModel : ViewModelBase
     public CommandeListeItem? Selection
     {
         get => _selection;
-        set { if (SetProperty(ref _selection, value)) { OnPropertyChanged(nameof(AfficherDetail)); OnPropertyChanged(nameof(StatutAction)); OnPropertyChanged(nameof(Actions)); OnPropertyChanged(nameof(TexteFin)); OnPropertyChanged(nameof(SelectionTerminee)); DeclarerIncidentCommand.RaiseCanExecuteChanged(); _ = ChargerDetailAsync(value); } }
+        set { if (SetProperty(ref _selection, value)) { OnPropertyChanged(nameof(AfficherDetail)); OnPropertyChanged(nameof(StatutAction)); OnPropertyChanged(nameof(Actions)); OnPropertyChanged(nameof(TexteFin)); OnPropertyChanged(nameof(SelectionTerminee)); DeclarerIncidentCommand.RaiseCanExecuteChanged(); FactureCommand.RaiseCanExecuteChanged(); _ = ChargerDetailAsync(value); } }
     }
     public bool AfficherDetail => Selection is not null;
     public DetailCommande? Detail { get => _detail; private set => SetProperty(ref _detail, value); }
@@ -111,6 +116,19 @@ public sealed class CommandesViewModel : ViewModelBase
         if (Selection is not null) await ChargerDetailAsync(Selection);
     }
 
+    public async Task EnregistrerFactureAsync(string? chemin = null)
+    {
+        if (Selection is null || !PeutVoirFacture || FactureEnCours) return;
+        FactureEnCours = true;
+        try
+        {
+            var resultat = await App.Factures.SauvegarderAsync(Selection.Id, chemin);
+            if (resultat.Succes) NotificationService.Succes("Facture enregistrée", "Ouvrir le dossier", () => FactureService.OuvrirDossier(resultat.Valeur)); else NotificationService.Erreur(resultat.Message);
+        }
+        catch (Exception ex) { Journal.Erreur("Création de la facture impossible", ex); NotificationService.Erreur("Impossible de créer la facture."); }
+        finally { FactureEnCours = false; }
+    }
+
     public async Task RechercherAsync()
     {
         var version = Interlocked.Increment(ref _versionRecherche);
@@ -119,7 +137,8 @@ public sealed class CommandesViewModel : ViewModelBase
         var premierChargement = !_chargementInitialTermine;
         if (premierChargement) EstChargement = true;
         var selectionId = Selection?.Id;
-        var resultat = await App.Commandes.RechercherAsync(TexteRecherche, StatutFiltre, EnRetardSeulement, 200);
+        var texteRecherche = TicketHelper.Normaliser(TexteRecherche) ?? TexteRecherche;
+        var resultat = await App.Commandes.RechercherAsync(texteRecherche, StatutFiltre, EnRetardSeulement, 200);
         if (version != Volatile.Read(ref _versionRecherche)) return;
         EstChargement = false;
         _chargementInitialTermine = true;

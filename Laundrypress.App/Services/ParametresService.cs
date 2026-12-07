@@ -50,6 +50,11 @@ public class ParametresService : IParametresService
             resultat.SeuilPointsRemise = LireEntier(donnees, ClesParametres.SeuilPointsRemise, defauts.SeuilPointsRemise);
             resultat.RemiseFidelitePourcent = LireEntier(donnees, ClesParametres.RemiseFidelitePourcent, defauts.RemiseFidelitePourcent);
             resultat.JoursAbandon = LireEntier(donnees, ClesParametres.JoursAbandon, defauts.JoursAbandon);
+            resultat.Email = LireTexte(donnees, "FactureEmail", defauts.Email);
+            resultat.Niu = LireTexte(donnees, "FactureNiu", defauts.Niu);
+            resultat.Rccm = LireTexte(donnees, "FactureRccm", defauts.Rccm);
+            resultat.MentionLegale = LireTexte(donnees, "FactureMentionLegale", defauts.MentionLegale);
+            resultat.UrlFacture = LireTexte(donnees, "FactureUrl", defauts.UrlFacture);
 
             Courants = resultat;
             return new ResultatOperation(true, "Paramètres chargés");
@@ -91,7 +96,9 @@ public class ParametresService : IParametresService
                 SupplementUrgencePourcent = nouveaux.SupplementUrgencePourcent,
                 SeuilPointsRemise = nouveaux.SeuilPointsRemise,
                 RemiseFidelitePourcent = nouveaux.RemiseFidelitePourcent,
-                JoursAbandon = nouveaux.JoursAbandon
+                JoursAbandon = nouveaux.JoursAbandon,
+                Email = nouveaux.Email.Trim(), Niu = nouveaux.Niu.Trim(), Rccm = nouveaux.Rccm.Trim(),
+                MentionLegale = nouveaux.MentionLegale.Trim(), UrlFacture = nouveaux.UrlFacture.Trim()
             };
 
             var paires = new Dictionary<string, string>
@@ -105,7 +112,9 @@ public class ParametresService : IParametresService
                 [ClesParametres.SupplementUrgencePourcent] = propres.SupplementUrgencePourcent.ToString(CultureInfo.InvariantCulture),
                 [ClesParametres.SeuilPointsRemise] = propres.SeuilPointsRemise.ToString(CultureInfo.InvariantCulture),
                 [ClesParametres.RemiseFidelitePourcent] = propres.RemiseFidelitePourcent.ToString(CultureInfo.InvariantCulture),
-                [ClesParametres.JoursAbandon] = propres.JoursAbandon.ToString(CultureInfo.InvariantCulture)
+                [ClesParametres.JoursAbandon] = propres.JoursAbandon.ToString(CultureInfo.InvariantCulture),
+                ["FactureEmail"] = propres.Email, ["FactureNiu"] = propres.Niu, ["FactureRccm"] = propres.Rccm,
+                ["FactureMentionLegale"] = propres.MentionLegale, ["FactureUrl"] = propres.UrlFacture
             };
 
             await Task.Run(() => _depot.DefinirPlusieurs(paires));
