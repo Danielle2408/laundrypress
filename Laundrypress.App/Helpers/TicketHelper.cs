@@ -7,6 +7,9 @@ public static partial class TicketHelper
     public static string? Normaliser(string? saisie)
     {
         if (string.IsNullOrWhiteSpace(saisie)) return null;
+        var qr = QrFactureHelper.Analyser(saisie.Trim());
+        if (qr.Format != FormatQrFacture.Inconnu && !string.IsNullOrWhiteSpace(qr.Ticket))
+            saisie = qr.Ticket;
         var valeur = saisie.Trim().ToUpperInvariant().Replace('_', '-');
         valeur = Regex.Replace(valeur, @"\s+", "-");
         if (!valeur.StartsWith("PR", StringComparison.Ordinal)) valeur = "PR-" + valeur;

@@ -5,6 +5,8 @@ using System.Windows.Media.Animation;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
+using Microsoft.Win32;
+using Laundrypress.App.Services;
 using Laundrypress.App.Helpers;
 using Laundrypress.App.Models;
 using Laundrypress.App.ViewModels;
@@ -107,6 +109,13 @@ public partial class CommandesView : UserControl
         if (source is null) return;
         var fenetre = new ApercuPhotoWindow(source) { Owner = Window.GetWindow(this) };
         fenetre.ShowDialog();
+    }
+
+    private async void FactureSous_Click(object sender, RoutedEventArgs e)
+    {
+        if (_viewModel.Selection is null || !_viewModel.PeutVoirFacture) return;
+        var dialogue = new SaveFileDialog { FileName = $"Facture_{_viewModel.Selection.NumeroTicket}.pdf", DefaultExt = ".pdf", Filter = "Document PDF|*.pdf", AddExtension = true };
+        if (dialogue.ShowDialog(Window.GetWindow(this)) == true) await _viewModel.EnregistrerFactureAsync(dialogue.FileName);
     }
 
     private async void Actualiser_Click(object sender, RoutedEventArgs e) => await ActualiserEnConservantDefilementAsync();

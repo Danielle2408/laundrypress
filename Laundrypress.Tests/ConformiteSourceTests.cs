@@ -11,6 +11,8 @@ public sealed class ConformiteSourceTests
         // Ces fichiers contiennent les algorithmes de contrôle et la palette dérivée.
         "Helpers/ContrastHelper.cs",
         "Helpers/PaletteAccessibilite.cs",
+        // La palette du PDF est isolée pour rester cohérente avec Couleurs.xaml malgré l'API hexadécimale de QuestPDF.
+        "Services/Pdf/CouleursPdf.cs",
         // Les documents imprimés sont volontairement en noir et blanc.
         "Services/TicketService.cs",
         "Services/RecuService.cs"
@@ -43,6 +45,24 @@ public sealed class ConformiteSourceTests
             .SelectMany(f => Trouver(f, File.ReadAllText(f), new Regex(@"\bMessageBox\s*\.\s*Show\s*\("), "MessageBox.Show interdit"))
             .ToArray();
         Assert.True(violations.Length == 0, string.Join(Environment.NewLine, violations));
+    }
+
+    [Fact]
+    public void PackagesAppSontDansLaListeAutorisee()
+    {
+        var document = System.Xml.Linq.XDocument.Load(Path.Combine(RacineDepot.Trouver(), "Laundrypress.App", "Laundrypress.App.csproj"));
+        var packages = document.Descendants("PackageReference").Select(x => (string?)x.Attribute("Include")).Where(x => x is not null).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        Assert.Equal(new[] { "BCrypt.Net-Next", "Dapper", "Npgsql", "OpenCvSharp4", "OpenCvSharp4.WpfExtensions", "OpenCvSharp4.runtime.win", "QRCoder", "QuestPDF" }.OrderBy(x => x), packages.OrderBy(x => x));
+    }
+
+    [Fact]
+    public void JournalNeJournalisePasDeSecretQr()
+    {
+        var violations = FichiersSource(".cs").SelectMany(f => Regex.Matches(File.ReadAllText(f), @"Journal\.(?:Erreur|Info|Avertissement)\s*\([^;\r\n]*", RegexOptions.IgnoreCase)
+            .Select(m => (fichier: f, match: m)))
+            .Where(x => Regex.IsMatch(x.match.Value, "secret|jeton", RegexOptions.IgnoreCase))
+            .Select(x => $"{Relatif(x.fichier)}:{x.match.Value}").ToArray();
+        Assert.Empty(violations);
     }
 
     [Fact]
@@ -131,7 +151,7 @@ public sealed class ConformiteSourceTests
     {
         var racine = RacineDepot.Trouver();
         return Directory.EnumerateFiles(Path.Combine(racine, "Laundrypress.App"), "*", SearchOption.AllDirectories)
-            .Where(f => !f.Split(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar).Any(d => d is "bin" or "obj"))
+            .Where(f => !f.Split(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar).Any(d => d is "bin" or "obj" or "TestResults" || d.Length > 0 && d[0] == '.'))
             .Where(f => extensions.Length == 0 || extensions.Contains(Path.GetExtension(f), StringComparer.OrdinalIgnoreCase));
     }
 

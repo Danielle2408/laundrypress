@@ -84,6 +84,7 @@ public sealed class DepotViewModel : ViewModelBase, IDisposable
         ValiderDepotCommand = new RelayCommand(() => _ = ValiderDepotAsync(), () => PeutValider && !EnvoiEnCours && !Succes);
         ReessayerCommand = new RelayCommand(() => _ = ChargerAsync(_parametreInitial));
         ImprimerTicketCommand = new RelayCommand(() => _ = ImprimerTicketAsync(), () => Succes && Resultat?.CommandeId > 0);
+        FactureCommand = new RelayCommand(() => _ = GenererFactureAsync(), () => Succes && Resultat?.CommandeId > 0 && PeutVoirFacture && !FactureEnCours);
         VoirCommandesCommand = new RelayCommand(() => NavigationService.Naviguer(Ecrans.Commandes), () => Succes);
         NouveauDepotCommand = new RelayCommand(CommencerNouveauDepot, () => Succes);
         ChangerClientCommand = new RelayCommand(() => ChangerEtape(0), () => ClientSelectionne);
@@ -166,6 +167,10 @@ public sealed class DepotViewModel : ViewModelBase, IDisposable
     public RelayCommand ValiderDepotCommand { get; }
     public RelayCommand ReessayerCommand { get; }
     public RelayCommand ImprimerTicketCommand { get; }
+    public RelayCommand FactureCommand { get; }
+    public bool PeutVoirFacture => App.Auth.PeutVoirRecette();
+    private bool _factureEnCours;
+    public bool FactureEnCours { get => _factureEnCours; private set { if (SetProperty(ref _factureEnCours, value)) FactureCommand.RaiseCanExecuteChanged(); } }
     public RelayCommand VoirCommandesCommand { get; }
     public RelayCommand NouveauDepotCommand { get; }
     public RelayCommand ChangerClientCommand { get; }
@@ -422,6 +427,19 @@ public sealed class DepotViewModel : ViewModelBase, IDisposable
         catch (Exception ex) { Journal.Erreur("Impossible d'ouvrir le ticket après le dépôt", ex); NotificationService.Erreur("Impossible de charger le ticket. Réessayez."); }
     }
 
+    private async Task GenererFactureAsync()
+    {
+        if (Resultat?.CommandeId is not > 0 || !PeutVoirFacture || FactureEnCours) return;
+        FactureEnCours = true;
+        try
+        {
+            var resultat = await App.Factures.SauvegarderAsync(Resultat.CommandeId);
+            if (resultat.Succes) NotificationService.Succes("Facture enregistrée", "Ouvrir le dossier", () => FactureService.OuvrirDossier(resultat.Valeur)); else NotificationService.Erreur(resultat.Message);
+        }
+        catch (Exception ex) { Journal.Erreur("Création de la facture impossible", ex); NotificationService.Erreur("Impossible de créer la facture."); }
+        finally { FactureEnCours = false; }
+    }
+
     private void CommencerNouveauDepot()
     {
         _brouillon.Reinitialiser(); Resultat = null; ErreurDepot = string.Empty; Etape = 0; RechercheClient = string.Empty; _ = ChargerClientsAsync();
@@ -462,7 +480,7 @@ public sealed class DepotViewModel : ViewModelBase, IDisposable
         OnPropertyChanged(nameof(RevisionArticles));
     }
     private void NotifierEtapes() { OnPropertyChanged(nameof(EstEtapeClient)); OnPropertyChanged(nameof(EstEtapeArticles)); OnPropertyChanged(nameof(EstEtapeRecapitulatif)); OnPropertyChanged(nameof(PeutAvancer)); OnPropertyChanged(nameof(ExplicationSuivant)); OnPropertyChanged(nameof(TexteBoutonSuivant)); }
-    private void RecalculerCommandes() { SuivantCommand.RaiseCanExecuteChanged(); RetourCommand.RaiseCanExecuteChanged(); ValiderDepotCommand.RaiseCanExecuteChanged(); ImprimerTicketCommand.RaiseCanExecuteChanged(); VoirCommandesCommand.RaiseCanExecuteChanged(); NouveauDepotCommand.RaiseCanExecuteChanged(); ChangerClientCommand.RaiseCanExecuteChanged(); }
+    private void RecalculerCommandes() { SuivantCommand.RaiseCanExecuteChanged(); RetourCommand.RaiseCanExecuteChanged(); ValiderDepotCommand.RaiseCanExecuteChanged(); ImprimerTicketCommand.RaiseCanExecuteChanged(); FactureCommand.RaiseCanExecuteChanged(); VoirCommandesCommand.RaiseCanExecuteChanged(); NouveauDepotCommand.RaiseCanExecuteChanged(); ChangerClientCommand.RaiseCanExecuteChanged(); }
     private static string Troncature(string? valeur, int maximum) => (valeur ?? string.Empty)[..Math.Min((valeur ?? string.Empty).Length, maximum)];
     private static string? VideSiBlanc(string valeur) => string.IsNullOrWhiteSpace(valeur) ? null : valeur.Trim();
     public void Dispose() { _rechercheAnnulee?.Cancel(); _rechercheAnnulee?.Dispose(); _brouillon.PropertyChanged -= BrouillonChange; _brouillon.Lignes.CollectionChanged -= LignesChangees; }

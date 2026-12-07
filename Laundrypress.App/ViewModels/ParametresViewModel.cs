@@ -34,6 +34,8 @@ public class ParametresViewModel : ViewModelBase
     private string _erreurAdresse = string.Empty;
     private string _erreurTelephone = string.Empty;
     private string _erreurDevise = string.Empty;
+    private string _emailFacture = string.Empty, _niuFacture = string.Empty, _rccmFacture = string.Empty, _mentionLegaleFacture = string.Empty, _urlFacture = string.Empty;
+    private string _erreurEmailFacture = string.Empty, _erreurNiuFacture = string.Empty, _erreurRccmFacture = string.Empty, _erreurMentionLegaleFacture = string.Empty, _erreurUrlFacture = string.Empty;
 
     // --- Carte règles ---
     private string _delaiStandardTexte = string.Empty;
@@ -166,6 +168,16 @@ public class ParametresViewModel : ViewModelBase
     public string ErreurAdresse { get => _erreurAdresse; set => SetProperty(ref _erreurAdresse, value); }
     public string ErreurTelephone { get => _erreurTelephone; set => SetProperty(ref _erreurTelephone, value); }
     public string ErreurDevise { get => _erreurDevise; set => SetProperty(ref _erreurDevise, value); }
+    public string EmailFacture { get => _emailFacture; set => SetProperty(ref _emailFacture, value); }
+    public string NiuFacture { get => _niuFacture; set => SetProperty(ref _niuFacture, value); }
+    public string RccmFacture { get => _rccmFacture; set => SetProperty(ref _rccmFacture, value); }
+    public string MentionLegaleFacture { get => _mentionLegaleFacture; set => SetProperty(ref _mentionLegaleFacture, value); }
+    public string UrlFacture { get => _urlFacture; set => SetProperty(ref _urlFacture, value); }
+    public string ErreurEmailFacture { get => _erreurEmailFacture; set => SetProperty(ref _erreurEmailFacture, value); }
+    public string ErreurNiuFacture { get => _erreurNiuFacture; set => SetProperty(ref _erreurNiuFacture, value); }
+    public string ErreurRccmFacture { get => _erreurRccmFacture; set => SetProperty(ref _erreurRccmFacture, value); }
+    public string ErreurMentionLegaleFacture { get => _erreurMentionLegaleFacture; set => SetProperty(ref _erreurMentionLegaleFacture, value); }
+    public string ErreurUrlFacture { get => _erreurUrlFacture; set => SetProperty(ref _erreurUrlFacture, value); }
 
     // ==================== PROPRIÉTÉS RÈGLES ====================
 
@@ -286,6 +298,7 @@ public class ParametresViewModel : ViewModelBase
         Adresse = c.Adresse;
         Telephone = c.Telephone;
         Devise = c.Devise;
+        EmailFacture = c.Email; NiuFacture = c.Niu; RccmFacture = c.Rccm; MentionLegaleFacture = c.MentionLegale; UrlFacture = c.UrlFacture;
         EffacerErreursIdentite();
     }
 
@@ -307,6 +320,7 @@ public class ParametresViewModel : ViewModelBase
         ErreurAdresse = string.Empty;
         ErreurTelephone = string.Empty;
         ErreurDevise = string.Empty;
+        ErreurEmailFacture = ErreurNiuFacture = ErreurRccmFacture = ErreurMentionLegaleFacture = ErreurUrlFacture = string.Empty;
     }
 
     private void EffacerErreursRegles()
@@ -335,6 +349,9 @@ public class ParametresViewModel : ViewModelBase
         candidats.Adresse = Adresse ?? string.Empty;
         candidats.Telephone = Telephone ?? string.Empty;
         candidats.Devise = Devise ?? string.Empty;
+        candidats.Email = EmailFacture ?? string.Empty; candidats.Niu = NiuFacture ?? string.Empty;
+        candidats.Rccm = RccmFacture ?? string.Empty; candidats.MentionLegale = MentionLegaleFacture ?? string.Empty;
+        candidats.UrlFacture = UrlFacture ?? string.Empty;
 
         var erreurs = candidats.Valider();
         EffacerErreursIdentite();
@@ -343,11 +360,17 @@ public class ParametresViewModel : ViewModelBase
         ErreurAdresse = erreurs.GetValueOrDefault(nameof(ParametresPressing.Adresse), string.Empty);
         ErreurTelephone = erreurs.GetValueOrDefault(nameof(ParametresPressing.Telephone), string.Empty);
         ErreurDevise = erreurs.GetValueOrDefault(nameof(ParametresPressing.Devise), string.Empty);
+        ErreurEmailFacture = erreurs.GetValueOrDefault(nameof(ParametresPressing.Email), string.Empty);
+        ErreurNiuFacture = erreurs.GetValueOrDefault(nameof(ParametresPressing.Niu), string.Empty);
+        ErreurRccmFacture = erreurs.GetValueOrDefault(nameof(ParametresPressing.Rccm), string.Empty);
+        ErreurMentionLegaleFacture = erreurs.GetValueOrDefault(nameof(ParametresPressing.MentionLegale), string.Empty);
+        ErreurUrlFacture = erreurs.GetValueOrDefault(nameof(ParametresPressing.UrlFacture), string.Empty);
 
         if (!string.IsNullOrEmpty(ErreurNomPressing) ||
             !string.IsNullOrEmpty(ErreurAdresse) ||
             !string.IsNullOrEmpty(ErreurTelephone) ||
-            !string.IsNullOrEmpty(ErreurDevise))
+            !string.IsNullOrEmpty(ErreurDevise) || !string.IsNullOrEmpty(ErreurEmailFacture) || !string.IsNullOrEmpty(ErreurNiuFacture)
+            || !string.IsNullOrEmpty(ErreurRccmFacture) || !string.IsNullOrEmpty(ErreurMentionLegaleFacture) || !string.IsNullOrEmpty(ErreurUrlFacture))
         {
             return;
         }

@@ -86,7 +86,7 @@ public sealed class IncidentService
     }
 
     public Task<ResultatOperation<List<IncidentDetail>>> ObtenirTousAsync(bool seulementOuverts, string? texte) =>
-        LireAsync("Impossible de charger les incidents", () => _incidents.ObtenirTous(seulementOuverts, texte));
+        LireAsync("Impossible de charger les incidents", () => _incidents.ObtenirTous(seulementOuverts, TicketHelper.Normaliser(texte) ?? texte));
 
     public Task<ResultatOperation<IncidentDetail?>> ObtenirDetailAsync(int id) =>
         LireAsync("Impossible de charger le détail de l'incident", () => _incidents.ObtenirParId(id));

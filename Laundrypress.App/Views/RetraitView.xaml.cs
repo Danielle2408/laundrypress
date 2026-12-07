@@ -2,7 +2,9 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using Laundrypress.App.Helpers;
+using Laundrypress.App.Services;
 using Laundrypress.App.ViewModels;
+using Laundrypress.App.Services.Scan;
 
 namespace Laundrypress.App.Views;
 
@@ -29,9 +31,22 @@ public partial class RetraitView : UserControl
 
     private void Vue_PreviewKeyDown(object sender, KeyEventArgs e)
     {
+        if (e.Key == Key.Q && Keyboard.Modifiers == ModifierKeys.Control) { OuvrirScanner(); e.Handled = true; return; }
         if (e.Key != Key.Enter) return;
         _viewModel.RechercherCommand.Execute(null);
         e.Handled = true;
+    }
+
+    private void ScannerQr_Click(object sender, RoutedEventArgs e) => OuvrirScanner();
+    private void OuvrirScanner()
+    {
+        if (!App.Auth.PeutAcceder("Retrait")) { NotificationService.Erreur("Accès refusé"); return; }
+        var fenetre = new ScanQrWindow { Owner = Window.GetWindow(this) };
+        if (fenetre.ShowDialog() == true && !string.IsNullOrWhiteSpace(fenetre.Ticket))
+        {
+            _viewModel.Ticket = fenetre.Ticket;
+            _ = _viewModel.RechercherAsync();
+        }
     }
 
     private void ViewModel_PropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)

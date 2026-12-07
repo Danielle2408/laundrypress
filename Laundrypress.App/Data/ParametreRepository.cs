@@ -7,7 +7,7 @@ namespace Laundrypress.App.Data;
 /// Accès Dapper à la table parametre (clé / valeur texte).
 /// Utilise INSERT ... ON CONFLICT DO UPDATE pour l'upsert PostgreSQL.
 /// </summary>
-public class ParametreRepository : IParametreRepository
+public class ParametreRepository : IParametreRepository, IDepotSecretQr
 {
     private readonly DbConnectionFactory _fabrique;
 
@@ -45,6 +45,13 @@ public class ParametreRepository : IParametreRepository
             VALUES (@cle, @valeur)
             ON CONFLICT (cle) DO UPDATE SET valeur = EXCLUDED.valeur;";
 
+        using var connexion = _fabrique.CreerOuverte();
+        connexion.Execute(sql, new { cle, valeur });
+    }
+
+    public void InsererSiAbsent(string cle, string valeur)
+    {
+        const string sql = "INSERT INTO parametre (cle, valeur) VALUES (@cle, @valeur) ON CONFLICT (cle) DO NOTHING;";
         using var connexion = _fabrique.CreerOuverte();
         connexion.Execute(sql, new { cle, valeur });
     }

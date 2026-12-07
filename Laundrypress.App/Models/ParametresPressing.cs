@@ -19,6 +19,11 @@ public partial class ParametresPressing
     public int SeuilPointsRemise { get; set; } = 50;
     public int RemiseFidelitePourcent { get; set; } = 10;
     public int JoursAbandon { get; set; } = 30;
+    public string Email { get; set; } = string.Empty;
+    public string Niu { get; set; } = string.Empty;
+    public string Rccm { get; set; } = string.Empty;
+    public string MentionLegale { get; set; } = string.Empty;
+    public string UrlFacture { get; set; } = string.Empty;
 
     /// <summary>
     /// Valide l'ensemble des propriétés. Renvoie un dictionnaire vide
@@ -45,6 +50,15 @@ public partial class ParametresPressing
 
         if (string.IsNullOrWhiteSpace(Devise))
             erreurs[nameof(Devise)] = "La devise est obligatoire.";
+
+        if (!string.IsNullOrWhiteSpace(Email) && !System.Net.Mail.MailAddress.TryCreate(Email.Trim(), out _))
+            erreurs[nameof(Email)] = "L'adresse e-mail n'est pas valide.";
+        if (Niu.Length > 30) erreurs[nameof(Niu)] = "Le NIU ne peut pas dépasser 30 caractères.";
+        if (Rccm.Length > 30) erreurs[nameof(Rccm)] = "Le RCCM ne peut pas dépasser 30 caractères.";
+        if (MentionLegale.Length > 200) erreurs[nameof(MentionLegale)] = "La mention légale ne peut pas dépasser 200 caractères.";
+        if (UrlFacture.Length > 200 || (!string.IsNullOrWhiteSpace(UrlFacture)
+            && (!Uri.TryCreate(UrlFacture.Trim(), UriKind.Absolute, out var url) || url.Scheme is not ("http" or "https"))))
+            erreurs[nameof(UrlFacture)] = "L'adresse des factures doit être une URL HTTP ou HTTPS de 200 caractères maximum.";
 
         // --- Champs numériques ---
         if (DelaiStandardJours < 1 || DelaiStandardJours > 60)
@@ -84,7 +98,8 @@ public partial class ParametresPressing
         SupplementUrgencePourcent = SupplementUrgencePourcent,
         SeuilPointsRemise = SeuilPointsRemise,
         RemiseFidelitePourcent = RemiseFidelitePourcent,
-        JoursAbandon = JoursAbandon
+        JoursAbandon = JoursAbandon,
+        Email = Email, Niu = Niu, Rccm = Rccm, MentionLegale = MentionLegale, UrlFacture = UrlFacture
     };
 
     /// <summary>
