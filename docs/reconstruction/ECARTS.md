@@ -1,0 +1,19 @@
+# Écarts et divergences documentés
+
+Les écarts ci-dessous proviennent d’une comparaison entre les documents déjà présents/prompts antérieurs et les sources actuelles consultées. Ils ne sont pas des propositions de changement de produit.
+
+| Sujet | Source documentaire antérieure | Code observé | Conséquence / statut |
+|---|---|---|---|
+| Tarif applicable aux services actifs | Contrat `ITarifLecture` dit qu’un prix nul est retourné si le service est désactivé ou non proposé pour le type. | `TarifService.ObtenirPrixPourDepot` vérifie que le service est actif; retourne le tarif exact du type s’il existe; sinon prend le `Min()` des tarifs du même service. `ServicesProposesPourType` renvoie la liste complète des services actifs. | Le commentaire d’interface n’exprime pas le fallback; une cellule tarifaire vide n’empêche donc plus le dépôt si le service possède un autre prix. Risque de sous-facturation confirmé par le code; conserver cette règle en équivalence et ne pas la présenter comme une recommandation métier. |
+| Nombre d’écrans | Une consigne antérieure parlait de onze écrans. | `Helpers/Ecrans.cs` contient douze routes : Dashboard, Depot, Commandes, Retrait, Caisse, Incidents, Clients, Tarifs, Statistiques, Utilisateurs, Parametres, Rappels. | Le dossier de reconstruction couvre les douze. |
+| Tarification d’un service absent pour un vêtement | `Database/seed.sql` décrit une cellule vide comme « service non proposé ». | Le code de travail actuel contient une évolution mentionnant la disponibilité de tous les services et un tarif de référence minimum lorsqu’il existe. | Contradiction produit et risque de sous-facturation. Documenter la règle réellement présente dans le code livré et conserver ce différend visible; ne pas modifier la règle dans le cadre d’une reconstruction. |
+| Nom du pressing | Les anciennes demandes réclamaient que l’identité visible reste `laundrypress`. | `ParametresPressing.NomPressing` est une propriété mutable et validée (obligatoire, maximum 60 caractères), avec valeur par défaut `laundrypress`; `schema.sql` exécute aussi à chaque initialisation `UPDATE parametre SET valeur = 'laundrypress' WHERE cle = 'nom_pressing'`. | Le modèle et l’écran de paramètres peuvent autoriser l’édition, mais la valeur enregistrée est réinitialisée au démarrage. Ce comportement précis doit être conservé pour l’équivalence et signalé comme conflit entre éditabilité et identité fixe. |
+| Scan | Une formulation historique mentionnait « QR/barres ». | Le projet contient `DecodeurQrImage`, `IScannerCamera`, `ScannerCameraOpenCv`, `ScanQrWindow`; aucun lecteur code-barres n’a été constaté dans les fichiers listés. | Décrire le QR uniquement à moins qu’une preuve d’un lecteur de code-barres soit trouvée. |
+| Notifications | Une description antérieure n’incluait pas l’avis prêt. | Le schéma et le code de notifications contiennent les types `Recu`, `Rappel`, `Pret`. | `Pret` est inclus dans le périmètre exact. |
+| WhatsApp API langue | Documentation antérieure laissait entendre qu’une locale complète était configurée. | `ConfigurationWhatsApp.Langue` vaut par défaut `fr`, tandis que la validation API exige `^[a-z]{2}_[A-Z]{2}$` (exemple dans son message : `fr_FR`). | Valeur par défaut rejetée par la validation API : préserver et ajouter à la recette; ne pas corriger dans une reconstruction. |
+| Synchronisation | Le brouillon demande de vérifier le temps réel. | Aucun mécanisme de synchronisation temps réel n’a été trouvé dans l’inventaire de haut niveau. | Non affirmé comme capacité existante; vérifier l’ensemble du dépôt. |
+
+## Limite de comparaison
+
+Le document Word existant et les anciens prompts ne sont pas utilisés comme référence fonctionnelle. Le code gagne. Cette table sera enrichie à la lecture effective de chaque fichier concerné; aucun ancien nom client, téléphone ou secret n’est recopié ici.
+
