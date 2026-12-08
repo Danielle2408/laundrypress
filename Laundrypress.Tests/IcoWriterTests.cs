@@ -1,11 +1,12 @@
 using System.Buffers.Binary;
 using System.Windows;
-using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using System.Windows.Media;
 using Laundrypress.App.Helpers;
 
 namespace Laundrypress.Tests;
 
+[Collection("EtatStatique")]
 public sealed class IcoWriterTests
 {
     private static readonly int[] Tailles = [16, 24, 32, 48, 64, 256];
@@ -47,6 +48,36 @@ public sealed class IcoWriterTests
             var offset = BinaryPrimitives.ReadUInt32LittleEndian(ico.AsSpan(entree + 12, 4));
             Assert.Equal(SignaturePng, ico.AsSpan((int)offset, (int)longueur)[..8].ToArray());
         }
+        var tailles = Enumerable.Range(0, nombre).Select(i =>
+        {
+            var entree = 6 + i * 16;
+            return (ico[entree] == 0 ? 256 : ico[entree], ico[entree + 1] == 0 ? 256 : ico[entree + 1]);
+        }).ToArray();
+        Assert.Contains((16, 16), tailles);
+        Assert.Contains((256, 256), tailles);
+        var entree256 = Enumerable.Range(0, nombre).First(i => ico[6 + i * 16] == 0 && ico[7 + i * 16] == 0);
+        var png256 = ico.AsSpan((int)BinaryPrimitives.ReadUInt32LittleEndian(ico.AsSpan(6 + entree256 * 16 + 12, 4)),
+            (int)BinaryPrimitives.ReadUInt32LittleEndian(ico.AsSpan(6 + entree256 * 16 + 8, 4))).ToArray();
+        var couleursPresentes = ThreadSta.ExecuterEnStaSynchrone(() =>
+        {
+            using var flux = new MemoryStream(png256);
+            var decoder = new PngBitmapDecoder(flux, BitmapCreateOptions.PreservePixelFormat, BitmapCacheOption.OnLoad);
+            var image = decoder.Frames[0];
+            image.Freeze();
+            var pixels = new byte[image.PixelWidth * image.PixelHeight * 4];
+            image.CopyPixels(pixels, image.PixelWidth * 4, 0);
+            var orange = false;
+            var anthracite = false;
+            for (var i = 0; i < pixels.Length; i += 4)
+            {
+                var b = pixels[i]; var g = pixels[i + 1]; var r = pixels[i + 2];
+                orange |= r > 210 && g > 70 && g < 170 && b < 100;
+                anthracite |= r is > 10 and < 70 && g is > 20 and < 80 && b is > 30 and < 100;
+            }
+            return (orange, anthracite);
+        });
+        Assert.True(couleursPresentes.orange, "L'icône doit contenir la chemise orange.");
+        Assert.True(couleursPresentes.anthracite, "L'icône doit contenir les lettres anthracite.");
     }
 
     [Fact(Skip = "Outil de génération : à lancer manuellement")]
@@ -61,28 +92,26 @@ public sealed class IcoWriterTests
 
     private static (int Taille, byte[] Png)[] GenererPngsSurSta() => ThreadSta.ExecuterEnStaSynchrone(() =>
     {
+        WpfTestResources.Initialiser();
+        var orange = Application.Current!.TryFindResource("CouleurPrimaire") is Color couleurOrange ? couleurOrange : Colors.Orange;
+        var anthracite = Application.Current.TryFindResource("CouleurMenuFond") is Color couleurAnthracite ? couleurAnthracite : Colors.DarkSlateGray;
+        var pinceauOrange = new SolidColorBrush(orange); pinceauOrange.Freeze();
+        var pinceauAnthracite = new SolidColorBrush(anthracite); pinceauAnthracite.Freeze();
         var images = new List<(int Taille, byte[] Png)>();
         foreach (var taille in Tailles)
         {
+            var simplifiee = taille < 32;
+            var traces = LogoLPGeometrie.Creer(simplifiee);
             var visuel = new DrawingVisual();
             using (var dessin = visuel.RenderOpen())
             {
-                dessin.DrawRoundedRectangle(new SolidColorBrush(Color.FromRgb(0x0E, 0x7C, 0x86)), null,
+                dessin.DrawRoundedRectangle(pinceauAnthracite, null,
                     new Rect(0, 0, taille, taille), taille * 0.2, taille * 0.2);
-                var geometrie = new StreamGeometry();
-                using (var contexte = geometrie.Open())
-                {
-                    contexte.BeginFigure(new Point(taille * .5, taille * .40), false, false);
-                    contexte.LineTo(new Point(taille * .5, taille * .30), true, false);
-                    contexte.BezierTo(new Point(taille * .50, taille * .18), new Point(taille * .68, taille * .20), new Point(taille * .67, taille * .31), true, false);
-                    contexte.BezierTo(new Point(taille * .66, taille * .39), new Point(taille * .58, taille * .40), new Point(taille * .53, taille * .38), true, false);
-                    contexte.LineTo(new Point(taille * .18, taille * .64), true, false);
-                    contexte.LineTo(new Point(taille * .82, taille * .64), true, false);
-                    contexte.LineTo(new Point(taille * .5, taille * .40), true, false);
-                }
-                geometrie.Freeze();
-                dessin.DrawGeometry(null, new Pen(Brushes.White, Math.Max(1.4, taille * .055))
-                { StartLineCap = PenLineCap.Round, EndLineCap = PenLineCap.Round, LineJoin = PenLineJoin.Round }, geometrie);
+                dessin.PushTransform(new ScaleTransform(taille / 100d, taille / 100d));
+                dessin.DrawGeometry(pinceauOrange, new Pen(pinceauAnthracite, simplifiee ? 2.8 : 2.2), traces.Chemise);
+                dessin.DrawGeometry(null, new Pen(pinceauAnthracite, simplifiee ? 2.4 : 1.5), traces.Details);
+                dessin.DrawGeometry(pinceauAnthracite, null, traces.Lettres);
+                dessin.Pop();
             }
             var rendu = new RenderTargetBitmap(taille, taille, 96, 96, PixelFormats.Pbgra32);
             rendu.Render(visuel);
