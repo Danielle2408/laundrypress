@@ -8,8 +8,8 @@ using Microsoft.Win32;
 
 namespace Laundrypress.App.ViewModels;
 
-public sealed record LigneStatistique(string Nom,string Detail,string Valeur,int Pourcentage,Brush Couleur)
-{ public double Fraction=>Pourcentage/100d; }
+public sealed record LigneStatistique(string Nom,string Detail,string Valeur,int Pourcentage,string CleCouleur)
+{ public double Fraction=>Pourcentage/100d; public Brush Couleur => System.Windows.Application.Current?.TryFindResource(CleCouleur) as Brush ?? Brushes.Gray; }
 
 public sealed class StatistiquesViewModel : ViewModelBase
 {
@@ -53,14 +53,14 @@ public sealed class StatistiquesViewModel : ViewModelBase
     {
         Recettes.Clear();foreach(var r in s.Recettes)Recettes.Add(new DonneeGraphique(r.Jour.ToString("dd/MM"),r.Montant,r.Jour.Date==_horloge().Date,$"{FormatDate.Court(r.Jour)} : {MonnaieHelper.Formater(r.Montant)} ({r.NombrePaiements} paiements)"));
         RemplirServices(s);
-        Clients.Clear();var maxC=s.TopClients.Select(x=>x.TotalFacture).DefaultIfEmpty(0).Max();foreach(var x in s.TopClients)Clients.Add(new(x.Nom,$"{TelephoneHelper.Formater(x.Telephone)} · {x.NombreCommandes} commandes",MonnaieHelper.Formater(x.TotalFacture),Percent(x.TotalFacture,maxC),Brushes.SteelBlue));
-        var repartis=s.RepartitionStatuts;var pourcentages=Pourcentages.Repartir(repartis.Select(x=>x.Nombre).ToArray());Statuts.Clear();for(var i=0;i<repartis.Count;i++)Statuts.Add(new(repartis[i].Statut.Libelle(),$"{repartis[i].Nombre} commandes",$"{pourcentages[i]} %",pourcentages[i],new BrushConverter().ConvertFromString(CouleursStatut.PourStatut(repartis[i].Statut)) as Brush??Brushes.Gray));
+        Clients.Clear();var maxC=s.TopClients.Select(x=>x.TotalFacture).DefaultIfEmpty(0).Max();foreach(var x in s.TopClients)Clients.Add(new(x.Nom,$"{TelephoneHelper.Formater(x.Telephone)} · {x.NombreCommandes} commandes",MonnaieHelper.Formater(x.TotalFacture),Percent(x.TotalFacture,maxC),"BrosseAccentSurvolTheme"));
+        var repartis=s.RepartitionStatuts;var pourcentages=Pourcentages.Repartir(repartis.Select(x=>x.Nombre).ToArray());Statuts.Clear();for(var i=0;i<repartis.Count;i++)Statuts.Add(new(repartis[i].Statut.Libelle(),$"{repartis[i].Nombre} commandes",$"{pourcentages[i]} %",pourcentages[i],CouleursStatut.CleTexte(repartis[i].Statut)));
     }
     private void RemplirServices(StatsPeriode s)
     {
         Services.Clear();var lignes=_parQuantite?s.TopServices.OrderByDescending(x=>x.Quantite):s.TopServices.OrderByDescending(x=>x.ChiffreAffaires);
         var max=_parQuantite?s.TopServices.Select(x=>(decimal)x.Quantite).DefaultIfEmpty(0).Max():s.TopServices.Select(x=>x.ChiffreAffaires).DefaultIfEmpty(0).Max();
-        foreach(var x in lignes){var valeur=_parQuantite?(decimal)x.Quantite:x.ChiffreAffaires;Services.Add(new(x.Nom,$"{x.Quantite} pièces",_parQuantite?x.Quantite.ToString():MonnaieHelper.Formater(x.ChiffreAffaires),Percent(valeur,max),Brushes.Teal));}
+        foreach(var x in lignes){var valeur=_parQuantite?(decimal)x.Quantite:x.ChiffreAffaires;Services.Add(new(x.Nom,$"{x.Quantite} pièces",_parQuantite?x.Quantite.ToString():MonnaieHelper.Formater(x.ChiffreAffaires),Percent(valeur,max),"BrossePrimaire"));}
     }
     private static int Percent(decimal v,decimal max)=>max<=0?0:(int)Math.Round(v*100/max,MidpointRounding.AwayFromZero);
     private async Task ExporterAsync()

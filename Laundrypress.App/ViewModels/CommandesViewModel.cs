@@ -10,8 +10,10 @@ namespace Laundrypress.App.ViewModels;
 
 public sealed record FiltreStatut(string Libelle, StatutCommande? Statut, int Nombre, string Couleur, bool EstActif)
 {
-    public Brush PinceauFond => EstActif ? new SolidColorBrush((Color)ColorConverter.ConvertFromString(Couleur)) : Brushes.Transparent;
-    public Brush PinceauTexte => EstActif ? Brushes.White : new SolidColorBrush((Color)ColorConverter.ConvertFromString(Couleur));
+    public Brush PinceauFond => EstActif
+        ? System.Windows.Application.Current?.TryFindResource(Statut.HasValue ? CouleursStatut.CleFond(Statut.Value) : "BrosseAccentClairTheme") as Brush ?? Brushes.Transparent
+        : Brushes.Transparent;
+    public Brush PinceauTexte => System.Windows.Application.Current?.TryFindResource(Statut.HasValue ? CouleursStatut.CleTexte(Statut.Value) : "BrosseAccentSurvolTheme") as Brush ?? Brushes.Gray;
 }
 
 /// <summary>État et décisions de l'écran de suivi des commandes.</summary>
@@ -165,7 +167,7 @@ public sealed class CommandesViewModel : ViewModelBase
     }
 
     private static FiltreStatut CreerFiltre(string libelle, StatutCommande? statut, int nombre, bool actif) =>
-        new($"{libelle} ({nombre})", statut, nombre, statut.HasValue ? CouleursStatut.PourStatut(statut.Value) : CouleursStatut.CouleurRecu, actif);
+        new($"{libelle} ({nombre})", statut, nombre, statut.HasValue ? CouleursStatut.PourIndicateur(statut.Value) : CouleursStatut.CouleurRecu, actif);
 
     private async Task ChargerDetailAsync(CommandeListeItem? commande)
     {

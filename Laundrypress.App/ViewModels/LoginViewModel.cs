@@ -1,4 +1,5 @@
 using System.Windows;
+using System.Reflection;
 using Laundrypress.App.Helpers;
 using Laundrypress.App.Services;
 using Laundrypress.App.Views;
@@ -11,16 +12,23 @@ namespace Laundrypress.App.ViewModels;
 public class LoginViewModel : ViewModelBase
 {
     private readonly AuthService _authService;
+    private readonly PreferencesLocales _preferencesLocales;
 
     private string _identifiant = string.Empty;
     private string _motDePasse = string.Empty;
     private string _messageErreur = string.Empty;
     private string _messageSucces = string.Empty;
     private bool _estEnCours;
+    private bool _seSouvenirIdentifiant;
+    private bool _afficherMotDePasse;
+    private bool _capsLockActif;
 
-    public LoginViewModel(AuthService? authService = null)
+    public LoginViewModel(AuthService? authService = null, PreferencesLocales? preferencesLocales = null)
     {
         _authService = authService ?? App.Auth;
+        _preferencesLocales = preferencesLocales ?? new PreferencesLocales();
+        _identifiant = _preferencesLocales.LireDernierIdentifiant();
+        _seSouvenirIdentifiant = !string.IsNullOrWhiteSpace(_identifiant);
 
         SeConnecterCommand = new RelayCommand(() => _ = SeConnecterAsync(), () => !EstEnCours);
         ConfigurerServeurCommand = new RelayCommand(ConfigurerServeur, () => !EstEnCours);
@@ -28,6 +36,7 @@ public class LoginViewModel : ViewModelBase
     }
 
     public event Action<bool>? FermerAvecResultat;
+    public event Action? ConnexionEchouee;
 
     public Func<Window?>? ObtenirFenetreParente { get; set; }
 
@@ -37,8 +46,36 @@ public class LoginViewModel : ViewModelBase
         set
         {
             if (SetProperty(ref _identifiant, value))
+            {
                 ReinitialiserMessages();
+                if (SeSouvenirIdentifiant) _preferencesLocales.EnregistrerDernierIdentifiant(Identifiant);
+            }
         }
+    }
+
+    public bool SeSouvenirIdentifiant
+    {
+        get => _seSouvenirIdentifiant;
+        set
+        {
+            if (!SetProperty(ref _seSouvenirIdentifiant, value)) return;
+            if (value) _preferencesLocales.EnregistrerDernierIdentifiant(Identifiant);
+            else _preferencesLocales.EffacerDernierIdentifiant();
+        }
+    }
+
+    public string VersionApplication => Assembly.GetExecutingAssembly().GetName().Version?.ToString(3) ?? "1.0.0";
+
+    public bool AfficherMotDePasse
+    {
+        get => _afficherMotDePasse;
+        set => SetProperty(ref _afficherMotDePasse, value);
+    }
+
+    public bool CapsLockActif
+    {
+        get => _capsLockActif;
+        set => SetProperty(ref _capsLockActif, value);
     }
 
     public string MotDePasse
@@ -101,6 +138,8 @@ public class LoginViewModel : ViewModelBase
     private async Task SeConnecterAsync()
     {
         ReinitialiserMessages();
+        if (SeSouvenirIdentifiant) _preferencesLocales.EnregistrerDernierIdentifiant(Identifiant);
+        else _preferencesLocales.EffacerDernierIdentifiant();
         EstEnCours = true;
 
         try
@@ -117,6 +156,7 @@ public class LoginViewModel : ViewModelBase
             else
             {
                 MessageErreur = resultat.Message;
+                ConnexionEchouee?.Invoke();
             }
         }
         finally

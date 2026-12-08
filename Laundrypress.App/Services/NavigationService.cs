@@ -99,6 +99,14 @@ public static class NavigationService
 
     private static void LancerTransition(UserControl vue, TranslateTransform translation)
     {
+        if (Animations.Reduites)
+        {
+            vue.BeginAnimation(UIElement.OpacityProperty, null);
+            vue.Opacity = 1;
+            translation.BeginAnimation(TranslateTransform.XProperty, null);
+            translation.X = 0;
+            return;
+        }
         var duree = TimeSpan.FromMilliseconds(300);
         var ease = new CubicEase { EasingMode = EasingMode.EaseOut };
 

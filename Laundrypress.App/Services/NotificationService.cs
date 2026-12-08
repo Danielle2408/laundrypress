@@ -111,6 +111,8 @@ public static class NotificationService
                 VerticalAlignment = VerticalAlignment.Center
             }
         };
+        pastille.SetResourceReference(Border.BackgroundProperty, brosseFondIcone);
+        ((Path)pastille.Child).SetResourceReference(System.Windows.Shapes.Shape.StrokeProperty, brosseAccent);
         Grid.SetColumn(pastille, 0);
         grille.Children.Add(pastille);
 
@@ -124,6 +126,8 @@ public static class NotificationService
             TextWrapping = TextWrapping.Wrap,
             VerticalAlignment = VerticalAlignment.Center
         };
+        texte.SetResourceReference(TextBlock.ForegroundProperty, "BrosseTexte");
+        texte.SetResourceReference(TextBlock.FontSizeProperty, "TaillePolice14");
         Grid.SetColumn(texte, 1);
         grille.Children.Add(texte);
 
@@ -146,6 +150,8 @@ public static class NotificationService
             },
             Child = grille
         };
+        carte.SetResourceReference(Border.BackgroundProperty, "BrosseCarte");
+        carte.SetResourceReference(Border.BorderBrushProperty, brosseAccent);
 
         var ferme = false;
         var timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(3) };
@@ -156,6 +162,8 @@ public static class NotificationService
                 return;
             ferme = true;
             timer.Stop();
+
+            if (Animations.Reduites) { conteneur.Children.Remove(carte); return; }
 
             var fadeOut = new DoubleAnimation(1, 0, TimeSpan.FromMilliseconds(220));
             fadeOut.Completed += (_, _) => conteneur.Children.Remove(carte);
@@ -183,6 +191,7 @@ public static class NotificationService
                 StrokeEndLineCap = PenLineCap.Round
             }
         };
+        boutonFermer.SetResourceReference(Control.ForegroundProperty, "BrosseTexteSecondaire");
         boutonFermer.Click += (_, _) => FermerToast();
         Grid.SetColumn(boutonFermer, 2);
         grille.Children.Add(boutonFermer);
