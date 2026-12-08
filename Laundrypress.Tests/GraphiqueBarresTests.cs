@@ -5,6 +5,7 @@ using Laundrypress.App.Models;
 
 namespace Laundrypress.Tests;
 
+[Collection("EtatStatique")]
 public class GraphiqueBarresTests
 {
     [Fact]
