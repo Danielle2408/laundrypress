@@ -11,14 +11,14 @@
             <Border Width="72"
                     Height="72"
                     CornerRadius="36"
-                    Background="{StaticResource BrossePrimaireClair}"
+                    Background="{DynamicResource BrosseAccentClairTheme}"
                     HorizontalAlignment="Center"
                     Margin="0,0,0,16">
                 <Path Style="{StaticResource StyleIconeTrait}"
                       Data="{Binding Icone, ElementName=Racine}"
                       Width="32"
                       Height="32"
-                      Stroke="{StaticResource BrossePrimaire}"
+                      Stroke="{DynamicResource BrosseAccentSurvolTheme}"
                       HorizontalAlignment="Center"
                       VerticalAlignment="Center" />
             </Border>
@@ -31,7 +31,7 @@
                        Text="{Binding Titre, ElementName=Racine}" />
 
             <TextBlock Style="{StaticResource StyleCorps}"
-                       Foreground="{StaticResource BrosseTexteSecondaire}"
+                       Foreground="{DynamicResource BrosseTexteSecondaire}"
                        TextAlignment="Center"
                        HorizontalAlignment="Center"
                        Text="{Binding Message, ElementName=Racine}" />

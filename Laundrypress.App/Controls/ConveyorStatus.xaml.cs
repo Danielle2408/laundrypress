@@ -49,9 +49,12 @@ public partial class ConveyorStatus : UserControl
 
     private void Controle_Loaded(object sender, RoutedEventArgs e)
     {
+        App.Theme.ThemeChange += Theme_Changee;
         _decharge = false;
         Dispatcher.BeginInvoke(DessinerInitial);
     }
+
+    private void Theme_Changee(object? sender, Laundrypress.App.Services.ThemeChangeEventArgs e) => Dispatcher.BeginInvoke(() => Dessiner(false));
 
     private void DessinerInitial()
     {
@@ -62,6 +65,7 @@ public partial class ConveyorStatus : UserControl
 
     private void Controle_Unloaded(object sender, RoutedEventArgs e)
     {
+        App.Theme.ThemeChange -= Theme_Changee;
         _decharge = true;
         if (_translation is not null) _translation.BeginAnimation(TranslateTransform.XProperty, null);
     }
@@ -73,6 +77,7 @@ public partial class ConveyorStatus : UserControl
 
     private void Dessiner(bool animer)
     {
+        animer &= !Animations.Reduites;
         if (!IsLoaded || ActualWidth <= 0) return;
         _largeurPiste = ActualWidth;
         Piste.Children.Clear();
@@ -92,7 +97,7 @@ public partial class ConveyorStatus : UserControl
         {
             Libelle = libelle,
             Pinceau = index <= position && !annule
-                ? new SolidColorBrush((Color)ColorConverter.ConvertFromString(CouleursStatut.PourStatut((StatutCommande)index)))
+                ? (Brush)FindResource(CleTexteStatut((StatutCommande)index))
                 : gris
         }).ToArray();
 
@@ -106,7 +111,7 @@ public partial class ConveyorStatus : UserControl
         {
             var x = marge + pas * i;
             var atteint = !annule && i <= position;
-            var couleur = atteint ? new SolidColorBrush((Color)ColorConverter.ConvertFromString(CouleursStatut.PourStatut((StatutCommande)i))) : gris;
+            var couleur = atteint ? (Brush)FindResource(CleTexteStatut((StatutCommande)i)) : gris;
             var station = new Ellipse
             {
                 Width = 14, Height = 14,
@@ -129,7 +134,7 @@ public partial class ConveyorStatus : UserControl
             Width = 16, Height = 16,
             Data = (Geometry)FindResource("IconeCintre"),
             Fill = Brushes.Transparent,
-            Stroke = (Brush)FindResource("BrossePrimaire"),
+            Stroke = (Brush)FindResource("BrosseAccentSurvolTheme"),
             StrokeThickness = 2,
             IsHitTestVisible = false,
             RenderTransformOrigin = new Point(0.5, 0.5)
@@ -152,4 +157,13 @@ public partial class ConveyorStatus : UserControl
             _translation.BeginAnimation(TranslateTransform.XProperty, animation);
         }
     }
+
+    private static string CleTexteStatut(StatutCommande statut) => statut switch
+    {
+        StatutCommande.Recu => "BrosseStatutRecuTexte",
+        StatutCommande.EnTraitement => "BrosseStatutEnTraitementTexte",
+        StatutCommande.Pret => "BrosseStatutPretTexte",
+        StatutCommande.Annule => "BrosseStatutAnnuleTexte",
+        _ => "BrosseStatutRetireTexte"
+    };
 }

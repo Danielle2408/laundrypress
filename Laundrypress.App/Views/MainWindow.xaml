@@ -9,10 +9,11 @@
         MinWidth="1100"
         MinHeight="700"
         WindowStartupLocation="CenterScreen"
-        Background="{StaticResource BrosseFondApp}" Icon="/Laundrypress.App;component/Resources/app.ico">
+        Background="{DynamicResource BrosseFondApp}" Icon="/Laundrypress.App;component/Resources/app.ico">
     <Window.InputBindings>
         <KeyBinding Key="F5" Command="{Binding ActualiserEcranCommand}" />
         <KeyBinding Key="N" Modifiers="Control" Command="{Binding NouveauDepotCommand}" />
+        <KeyBinding Key="D" Modifiers="Control+Shift" Command="{x:Static helpers:ThemeCommand.Basculer}" />
     </Window.InputBindings>
     <Grid>
         <Grid.ColumnDefinitions>
@@ -21,7 +22,7 @@
         </Grid.ColumnDefinitions>
 
         <!-- ==================== MENU LATÉRAL GAUCHE ==================== -->
-        <Grid Grid.Column="0" Background="{StaticResource BrossePrimaire}">
+        <Grid Grid.Column="0" Background="{DynamicResource BrosseMenuFond}">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="*" />
@@ -31,27 +32,13 @@
             <!-- Logo animé en haut -->
             <Grid Grid.Row="0" Margin="20,24,16,20" VerticalAlignment="Center">
                 <Grid.ColumnDefinitions><ColumnDefinition Width="38"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                <Border x:Name="LogoCintre"
-                        Grid.Column="0"
-                        Width="38"
-                        Height="38"
-                        CornerRadius="10"
-                        Background="{StaticResource BrosseMenuActif}"
-                        Margin="0,0,12,0">
-                    <Path Style="{StaticResource StyleIconeTrait}"
-                          Data="{StaticResource IconeCintre}"
-                          Width="22"
-                          Height="22"
-                          Stroke="{StaticResource BrosseTexteSurPrimaire}"
-                          HorizontalAlignment="Center"
-                          VerticalAlignment="Center" />
-                </Border>
+                <controls:LogoLP x:Name="LogoCintre" Grid.Column="0" Taille="38" Margin="0,0,12,0" />
                 <TextBlock Grid.Column="1" Style="{StaticResource StyleCorps}"
                            FontWeight="SemiBold"
                            MaxHeight="40"
                            Margin="12,0,0,0"
                            ToolTip="{Binding NomPressing}"
-                           Foreground="{StaticResource BrosseTexteSurPrimaire}"
+                           Foreground="{DynamicResource BrosseMenuTexte}"
                            VerticalAlignment="Center"
                            TextTrimming="CharacterEllipsis"
                            TextWrapping="Wrap"
@@ -89,23 +76,29 @@
             <StackPanel Grid.Row="2" Margin="0,8,0,16">
                 <Button x:Name="GalerieDemoButton" Style="{StaticResource BoutonMenu}" Content="Outils démo" Click="GalerieDemo_Click" Visibility="Collapsed"/>
                 <Border Height="1"
-                        Background="{StaticResource BrosseMenuSeparateur}"
+                        Background="{DynamicResource BrosseMenuSeparateur}"
                         Margin="16,0,16,12" />
 
                 <StackPanel Margin="20,0,20,8">
                     <TextBlock FontFamily="{StaticResource PolicePrincipale}"
-                               FontSize="14"
+                               FontSize="{DynamicResource TaillePolice14}"
                                FontWeight="SemiBold"
-                               Foreground="{StaticResource BrosseTexteSurPrimaire}"
+                               Foreground="{DynamicResource BrosseMenuTexte}"
                                TextTrimming="CharacterEllipsis"
                                Text="{Binding UtilisateurAffiche, Mode=OneWay}" />
                     <TextBlock FontFamily="{StaticResource PolicePrincipale}"
-                               FontSize="12"
-                               Foreground="{StaticResource BrosseMenuTexte}"
+                               FontSize="{DynamicResource TaillePolice12}"
+                               Foreground="{DynamicResource BrosseMenuTexte}"
                                Opacity="0.85"
                                Text="{Binding RoleAffiche, Mode=OneWay}" />
                 </StackPanel>
 
+                <Button Style="{StaticResource BoutonMenu}" Click="Apparence_Click" AutomationProperties.Name="Ouvrir les options d’apparence">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Path Style="{StaticResource StyleIconeTrait}" Data="{StaticResource IconeApparence}" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Margin="10,0,12,0" />
+                        <TextBlock Text="Apparence" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Button>
                 <Button Style="{StaticResource BoutonMenu}"
                         Command="{Binding ChangerMotDePasseCommand}">
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
@@ -128,7 +121,7 @@
         </Grid>
 
         <!-- ==================== ZONE DE CONTENU À DROITE ==================== -->
-        <Grid Grid.Column="1" Background="{StaticResource BrosseFondApp}">
+        <Grid Grid.Column="1" Background="{DynamicResource BrosseFondApp}">
             <ContentControl x:Name="ZoneContenu" Margin="24" />
 
             <!-- Couche de notifications non bloquantes (toasts) en haut à droite -->

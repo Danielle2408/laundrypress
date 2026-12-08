@@ -60,7 +60,7 @@
                         <controls:ChampTexte x:Name="ChampRecherche" Libelle="Rechercher" Placeholder="Ticket, nom du client ou téléphone"
                                               Texte="{Binding TexteRecherche, UpdateSourceTrigger=PropertyChanged}" />
                         <Path Data="{StaticResource IconeRecherche}" Style="{StaticResource StyleIconeTrait}"
-                              Stroke="{StaticResource BrosseTexteDiscret}" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,20,12,0" IsHitTestVisible="False" />
+                              Stroke="{DynamicResource BrosseTexteDiscret}" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,20,12,0" IsHitTestVisible="False" />
                     </Grid>
                     <CheckBox Grid.Column="1" Content="{Binding TexteEnRetard}" IsChecked="{Binding EnRetardSeulement}"
                               VerticalAlignment="Center" Margin="16,20,0,0" />
@@ -98,7 +98,7 @@
                         <DataGridTemplateColumn.CellTemplate><DataTemplate>
                             <TextBlock Text="{Binding DatePrevue, Converter={StaticResource DateCourteConverter}, Mode=OneWay}">
                                 <TextBlock.Style><Style TargetType="TextBlock" BasedOn="{StaticResource StyleCorps}"><Style.Triggers>
-                                    <DataTrigger Binding="{Binding EstEnRetard}" Value="True"><Setter Property="Foreground" Value="{StaticResource BrosseDanger}" /></DataTrigger>
+                                    <DataTrigger Binding="{Binding EstEnRetard}" Value="True"><Setter Property="Foreground" Value="{DynamicResource BrosseDanger}" /></DataTrigger>
                                 </Style.Triggers></Style></TextBlock.Style>
                             </TextBlock>
                         </DataTemplate></DataGridTemplateColumn.CellTemplate>
@@ -110,9 +110,9 @@
                         <DataGridTemplateColumn.CellTemplate><DataTemplate>
                             <TextBlock Text="{Binding ResteAPayer, Converter={StaticResource MonnaieAfficheConverter}, Mode=OneWay}">
                                 <TextBlock.Style><Style TargetType="TextBlock" BasedOn="{StaticResource StyleCorps}">
-                                    <Setter Property="Foreground" Value="{StaticResource BrosseDanger}" />
+                                    <Setter Property="Foreground" Value="{DynamicResource BrosseDanger}" />
                                     <Style.Triggers>
-                                    <DataTrigger Binding="{Binding ResteAPayer}" Value="0"><Setter Property="Text" Value="Soldé"/><Setter Property="Foreground" Value="{StaticResource BrosseSucces}"/></DataTrigger>
+                                    <DataTrigger Binding="{Binding ResteAPayer}" Value="0"><Setter Property="Text" Value="Soldé"/><Setter Property="Foreground" Value="{DynamicResource BrosseSucces}"/></DataTrigger>
                                 </Style.Triggers></Style></TextBlock.Style>
                             </TextBlock>
                         </DataTemplate></DataGridTemplateColumn.CellTemplate>
@@ -121,7 +121,7 @@
                         <DataGridTemplateColumn.CellTemplate><DataTemplate>
                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                 <controls:ConveyorStatus Statut="{Binding Statut}" Compact="True" Width="98" Height="32" />
-                                <Border Background="{StaticResource BrosseAccentClair}" CornerRadius="10" Padding="7,2" Margin="4,0,0,0" Visibility="{Binding Urgent, Converter={StaticResource BoolVisibilite}}"><TextBlock Style="{StaticResource StyleLegende}" Text="Urgent" Foreground="{StaticResource BrosseTexte}" /></Border>
+                                <Border Background="{DynamicResource BrosseAccentClairTheme}" CornerRadius="10" Padding="7,2" Margin="4,0,0,0" Visibility="{Binding Urgent, Converter={StaticResource BoolVisibilite}}"><TextBlock Style="{StaticResource StyleLegende}" Text="Urgent" Foreground="{DynamicResource BrosseTexte}" /></Border>
                                 <controls:BadgeStatut Statut="{Binding Statut}" EstEnRetard="{Binding EstEnRetard}" AfficherStatut="False" />
                             </StackPanel>
                         </DataTemplate></DataGridTemplateColumn.CellTemplate>
@@ -133,9 +133,9 @@
                                TexteAction="Nouveau dépôt" CommandeAction="{Binding NouveauDepotCommand}" />
             <controls:IndicateurChargement EstActif="{Binding EstChargement}" Message="Chargement des commandes…" />
 
-            <Border x:Name="VoileDetail" Background="{StaticResource BrosseTexte}" Opacity="0.18" Visibility="Collapsed" MouseDown="Voile_MouseDown" Panel.ZIndex="4" />
+            <Border x:Name="VoileDetail" Background="{DynamicResource BrosseTexte}" Opacity="0.18" Visibility="Collapsed" MouseDown="Voile_MouseDown" Panel.ZIndex="4" />
             <Border x:Name="TiroirDetail" Width="440" HorizontalAlignment="Right" Visibility="Collapsed"
-                    Background="{StaticResource BrosseCarte}" BorderBrush="{StaticResource BrosseBordure}" BorderThickness="1,0,0,0"
+                    Background="{DynamicResource BrosseCarte}" BorderBrush="{DynamicResource BrosseBordure}" BorderThickness="1,0,0,0"
                     Panel.ZIndex="5" RenderTransformOrigin="1,0" Style="{StaticResource StyleCarte}" Padding="0">
                 <Border.RenderTransform><TranslateTransform x:Name="TranslationTiroir" X="440" /></Border.RenderTransform>
                 <Grid>
@@ -147,11 +147,11 @@
                                 <Button Grid.Column="1" Style="{StaticResource BoutonIconeRond}" Content="×" Command="{Binding DataContext.FermerDetailCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" />
                             </Grid>
                             <controls:ConveyorStatus Statut="{Binding Commande.Statut}" Margin="0,0,0,8" />
-                            <StackPanel Orientation="Horizontal"><controls:BadgeStatut Statut="{Binding Commande.Statut}" EstEnRetard="{Binding Commande.EstEnRetard}"/><Border Background="{StaticResource BrosseAccentClair}" CornerRadius="10" Padding="8,3" Margin="8,0,0,0" Visibility="{Binding Commande.Urgent, Converter={StaticResource BoolVisibilite}}"><TextBlock Style="{StaticResource StyleLegende}" Text="Urgent"/></Border></StackPanel>
+                            <StackPanel Orientation="Horizontal"><controls:BadgeStatut Statut="{Binding Commande.Statut}" EstEnRetard="{Binding Commande.EstEnRetard}"/><Border Background="{DynamicResource BrosseAccentClairTheme}" CornerRadius="10" Padding="8,3" Margin="8,0,0,0" Visibility="{Binding Commande.Urgent, Converter={StaticResource BoolVisibilite}}"><TextBlock Style="{StaticResource StyleLegende}" Text="Urgent"/></Border></StackPanel>
                             <TextBlock Style="{StaticResource StyleCorps}" FontWeight="SemiBold" Margin="0,18,0,0" Text="{Binding Commande.ClientNom, Mode=OneWay}" />
                             <TextBlock Style="{StaticResource StyleLegende}" Text="{Binding Commande.ClientTelephone, Converter={StaticResource TelephoneAfficheConverter}, Mode=OneWay}" />
                             <TextBlock Style="{StaticResource StyleLegende}" Margin="0,16,0,0" Text="{Binding Commande.DateDepot, Converter={StaticResource DateCompleteConverter}, StringFormat=Déposée le {0}, Mode=OneWay}" />
-                            <TextBlock Text="{Binding Commande.DatePrevue, Converter={StaticResource DateCourteConverter}, StringFormat=Prévue le {0}, Mode=OneWay}"><TextBlock.Style><Style TargetType="TextBlock" BasedOn="{StaticResource StyleLegende}"><Style.Triggers><DataTrigger Binding="{Binding Commande.EstEnRetard}" Value="True"><Setter Property="Foreground" Value="{StaticResource BrosseDanger}"/></DataTrigger></Style.Triggers></Style></TextBlock.Style></TextBlock>
+                            <TextBlock Text="{Binding Commande.DatePrevue, Converter={StaticResource DateCourteConverter}, StringFormat=Prévue le {0}, Mode=OneWay}"><TextBlock.Style><Style TargetType="TextBlock" BasedOn="{StaticResource StyleLegende}"><Style.Triggers><DataTrigger Binding="{Binding Commande.EstEnRetard}" Value="True"><Setter Property="Foreground" Value="{DynamicResource BrosseDanger}"/></DataTrigger></Style.Triggers></Style></TextBlock.Style></TextBlock>
                             <TextBlock Style="{StaticResource StyleLegende}" Text="{Binding Commande.DateRetrait, Converter={StaticResource DateCompleteConverter}, StringFormat=Retirée le {0}, Mode=OneWay}" Visibility="{Binding Commande.DateRetrait, Converter={StaticResource ValeurPresenteVisibiliteConverter}}" />
                             <ItemsControl ItemsSource="{Binding Lignes}" Margin="0,18,0,0">
                                 <ItemsControl.ItemTemplate><DataTemplate>
@@ -165,7 +165,7 @@
                             </ItemsControl>
                             <TextBlock Style="{StaticResource StyleCorps}" FontWeight="SemiBold" Margin="0,12,0,0" Text="{Binding Commande.MontantTotal, Converter={StaticResource MonnaieAfficheConverter}, StringFormat=Total : {0}, Mode=OneWay}" />
                             <TextBlock Style="{StaticResource StyleLegende}" Text="{Binding Commande.MontantPaye, Converter={StaticResource MonnaieAfficheConverter}, StringFormat=Déjà payé : {0}, Mode=OneWay}" />
-                            <TextBlock Text="{Binding Commande.ResteAPayer, Converter={StaticResource MonnaieAfficheConverter}, StringFormat=Reste à payer : {0}, Mode=OneWay}"><TextBlock.Style><Style TargetType="TextBlock" BasedOn="{StaticResource StyleTitre}"><Setter Property="Foreground" Value="{StaticResource BrosseDanger}"/><Style.Triggers><DataTrigger Binding="{Binding Commande.ResteAPayer}" Value="0"><Setter Property="Foreground" Value="{StaticResource BrosseSucces}"/></DataTrigger></Style.Triggers></Style></TextBlock.Style></TextBlock>
+                            <TextBlock Text="{Binding Commande.ResteAPayer, Converter={StaticResource MonnaieAfficheConverter}, StringFormat=Reste à payer : {0}, Mode=OneWay}"><TextBlock.Style><Style TargetType="TextBlock" BasedOn="{StaticResource StyleTitre}"><Setter Property="Foreground" Value="{DynamicResource BrosseDanger}"/><Style.Triggers><DataTrigger Binding="{Binding Commande.ResteAPayer}" Value="0"><Setter Property="Foreground" Value="{DynamicResource BrosseSucces}"/></DataTrigger></Style.Triggers></Style></TextBlock.Style></TextBlock>
                             <TextBlock Style="{StaticResource StyleLegende}" Text="{Binding Commande.RemisePourcent, StringFormat=Remise de {0} %, Mode=OneWay}" Visibility="{Binding Commande.RemisePourcent, Converter={StaticResource PositifVisibiliteConverter}}" />
                             <TextBlock Style="{StaticResource StyleLegende}" Text="{Binding Remarque, Mode=OneWay}" TextWrapping="Wrap" Margin="0,12,0,0" />
                             <TextBlock Style="{StaticResource StyleCorps}" FontWeight="SemiBold" Margin="0,20,0,8" Text="Historique" />
@@ -174,7 +174,7 @@
                             </DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
                         </StackPanel>
                     </ScrollViewer>
-                    <StackPanel Grid.Row="1" Background="{StaticResource BrosseCarte}" Margin="16">
+                    <StackPanel Grid.Row="1" Background="{DynamicResource BrosseCarte}" Margin="16">
                         <Button Style="{StaticResource BoutonSecondaire}" Content="Déclarer un incident" Command="{Binding DeclarerIncidentCommand}" Margin="0,0,0,8" Visibility="{Binding PeutDeclarerIncident, Converter={StaticResource BoolVisibilite}}" />
                         <Button Style="{StaticResource BoutonPrimaire}" Content="{Binding StatutAction, Converter={StaticResource ActionAvancerConverter}}" Command="{Binding AvancerCommand}" Margin="0,0,0,8" Visibility="{Binding Actions.PeutAvancer, Converter={StaticResource BoolVisibilite}}" IsEnabled="{Binding ActionEnCours, Converter={StaticResource InverseBoolConverter}}" />
                         <Button Style="{StaticResource BoutonPrimaire}" Content="Aller au retrait" Command="{Binding RetraitCommand}" Margin="0,0,0,8" Visibility="{Binding Actions.PeutAllerAuRetrait, Converter={StaticResource BoolVisibilite}}" IsEnabled="{Binding ActionEnCours, Converter={StaticResource InverseBoolConverter}}" />

@@ -126,6 +126,15 @@ public partial class FolderCard : UserControl
 
         _estOuvert = ouvrir;
 
+        if (Laundrypress.App.Helpers.Animations.Reduites)
+        {
+            EchelleResume.BeginAnimation(ScaleTransform.ScaleYProperty, null);
+            EchelleResume.ScaleY = ouvrir ? 1d : 0d;
+            ZoneResume.BeginAnimation(OpacityProperty, null);
+            ZoneResume.Opacity = ouvrir ? 1d : 0d;
+            return;
+        }
+
         var cible = ouvrir ? 1.0 : 0.0;
         var duree = TimeSpan.FromMilliseconds(DureeAnimationMs);
         var ease = new CubicEase { EasingMode = EasingMode.EaseOut };

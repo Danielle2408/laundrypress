@@ -7,7 +7,7 @@
         <!-- Libellé au-dessus du champ -->
         <TextBlock x:Name="TexteLibelle"
                    Style="{StaticResource StyleLegende}"
-                   Foreground="{StaticResource BrosseTexte}"
+                   Foreground="{DynamicResource BrosseTexte}"
                    FontWeight="SemiBold"
                    Margin="0,0,0,6"
                    Text="{Binding Libelle, ElementName=Racine}" />
@@ -24,7 +24,7 @@
             <!-- Texte indicatif masqué dès que l'utilisateur saisit une valeur -->
             <TextBlock x:Name="TextePlaceholder"
                        Style="{StaticResource StyleCorps}"
-                       Foreground="{StaticResource BrosseTexteDiscret}"
+                       Foreground="{DynamicResource BrosseTexteDiscret}"
                        Margin="13,0"
                        VerticalAlignment="Center"
                        IsHitTestVisible="False"
@@ -36,7 +36,7 @@
         <!-- Message d'erreur rouge affiché sous le champ (jamais de dialogue) -->
         <TextBlock x:Name="TexteErreur"
                    Style="{StaticResource StyleLegende}"
-                   Foreground="{StaticResource BrosseDanger}"
+                   Foreground="{DynamicResource BrosseTexteDangerAccessible}"
                    Margin="0,4,0,0"
                    Text="{Binding MessageErreur, ElementName=Racine}" />
     </StackPanel>

@@ -46,6 +46,12 @@ public partial class ClientsView : UserControl
     private void AnimerBarreFidelite(bool reinitialiserAZero)
     {
         var cible = _viewModel.PourcentageProgressionFidelite;
+        if (Animations.Reduites)
+        {
+            BarreFidelite.BeginAnimation(RangeBase.ValueProperty, null);
+            BarreFidelite.Value = cible;
+            return;
+        }
         var depart = reinitialiserAZero ? 0d : BarreFidelite.Value;
 
         if (reinitialiserAZero)

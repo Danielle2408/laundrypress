@@ -32,6 +32,8 @@ public partial class CompteurAnime : UserControl
         Foreground = Application.Current?.TryFindResource("BrosseTexte") as Brush ?? Brushes.Black;
         _minuteur = new DispatcherTimer(DispatcherPriority.Render, Dispatcher) { Interval = TimeSpan.FromMilliseconds(16) };
         _minuteur.Tick += Minuteur_Tick;
+        Loaded += (_, _) => { App.Theme.ThemeChange += Theme_Changee; ActualiserCouleur(); };
+        Unloaded += (_, _) => App.Theme.ThemeChange -= Theme_Changee;
     }
 
     public decimal Valeur { get => (decimal)GetValue(ValeurProperty); set => SetValue(ValeurProperty, value); }
@@ -68,6 +70,7 @@ public partial class CompteurAnime : UserControl
 
     private void DemarrerAnimation(decimal cible)
     {
+        if (Animations.Reduites) { _minuteur.Stop(); _chronometre.Stop(); _valeurAffichee = cible; Afficher(); return; }
         if (!IsLoaded) { _valeurAffichee = cible; Afficher(); return; }
         _minuteur.Stop();
         _debut = _valeurAffichee;
@@ -75,6 +78,9 @@ public partial class CompteurAnime : UserControl
         _chronometre.Restart();
         _minuteur.Start();
     }
+
+    private void Theme_Changee(object? sender, Laundrypress.App.Services.ThemeChangeEventArgs e) => Dispatcher.BeginInvoke(ActualiserCouleur);
+    private void ActualiserCouleur() => Foreground = Application.Current?.TryFindResource("BrosseTexte") as Brush ?? Brushes.Black;
 
     private void Minuteur_Tick(object? sender, EventArgs e)
     {

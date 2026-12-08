@@ -1,6 +1,6 @@
-using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
+using System.Windows;
 
 namespace Laundrypress.App.Helpers;
 
@@ -10,6 +10,12 @@ namespace Laundrypress.App.Helpers;
 /// </summary>
 public static class Animations
 {
+    public static bool Reduites { get; private set; } = !SystemParameters.ClientAreaAnimation;
+
+    public static void Initialiser(bool reduites)
+    {
+        Reduites = reduites || !SystemParameters.ClientAreaAnimation;
+    }
     /// <summary>
     /// Fait apparaître un élément en fondu progressif.
     /// </summary>
@@ -17,7 +23,9 @@ public static class Animations
     {
         ArgumentNullException.ThrowIfNull(element);
 
-        var duree = TimeSpan.FromMilliseconds(Math.Clamp(dureeMs, 200, 600));
+        if (Reduites) { element.BeginAnimation(UIElement.OpacityProperty, null); element.Opacity = 1; return; }
+
+        var duree = TimeSpan.FromMilliseconds(Math.Clamp(dureeMs, 100, 600));
         element.Opacity = 0;
 
         var anim = new DoubleAnimation(0, 1, duree)
@@ -43,7 +51,13 @@ public static class Animations
     {
         ArgumentNullException.ThrowIfNull(element);
 
-        var duree = TimeSpan.FromMilliseconds(Math.Clamp(dureeMs, 200, 600));
+        if (Reduites)
+        {
+            if (element.RenderTransform is TranslateTransform translation) translation.X = 0;
+            return;
+        }
+
+        var duree = TimeSpan.FromMilliseconds(Math.Clamp(dureeMs, 100, 600));
         var transform = ObtenirOuCreerTranslateTransform(element);
         transform.X = decalage;
 
@@ -67,6 +81,8 @@ public static class Animations
     public static void Pulse(UIElement element)
     {
         ArgumentNullException.ThrowIfNull(element);
+
+        if (Reduites) return;
 
         element.RenderTransformOrigin = new Point(0.5, 0.5);
         var scale = ObtenirOuCreerScaleTransform(element);

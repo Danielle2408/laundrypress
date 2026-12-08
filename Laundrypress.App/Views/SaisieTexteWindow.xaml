@@ -9,10 +9,13 @@
         <Border x:Name="Carte" Style="{StaticResource StyleCarte}" MinWidth="420" MaxWidth="520"
                 Padding="24" MouseLeftButtonDown="Carte_MouseLeftButtonDown">
             <StackPanel>
-                <TextBlock x:Name="Titre" Style="{StaticResource StyleTitre}" FontSize="18" Margin="0,0,0,16" />
+                <Grid Margin="0,0,0,16"><Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                    <controls:LogoLP Taille="40" Margin="0,0,12,0" />
+                    <TextBlock x:Name="Titre" Grid.Column="1" Style="{StaticResource StyleTitre}" FontSize="{DynamicResource TaillePolice18}" VerticalAlignment="Center" />
+                </Grid>
                 <TextBlock x:Name="Question" Style="{StaticResource StyleCorps}" Margin="0,0,0,12" TextWrapping="Wrap" />
                 <controls:ChampTexte x:Name="Champ" />
-                <TextBlock x:Name="Erreur" Style="{StaticResource StyleLegende}" Foreground="{StaticResource BrosseDanger}"
+                <TextBlock x:Name="Erreur" Style="{StaticResource StyleLegende}" Foreground="{DynamicResource BrosseTexteDangerAccessible}"
                            Text="Ce champ est obligatoire." Visibility="Collapsed" Margin="0,6,0,0" />
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
                     <Button Style="{StaticResource BoutonSecondaire}" Content="Annuler" IsCancel="True" Click="Annuler_Click" Margin="0,0,8,0" />

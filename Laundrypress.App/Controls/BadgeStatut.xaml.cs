@@ -32,10 +32,14 @@ public partial class BadgeStatut : UserControl
     public BadgeStatut()
     {
         InitializeComponent();
-        Loaded += (_, _) => MettreAJourAnimationRetard();
-        Unloaded += (_, _) => ArreterAnimationRetard();
+        Loaded += Controle_Charge;
+        Unloaded += Controle_Decharge;
         MettreAJourVisuel();
     }
+
+    private void Controle_Charge(object sender, RoutedEventArgs e) { App.Theme.ThemeChange += Theme_Changee; MettreAJourVisuel(); }
+    private void Controle_Decharge(object sender, RoutedEventArgs e) { App.Theme.ThemeChange -= Theme_Changee; ArreterAnimationRetard(); }
+    private void Theme_Changee(object? sender, Laundrypress.App.Services.ThemeChangeEventArgs e) => Dispatcher.BeginInvoke(MettreAJourVisuel);
 
     public StatutCommande Statut
     {
@@ -75,11 +79,10 @@ public partial class BadgeStatut : UserControl
             StatutCommande.Annule => "BrosseStatutAnnuleFond",
             _ => "BrosseStatutRetireFond"
         };
-        var couleur = (Color)ColorConverter.ConvertFromString(CouleursStatut.PourStatut(Statut));
         PastilleStatut.Background = (Brush)FindResource(cleFond);
         PastilleStatut.BorderBrush = (Brush)FindResource(cleTexte);
         TexteStatut.Foreground = (Brush)FindResource(cleTexte);
-        PointCouleur.Fill = new SolidColorBrush(couleur);
+        PointCouleur.SetResourceReference(System.Windows.Shapes.Shape.FillProperty, cleTexte);
         TexteStatut.Text = Statut.Libelle();
 
         PastilleRetard.Visibility = EstEnRetard ? Visibility.Visible : Visibility.Collapsed;

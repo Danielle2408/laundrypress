@@ -2,6 +2,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
+using Laundrypress.App.Helpers;
 
 namespace Laundrypress.App.Controls;
 
@@ -16,13 +17,14 @@ public partial class HangerBar : UserControl
     public HangerBar()
     {
         InitializeComponent();
-        Loaded += (_, _) => DemarrerAnimation();
-        Unloaded += (_, _) => ArreterAnimation();
+        Loaded += (_, _) => { App.Theme.ThemeChange += Theme_Changee; DemarrerAnimation(); };
+        Unloaded += (_, _) => { App.Theme.ThemeChange -= Theme_Changee; ArreterAnimation(); };
     }
 
     private void DemarrerAnimation()
     {
         ArreterAnimation();
+        if (Animations.Reduites) return;
 
         var cintres = new (UIElement Element, double Amplitude, int DureeMs, int DecalageMs)[]
         {
@@ -57,6 +59,11 @@ public partial class HangerBar : UserControl
 
         _storyboard = storyboard;
         _storyboard.Begin(this, true);
+    }
+
+    private void Theme_Changee(object? sender, Laundrypress.App.Services.ThemeChangeEventArgs e)
+    {
+        if (Animations.Reduites) ArreterAnimation(); else DemarrerAnimation();
     }
 
     private void ArreterAnimation()

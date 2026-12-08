@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Color x:Key="CouleurPrimaire">#15803D</Color>
+  <Color x:Key="CouleurPrimaireSurvol">#166534</Color>
+  <Color x:Key="CouleurPrimaireFonce">#14532D</Color>
+  <Color x:Key="CouleurPrimaireClair">#DCFCE7</Color>
+  <Color x:Key="CouleurPrimaireAnneau">#166534</Color>
+  <Color x:Key="CouleurAccent">#15803D</Color>
+  <Color x:Key="CouleurAccentSurvol">#166534</Color>
+  <Color x:Key="CouleurAccentClair">#DCFCE7</Color>
+  <Color x:Key="CouleurTexteSurPrimaire">#FFFFFF</Color>
+  <Color x:Key="CouleurTexteAccentAccessible">#FFFFFF</Color>
+  <Color x:Key="CouleurFondAccentAccessible">#DCFCE7</Color>
+  <Color x:Key="CouleurFocus">#166534</Color>
+  <Color x:Key="CouleurPrimaireDesactive">#DCFCE7</Color>
+  <Color x:Key="CouleurAccentSurvolSombre">#86EFAC</Color>
+  <Color x:Key="CouleurAccentFondSombre">#183722</Color>
+  <Color x:Key="CouleurFocusSombre">#86EFAC</Color>
+  <SolidColorBrush x:Key="BrossePrimaire" Color="{DynamicResource CouleurPrimaire}" />
+  <SolidColorBrush x:Key="BrossePrimaireSurvol" Color="{DynamicResource CouleurPrimaireSurvol}" />
+  <SolidColorBrush x:Key="BrossePrimaireFonce" Color="{DynamicResource CouleurPrimaireFonce}" />
+  <SolidColorBrush x:Key="BrossePrimaireClair" Color="{DynamicResource CouleurPrimaireClair}" />
+  <SolidColorBrush x:Key="BrossePrimaireAnneau" Color="{DynamicResource CouleurPrimaireAnneau}" />
+  <SolidColorBrush x:Key="BrosseAccent" Color="{DynamicResource CouleurAccent}" />
+  <SolidColorBrush x:Key="BrosseAccentSurvol" Color="{DynamicResource CouleurAccentSurvol}" />
+  <SolidColorBrush x:Key="BrosseAccentClair" Color="{DynamicResource CouleurAccentClair}" />
+  <SolidColorBrush x:Key="BrosseTexteSurPrimaire" Color="{DynamicResource CouleurTexteSurPrimaire}" />
+  <SolidColorBrush x:Key="BrosseTexteAccentAccessible" Color="{DynamicResource CouleurTexteAccentAccessible}" />
+  <SolidColorBrush x:Key="BrosseFondAccentAccessible" Color="{DynamicResource CouleurFondAccentAccessible}" />
+  <SolidColorBrush x:Key="BrosseFocus" Color="{DynamicResource CouleurFocus}" />
+  <SolidColorBrush x:Key="BrossePrimaireDesactive" Color="{DynamicResource CouleurPrimaireDesactive}" />
+  <SolidColorBrush x:Key="BrosseAccentSurvolSombre" Color="{DynamicResource CouleurAccentSurvolSombre}" />
+  <SolidColorBrush x:Key="BrosseAccentFondSombre" Color="{DynamicResource CouleurAccentFondSombre}" />
+  <SolidColorBrush x:Key="BrosseFocusSombre" Color="{DynamicResource CouleurFocusSombre}" />
+</ResourceDictionary>

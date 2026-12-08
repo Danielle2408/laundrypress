@@ -65,6 +65,15 @@ public partial class CommandesView : UserControl
     private void MettreAJourTiroir()
     {
         var ouvert = _viewModel.AfficherDetail;
+        if (Animations.Reduites)
+        {
+            TranslationTiroir.BeginAnimation(System.Windows.Media.TranslateTransform.XProperty, null);
+            TranslationTiroir.X = ouvert ? 0 : 440;
+            TiroirDetail.Visibility = ouvert ? Visibility.Visible : Visibility.Collapsed;
+            VoileDetail.Visibility = ouvert ? Visibility.Visible : Visibility.Collapsed;
+            _tiroirOuvert = ouvert;
+            return;
+        }
         if (ouvert == _tiroirOuvert)
         {
             if (ouvert) { AnimationOuverture(isPremiere: false); }

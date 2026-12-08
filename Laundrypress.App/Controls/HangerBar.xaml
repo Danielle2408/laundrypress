@@ -10,7 +10,7 @@
                     Width="396"
                     Height="3"
                     CornerRadius="1.5"
-                    Background="{StaticResource BrossePrimaire}" />
+                    Background="{DynamicResource BrosseTexteSecondaire}" />
 
             <!-- Cintre 1 : chemise -->
             <Canvas x:Name="Cintre1" Canvas.Left="24" Canvas.Top="11" Width="54" Height="78" RenderTransformOrigin="0.5,0">
@@ -18,9 +18,9 @@
                     <RotateTransform Angle="0" />
                 </Canvas.RenderTransform>
                 <Path Data="M27,0 C27,-2 29,-3 30,-1 C31,1 28,4 27,6 L11,16 C9,17 10,20 13,20 H41 C44,20 45,17 43,16 L27,6"
-                      Stroke="{StaticResource BrossePrimaire}" StrokeThickness="2" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                      Stroke="{DynamicResource BrosseTexteSecondaire}" StrokeThickness="2" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
                 <Path Data="M15,20 L9,26 L13,34 L17,31 V58 H37 V31 L41,34 L45,26 L39,20 Z"
-                      Fill="{StaticResource BrossePrimaireClair}" Stroke="{StaticResource BrossePrimaire}" StrokeThickness="1.8" StrokeLineJoin="Round" />
+                      Fill="{DynamicResource BrosseAccentClairTheme}" Stroke="{DynamicResource BrosseTexteSecondaire}" StrokeThickness="1.8" StrokeLineJoin="Round" />
             </Canvas>
 
             <!-- Cintre 2 : robe -->
@@ -29,9 +29,9 @@
                     <RotateTransform Angle="0" />
                 </Canvas.RenderTransform>
                 <Path Data="M27,0 C27,-2 29,-3 30,-1 C31,1 28,4 27,6 L11,16 C9,17 10,20 13,20 H41 C44,20 45,17 43,16 L27,6"
-                      Stroke="{StaticResource BrossePrimaire}" StrokeThickness="2" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                      Stroke="{DynamicResource BrosseTexteSecondaire}" StrokeThickness="2" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
                 <Path Data="M20,20 L18,34 L10,64 H44 L36,34 L34,20 Z"
-                      Fill="{StaticResource BrosseAccentVetementTransparente}" Stroke="{StaticResource BrosseAccent}" StrokeThickness="1.8" StrokeLineJoin="Round" />
+                      Fill="{DynamicResource BrosseAccentVetementTransparente}" Stroke="{DynamicResource BrosseAccentSurvolTheme}" StrokeThickness="1.8" StrokeLineJoin="Round" />
             </Canvas>
 
             <!-- Cintre 3 : veste / costume -->
@@ -40,9 +40,9 @@
                     <RotateTransform Angle="0" />
                 </Canvas.RenderTransform>
                 <Path Data="M27,0 C27,-2 29,-3 30,-1 C31,1 28,4 27,6 L11,16 C9,17 10,20 13,20 H41 C44,20 45,17 43,16 L27,6"
-                      Stroke="{StaticResource BrossePrimaire}" StrokeThickness="2" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                      Stroke="{DynamicResource BrosseTexteSecondaire}" StrokeThickness="2" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
                 <Path Data="M16,20 L10,28 L12,58 H25 V38 L27,26 L29,38 V58 H42 L44,28 L38,20 Z"
-                      Fill="{StaticResource BrossePrimaireClair}" Stroke="{StaticResource BrossePrimaire}" StrokeThickness="1.8" StrokeLineJoin="Round" />
+                      Fill="{DynamicResource BrosseAccentClairTheme}" Stroke="{DynamicResource BrosseTexteSecondaire}" StrokeThickness="1.8" StrokeLineJoin="Round" />
             </Canvas>
 
             <!-- Cintre 4 : pantalon -->
@@ -51,9 +51,9 @@
                     <RotateTransform Angle="0" />
                 </Canvas.RenderTransform>
                 <Path Data="M27,0 C27,-2 29,-3 30,-1 C31,1 28,4 27,6 L13,18 H41 L27,6"
-                      Stroke="{StaticResource BrossePrimaire}" StrokeThickness="2" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                      Stroke="{DynamicResource BrosseTexteSecondaire}" StrokeThickness="2" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
                 <Path Data="M16,18 H38 L40,62 H30 L27,36 L24,62 H14 Z"
-                      Fill="{StaticResource BrossePantalonTransparente}" Stroke="{StaticResource BrosseTexteSecondaire}" StrokeThickness="1.8" StrokeLineJoin="Round" />
+                      Fill="{DynamicResource BrossePantalonTransparente}" Stroke="{DynamicResource BrosseTexteSecondaire}" StrokeThickness="1.8" StrokeLineJoin="Round" />
             </Canvas>
 
             <!-- Cintre 5 : chemise -->
@@ -62,9 +62,9 @@
                     <RotateTransform Angle="0" />
                 </Canvas.RenderTransform>
                 <Path Data="M27,0 C27,-2 29,-3 30,-1 C31,1 28,4 27,6 L11,16 C9,17 10,20 13,20 H41 C44,20 45,17 43,16 L27,6"
-                      Stroke="{StaticResource BrossePrimaire}" StrokeThickness="2" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                      Stroke="{DynamicResource BrosseTexteSecondaire}" StrokeThickness="2" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
                 <Path Data="M15,20 L9,26 L13,34 L17,31 V56 H37 V31 L41,34 L45,26 L39,20 Z"
-                      Fill="{StaticResource BrosseAccentVetementTransparente}" Stroke="{StaticResource BrosseAccent}" StrokeThickness="1.8" StrokeLineJoin="Round" />
+                      Fill="{DynamicResource BrosseAccentVetementTransparente}" Stroke="{DynamicResource BrosseAccentSurvolTheme}" StrokeThickness="1.8" StrokeLineJoin="Round" />
             </Canvas>
 
             <!-- Cintre 6 : jupe / tablier -->
@@ -73,9 +73,9 @@
                     <RotateTransform Angle="0" />
                 </Canvas.RenderTransform>
                 <Path Data="M27,0 C27,-2 29,-3 30,-1 C31,1 28,4 27,6 L13,18 H41 L27,6"
-                      Stroke="{StaticResource BrossePrimaire}" StrokeThickness="2" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                      Stroke="{DynamicResource BrosseTexteSecondaire}" StrokeThickness="2" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
                 <Path Data="M17,18 H37 L42,54 H12 Z"
-                      Fill="{StaticResource BrossePrimaireClair}" Stroke="{StaticResource BrossePrimaire}" StrokeThickness="1.8" StrokeLineJoin="Round" />
+                      Fill="{DynamicResource BrosseAccentClairTheme}" Stroke="{DynamicResource BrosseTexteSecondaire}" StrokeThickness="1.8" StrokeLineJoin="Round" />
             </Canvas>
         </Canvas>
     </Viewbox>

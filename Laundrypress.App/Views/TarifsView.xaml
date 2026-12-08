@@ -4,6 +4,9 @@
              xmlns:controls="clr-namespace:Laundrypress.App.Controls"
              xmlns:helpers="clr-namespace:Laundrypress.App.Helpers">
     <UserControl.Resources>
+        <Style x:Key="StyleCelluleVetement" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource BrosseTexte}" />
+        </Style>
         <BooleanToVisibilityConverter x:Key="BoolVersVisibilite" />
 
         <!-- Style de liste moderne sans surlignage bleu système -->
@@ -32,8 +35,8 @@
                 <Setter.Value>
                     <ControlTemplate TargetType="ListBoxItem">
                         <Border x:Name="Fond"
-                                Background="{StaticResource BrosseCarte}"
-                                BorderBrush="{StaticResource BrosseBordure}"
+                                Background="{DynamicResource BrosseCarte}"
+                                BorderBrush="{DynamicResource BrosseBordure}"
                                 BorderThickness="1"
                                 CornerRadius="8"
                                 Padding="14,12"
@@ -42,12 +45,12 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Fond" Property="Background" Value="{StaticResource BrosseFondSurvol}" />
-                                <Setter TargetName="Fond" Property="BorderBrush" Value="{StaticResource BrosseBordureSurvol}" />
+                                <Setter TargetName="Fond" Property="Background" Value="{DynamicResource BrosseFondSurvol}" />
+                                <Setter TargetName="Fond" Property="BorderBrush" Value="{DynamicResource BrosseBordureSurvol}" />
                             </Trigger>
                             <Trigger Property="IsSelected" Value="True">
-                                <Setter TargetName="Fond" Property="Background" Value="{StaticResource BrossePrimaireClair}" />
-                                <Setter TargetName="Fond" Property="BorderBrush" Value="{StaticResource BrossePrimaire}" />
+                                <Setter TargetName="Fond" Property="Background" Value="{DynamicResource BrosseAccentClairTheme}" />
+                                <Setter TargetName="Fond" Property="BorderBrush" Value="{DynamicResource BrosseAccentSurvolTheme}" />
                                 <Setter TargetName="Fond" Property="BorderThickness" Value="1.5" />
                             </Trigger>
                         </ControlTemplate.Triggers>
@@ -69,14 +72,14 @@
                         <Setter Property="ToolTip" Value="{x:Null}" />
                         <Style.Triggers>
                             <DataTrigger Binding="{Binding ServiceActif}" Value="False">
-                                <Setter Property="Background" Value="{StaticResource BrosseFondDesactive}" />
+                                <Setter Property="Background" Value="{DynamicResource BrosseFondDesactive}" />
                             </DataTrigger>
                             <DataTrigger Binding="{Binding EstModifiee}" Value="True">
-                                <Setter Property="Background" Value="{StaticResource BrosseAccentClair}" />
+                                <Setter Property="Background" Value="{DynamicResource BrosseAccentClairTheme}" />
                             </DataTrigger>
                             <DataTrigger Binding="{Binding AUneErreur}" Value="True">
-                                <Setter Property="Background" Value="{StaticResource BrosseDangerClair}" />
-                                <Setter Property="BorderBrush" Value="{StaticResource BrosseDanger}" />
+                                <Setter Property="Background" Value="{DynamicResource BrosseDangerClair}" />
+                                <Setter Property="BorderBrush" Value="{DynamicResource BrosseDanger}" />
                                 <Setter Property="BorderThickness" Value="1.5" />
                                 <Setter Property="ToolTip" Value="{Binding MessageErreur}" />
                             </DataTrigger>
@@ -89,16 +92,16 @@
                            Text="{Binding TexteAffiche, Mode=OneWay}">
                     <TextBlock.Style>
                         <Style TargetType="TextBlock" BasedOn="{StaticResource StyleCorps}">
-                            <Setter Property="Foreground" Value="{StaticResource BrosseTexte}" />
+                            <Setter Property="Foreground" Value="{DynamicResource BrosseTexte}" />
                             <Style.Triggers>
                                 <DataTrigger Binding="{Binding ServiceActif}" Value="False">
-                                    <Setter Property="Foreground" Value="{StaticResource BrosseTexteDiscret}" />
+                                    <Setter Property="Foreground" Value="{DynamicResource BrosseTexteDiscret}" />
                                 </DataTrigger>
                                 <DataTrigger Binding="{Binding EstVide}" Value="True">
-                                    <Setter Property="Foreground" Value="{StaticResource BrosseTexteDiscret}" />
+                                    <Setter Property="Foreground" Value="{DynamicResource BrosseTexteDiscret}" />
                                 </DataTrigger>
                                 <DataTrigger Binding="{Binding AUneErreur}" Value="True">
-                                    <Setter Property="Foreground" Value="{StaticResource BrosseDanger}" />
+                                    <Setter Property="Foreground" Value="{DynamicResource BrosseDanger}" />
                                     <Setter Property="FontWeight" Value="SemiBold" />
                                 </DataTrigger>
                             </Style.Triggers>
@@ -151,12 +154,12 @@
             <!-- Bandeau base injoignable avec bouton Réessayer -->
             <Border Style="{StaticResource StyleCarte}"
                     VerticalAlignment="Top"
-                    BorderBrush="{StaticResource BrosseDanger}"
-                    Background="{StaticResource BrosseDangerClair}"
+                    BorderBrush="{DynamicResource BrosseDanger}"
+                    Background="{DynamicResource BrosseDangerClair}"
                     Visibility="{Binding AErreurChargement, Converter={StaticResource BoolVersVisibilite}}">
                 <StackPanel HorizontalAlignment="Center" Margin="0,8">
                     <TextBlock Style="{StaticResource StyleCorps}"
-                               Foreground="{StaticResource BrosseDanger}"
+                               Foreground="{DynamicResource BrosseTexteDangerAccessible}"
                                FontWeight="SemiBold"
                                HorizontalAlignment="Center"
                                Margin="0,0,0,12"
@@ -237,12 +240,12 @@
                                                         VerticalAlignment="Center">
                                                     <Border.Style>
                                                         <Style TargetType="Border">
-                                                            <Setter Property="Background" Value="{StaticResource BrosseFondDesactive}" />
-                                                            <Setter Property="BorderBrush" Value="{StaticResource BrosseBordure}" />
+                                                            <Setter Property="Background" Value="{DynamicResource BrosseFondDesactive}" />
+                                                            <Setter Property="BorderBrush" Value="{DynamicResource BrosseBordure}" />
                                                             <Style.Triggers>
                                                                 <DataTrigger Binding="{Binding Actif}" Value="True">
-                                                                    <Setter Property="Background" Value="{StaticResource BrosseSuccesClair}" />
-                                                                    <Setter Property="BorderBrush" Value="{StaticResource BrosseSucces}" />
+                                                                    <Setter Property="Background" Value="{DynamicResource BrosseSuccesClair}" />
+                                                                    <Setter Property="BorderBrush" Value="{DynamicResource BrosseSucces}" />
                                                                 </DataTrigger>
                                                             </Style.Triggers>
                                                         </Style>
@@ -252,10 +255,10 @@
                                                         <Ellipse Width="7" Height="7" Margin="0,0,6,0" VerticalAlignment="Center">
                                                             <Ellipse.Style>
                                                                 <Style TargetType="Ellipse">
-                                                                    <Setter Property="Fill" Value="{StaticResource BrosseTexteDiscret}" />
+                                                                    <Setter Property="Fill" Value="{DynamicResource BrosseTexteDiscret}" />
                                                                     <Style.Triggers>
                                                                         <DataTrigger Binding="{Binding Actif}" Value="True">
-                                                                            <Setter Property="Fill" Value="{StaticResource BrosseSucces}" />
+                                                                            <Setter Property="Fill" Value="{DynamicResource BrosseSucces}" />
                                                                         </DataTrigger>
                                                                     </Style.Triggers>
                                                                 </Style>
@@ -265,10 +268,10 @@
                                                                    Text="{Binding LibelleStatut, Mode=OneWay}">
                                                             <TextBlock.Style>
                                                                 <Style TargetType="TextBlock" BasedOn="{StaticResource StyleLegende}">
-                                                                    <Setter Property="Foreground" Value="{StaticResource BrosseTexteSecondaire}" />
+                                                                    <Setter Property="Foreground" Value="{DynamicResource BrosseTexteSecondaire}" />
                                                                     <Style.Triggers>
                                                                         <DataTrigger Binding="{Binding Actif}" Value="True">
-                                                                            <Setter Property="Foreground" Value="{StaticResource BrosseSucces}" />
+                                                                            <Setter Property="Foreground" Value="{DynamicResource BrosseSucces}" />
                                                                         </DataTrigger>
                                                                     </Style.Triggers>
                                                                 </Style>
@@ -318,15 +321,15 @@
                                           Margin="0,0,0,16" />
 
                                 <!-- Bandeau d'erreur du formulaire (ex. dernier service actif) -->
-                                <Border Background="{StaticResource BrosseDangerClair}"
-                                        BorderBrush="{StaticResource BrosseDanger}"
+                                <Border Background="{DynamicResource BrosseDangerClair}"
+                                        BorderBrush="{DynamicResource BrosseDanger}"
                                         BorderThickness="1"
                                         CornerRadius="8"
                                         Padding="12,10"
                                         Margin="0,0,0,16"
                                         Visibility="{Binding AErreurFormulaireService, Converter={StaticResource BoolVersVisibilite}}">
                                     <TextBlock Style="{StaticResource StyleCorps}"
-                                               Foreground="{StaticResource BrosseDanger}"
+                                               Foreground="{DynamicResource BrosseTexteDangerAccessible}"
                                                FontWeight="SemiBold"
                                                Text="{Binding ErreurFormulaireService, Mode=OneWay}" />
                                 </Border>
@@ -404,15 +407,15 @@
                                                      MessageErreur="{Binding ErreurNomType}"
                                                      Margin="0,0,0,16" />
 
-                                <Border Background="{StaticResource BrosseDangerClair}"
-                                        BorderBrush="{StaticResource BrosseDanger}"
+                                <Border Background="{DynamicResource BrosseDangerClair}"
+                                        BorderBrush="{DynamicResource BrosseDanger}"
                                         BorderThickness="1"
                                         CornerRadius="8"
                                         Padding="12,10"
                                         Margin="0,0,0,16"
                                         Visibility="{Binding AErreurFormulaireType, Converter={StaticResource BoolVersVisibilite}}">
                                     <TextBlock Style="{StaticResource StyleCorps}"
-                                               Foreground="{StaticResource BrosseDanger}"
+                                               Foreground="{DynamicResource BrosseTexteDangerAccessible}"
                                                FontWeight="SemiBold"
                                                Text="{Binding ErreurFormulaireType, Mode=OneWay}" />
                                 </Border>
@@ -427,8 +430,8 @@
                                             Command="{Binding AjouterTypeCommand}" />
                                 </StackPanel>
 
-                                <Border Background="{StaticResource BrosseFondApp}"
-                                        BorderBrush="{StaticResource BrosseBordure}"
+                                <Border Background="{DynamicResource BrosseFondApp}"
+                                        BorderBrush="{DynamicResource BrosseBordure}"
                                         BorderThickness="1"
                                         CornerRadius="8"
                                         Padding="12,10">
@@ -458,8 +461,8 @@
                                 </Grid.ColumnDefinitions>
 
                                 <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
-                                    <Border Background="{StaticResource BrosseAccentClair}"
-                                            BorderBrush="{StaticResource BrosseAccent}"
+                                    <Border Background="{DynamicResource BrosseAccentClairTheme}"
+                                            BorderBrush="{DynamicResource BrosseAccentSurvolTheme}"
                                             BorderThickness="1"
                                             CornerRadius="8"
                                             Padding="12,6"
@@ -467,19 +470,19 @@
                                             Visibility="{Binding AModifications, Converter={StaticResource BoolVersVisibilite}}">
                                         <TextBlock Style="{StaticResource StyleCorps}"
                                                    FontWeight="SemiBold"
-                                                   Foreground="{StaticResource BrosseTexte}"
+                                                   Foreground="{DynamicResource BrosseTexte}"
                                                    Text="{Binding TexteModifications, Mode=OneWay}" />
                                     </Border>
 
-                                    <Border Background="{StaticResource BrosseDangerClair}"
-                                            BorderBrush="{StaticResource BrosseDanger}"
+                                    <Border Background="{DynamicResource BrosseDangerClair}"
+                                            BorderBrush="{DynamicResource BrosseDanger}"
                                             BorderThickness="1"
                                             CornerRadius="8"
                                             Padding="12,6"
                                             Visibility="{Binding AUneErreurGrille, Converter={StaticResource BoolVersVisibilite}}">
                                         <TextBlock Style="{StaticResource StyleCorps}"
                                                    FontWeight="SemiBold"
-                                                   Foreground="{StaticResource BrosseDanger}"
+                                                   Foreground="{DynamicResource BrosseTexteDangerAccessible}"
                                                    Text="Montant invalide dans la grille" />
                                     </Border>
                                 </StackPanel>
@@ -511,9 +514,9 @@
                                     <Style TargetType="DataGridCell">
                                         <Setter Property="FontFamily" Value="{StaticResource PolicePrincipale}" />
                                         <Setter Property="FontSize" Value="14" />
-                                        <Setter Property="Foreground" Value="{StaticResource BrosseTexte}" />
+                                        <Setter Property="Foreground" Value="{DynamicResource BrosseTexte}" />
                                         <Setter Property="Background" Value="Transparent" />
-                                        <Setter Property="BorderBrush" Value="{StaticResource BrosseSeparateur}" />
+                                        <Setter Property="BorderBrush" Value="{DynamicResource BrosseSeparateur}" />
                                         <Setter Property="BorderThickness" Value="0,0,1,0" />
                                         <Setter Property="Padding" Value="0" />
                                         <Setter Property="HorizontalContentAlignment" Value="Stretch" />

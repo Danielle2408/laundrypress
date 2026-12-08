@@ -28,11 +28,11 @@
             </ItemsControl>
             <StackPanel x:Name="AnnuleTexte" Grid.Row="1" Orientation="Horizontal"
                         HorizontalAlignment="Center" VerticalAlignment="Top" Visibility="Collapsed">
-                <Border Width="16" Height="16" CornerRadius="8" Background="{StaticResource BrosseDanger}" VerticalAlignment="Center">
+                <Border Width="16" Height="16" CornerRadius="8" Background="{DynamicResource BrosseDangerClair}" VerticalAlignment="Center">
                     <Path Data="{StaticResource IconeErreur}" Width="10" Height="10" Stretch="Uniform"
-                          Stroke="{StaticResource BrosseTexteSurPrimaire}" StrokeThickness="2" />
+                          Stroke="{DynamicResource BrosseTexteDangerAccessible}" StrokeThickness="2" />
                 </Border>
-                <TextBlock Style="{StaticResource StyleLegende}" Foreground="{StaticResource BrosseDanger}"
+                <TextBlock Style="{StaticResource StyleLegende}" Foreground="{DynamicResource BrosseTexteDangerAccessible}"
                            FontWeight="SemiBold" Text="Annulé" Margin="6,0,0,0" VerticalAlignment="Center" />
             </StackPanel>
         </Grid>

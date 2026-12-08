@@ -8,6 +8,24 @@ namespace Laundrypress.App.Helpers;
 /// </summary>
 public static class CouleursStatut
 {
+    public static string CleTexte(StatutCommande statut) => statut switch
+    {
+        StatutCommande.Recu => "BrosseStatutRecuTexte",
+        StatutCommande.EnTraitement => "BrosseStatutEnTraitementTexte",
+        StatutCommande.Pret => "BrosseStatutPretTexte",
+        StatutCommande.Annule => "BrosseStatutAnnuleTexte",
+        _ => "BrosseStatutRetireTexte"
+    };
+
+    public static string CleFond(StatutCommande statut) => statut switch
+    {
+        StatutCommande.Recu => "BrosseStatutRecuFond",
+        StatutCommande.EnTraitement => "BrosseStatutEnTraitementFond",
+        StatutCommande.Pret => "BrosseStatutPretFond",
+        StatutCommande.Annule => "BrosseStatutAnnuleFond",
+        _ => "BrosseStatutRetireFond"
+    };
+
     public const string CouleurRecu = "#3B82F6";
     public const string CouleurEnTraitement = "#F59E0B";
     public const string CouleurPret = "#2E9E5B";
@@ -30,5 +48,22 @@ public static class CouleursStatut
         StatutCommande.Retire       => CouleurRetire,
         StatutCommande.Annule       => CouleurAnnule,
         _ => CouleurRetire
+    };
+
+    /// <summary>Teinte de texte lisible associée au badge clair du statut.</summary>
+    public static string PourTexte(StatutCommande statut) => statut switch
+    {
+        StatutCommande.Recu => "#1E4A8A",
+        StatutCommande.EnTraitement => "#754000",
+        StatutCommande.Pret => "#176138",
+        StatutCommande.Annule => "#8C2626",
+        _ => "#4B5563"
+    };
+
+    /// <summary>Renforce l'indicateur ambre pour qu'il reste distinct sur un fond clair.</summary>
+    public static string PourIndicateur(StatutCommande statut) => statut switch
+    {
+        StatutCommande.EnTraitement => "#8A4B00",
+        _ => PourStatut(statut)
     };
 }

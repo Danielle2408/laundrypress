@@ -1,6 +1,7 @@
 using System.Windows;
 using Laundrypress.App.Helpers;
 using Laundrypress.App.Services;
+using ThemeMode = Laundrypress.App.Services.ThemeMode;
 using Laundrypress.App.ViewModels;
 using Laundrypress.App.Data;
 
@@ -17,6 +18,7 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        Loaded += (_, _) => FenetreHelper.AppliquerBarreTitre(this, App.Theme.ModeEffectif == Laundrypress.App.Services.ThemeMode.Sombre);
 
         _viewModel = new MainViewModel();
         _viewModel.DeconnexionDemandee += (_, _) =>
@@ -58,5 +60,11 @@ public partial class MainWindow : Window
 #if DEBUG
         var fenetre=new GalerieWindow{Owner=this};fenetre.ShowDialog();
 #endif
+    }
+
+    private void Apparence_Click(object sender, RoutedEventArgs e)
+    {
+        var fenetre = new ApparenceWindow { Owner = this };
+        fenetre.ShowDialog();
     }
 }

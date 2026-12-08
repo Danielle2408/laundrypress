@@ -6,12 +6,12 @@
     <Style TargetType="TextBox">
         <Setter Property="FontFamily" Value="{StaticResource PolicePrincipale}" />
         <Setter Property="FontSize" Value="14" />
-        <Setter Property="Foreground" Value="{StaticResource BrosseTexte}" />
-        <Setter Property="Background" Value="{StaticResource BrosseCarte}" />
-        <Setter Property="BorderBrush" Value="{StaticResource BrosseBordure}" />
+        <Setter Property="Foreground" Value="{DynamicResource BrosseTexte}" />
+        <Setter Property="Background" Value="{DynamicResource BrosseCarte}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BrosseBordure}" />
         <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="CaretBrush" Value="{StaticResource BrossePrimaire}" />
-        <Setter Property="SelectionBrush" Value="{StaticResource BrossePrimaireClair}" />
+        <Setter Property="CaretBrush" Value="{DynamicResource BrosseAccentSurvolTheme}" />
+        <Setter Property="SelectionBrush" Value="{DynamicResource BrosseAccentClairTheme}" />
         <Setter Property="Height" Value="40" />
         <Setter Property="Padding" Value="12,0" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
@@ -25,7 +25,7 @@
                                 Margin="-2"
                                 CornerRadius="10"
                                 BorderThickness="2"
-                                BorderBrush="{StaticResource BrossePrimaireAnneau}"
+                                BorderBrush="{DynamicResource BrossePrimaireAnneau}"
                                 Opacity="0" />
                         <Border x:Name="BordureChamp"
                                 Background="{TemplateBinding Background}"
@@ -39,21 +39,21 @@
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="BordureChamp" Property="BorderBrush" Value="{StaticResource BrosseBordureSurvol}" />
+                            <Setter TargetName="BordureChamp" Property="BorderBrush" Value="{DynamicResource BrosseBordureSurvol}" />
                         </Trigger>
                         <Trigger Property="IsKeyboardFocused" Value="True">
-                            <Setter TargetName="BordureChamp" Property="BorderBrush" Value="{StaticResource BrossePrimaire}" />
+                            <Setter TargetName="BordureChamp" Property="BorderBrush" Value="{DynamicResource BrosseAccentSurvolTheme}" />
                             <Setter TargetName="BordureChamp" Property="BorderThickness" Value="1.5" />
                             <Setter TargetName="AnneauFocus" Property="Opacity" Value="1" />
                         </Trigger>
                         <Trigger Property="helpers:ProprietesStyle.EnErreur" Value="True">
-                            <Setter TargetName="BordureChamp" Property="BorderBrush" Value="{StaticResource BrosseDanger}" />
+                            <Setter TargetName="BordureChamp" Property="BorderBrush" Value="{DynamicResource BrosseDanger}" />
                             <Setter TargetName="BordureChamp" Property="BorderThickness" Value="1.5" />
-                            <Setter TargetName="AnneauFocus" Property="BorderBrush" Value="{StaticResource BrosseDangerAnneau}" />
+                            <Setter TargetName="AnneauFocus" Property="BorderBrush" Value="{DynamicResource BrosseDangerAnneau}" />
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
-                            <Setter TargetName="BordureChamp" Property="Background" Value="{StaticResource BrosseFondDesactive}" />
-                            <Setter Property="Foreground" Value="{StaticResource BrosseTexteDiscret}" />
+                            <Setter TargetName="BordureChamp" Property="Background" Value="{DynamicResource BrosseFondDesactive}" />
+                            <Setter Property="Foreground" Value="{DynamicResource BrosseTexteDiscret}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -65,12 +65,12 @@
     <Style TargetType="PasswordBox">
         <Setter Property="FontFamily" Value="{StaticResource PolicePrincipale}" />
         <Setter Property="FontSize" Value="14" />
-        <Setter Property="Foreground" Value="{StaticResource BrosseTexte}" />
-        <Setter Property="Background" Value="{StaticResource BrosseCarte}" />
-        <Setter Property="BorderBrush" Value="{StaticResource BrosseBordure}" />
+        <Setter Property="Foreground" Value="{DynamicResource BrosseTexte}" />
+        <Setter Property="Background" Value="{DynamicResource BrosseCarte}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BrosseBordure}" />
         <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="CaretBrush" Value="{StaticResource BrossePrimaire}" />
-        <Setter Property="SelectionBrush" Value="{StaticResource BrossePrimaireClair}" />
+        <Setter Property="CaretBrush" Value="{DynamicResource BrosseAccentSurvolTheme}" />
+        <Setter Property="SelectionBrush" Value="{DynamicResource BrosseAccentClairTheme}" />
         <Setter Property="Height" Value="40" />
         <Setter Property="Padding" Value="12,0" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
@@ -83,7 +83,7 @@
                                 Margin="-2"
                                 CornerRadius="10"
                                 BorderThickness="2"
-                                BorderBrush="{StaticResource BrossePrimaireAnneau}"
+                                BorderBrush="{DynamicResource BrossePrimaireAnneau}"
                                 Opacity="0" />
                         <Border x:Name="BordureChamp"
                                 Background="{TemplateBinding Background}"
@@ -97,21 +97,21 @@
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="BordureChamp" Property="BorderBrush" Value="{StaticResource BrosseBordureSurvol}" />
+                            <Setter TargetName="BordureChamp" Property="BorderBrush" Value="{DynamicResource BrosseBordureSurvol}" />
                         </Trigger>
                         <Trigger Property="IsKeyboardFocused" Value="True">
-                            <Setter TargetName="BordureChamp" Property="BorderBrush" Value="{StaticResource BrossePrimaire}" />
+                            <Setter TargetName="BordureChamp" Property="BorderBrush" Value="{DynamicResource BrosseAccentSurvolTheme}" />
                             <Setter TargetName="BordureChamp" Property="BorderThickness" Value="1.5" />
                             <Setter TargetName="AnneauFocus" Property="Opacity" Value="1" />
                         </Trigger>
                         <Trigger Property="helpers:ProprietesStyle.EnErreur" Value="True">
-                            <Setter TargetName="BordureChamp" Property="BorderBrush" Value="{StaticResource BrosseDanger}" />
+                            <Setter TargetName="BordureChamp" Property="BorderBrush" Value="{DynamicResource BrosseDanger}" />
                             <Setter TargetName="BordureChamp" Property="BorderThickness" Value="1.5" />
-                            <Setter TargetName="AnneauFocus" Property="BorderBrush" Value="{StaticResource BrosseDangerAnneau}" />
+                            <Setter TargetName="AnneauFocus" Property="BorderBrush" Value="{DynamicResource BrosseDangerAnneau}" />
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
-                            <Setter TargetName="BordureChamp" Property="Background" Value="{StaticResource BrosseFondDesactive}" />
-                            <Setter Property="Foreground" Value="{StaticResource BrosseTexteDiscret}" />
+                            <Setter TargetName="BordureChamp" Property="Background" Value="{DynamicResource BrosseFondDesactive}" />
+                            <Setter Property="Foreground" Value="{DynamicResource BrosseTexteDiscret}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -123,7 +123,7 @@
     <Style TargetType="ComboBoxItem">
         <Setter Property="FontFamily" Value="{StaticResource PolicePrincipale}" />
         <Setter Property="FontSize" Value="14" />
-        <Setter Property="Foreground" Value="{StaticResource BrosseTexte}" />
+        <Setter Property="Foreground" Value="{DynamicResource BrosseTexte}" />
         <Setter Property="Padding" Value="12,8" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="Template">
@@ -138,11 +138,11 @@
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsHighlighted" Value="True">
-                            <Setter TargetName="FondItem" Property="Background" Value="{StaticResource BrosseFondSurvol}" />
+                            <Setter TargetName="FondItem" Property="Background" Value="{DynamicResource BrosseFondSurvol}" />
                         </Trigger>
                         <Trigger Property="IsSelected" Value="True">
-                            <Setter TargetName="FondItem" Property="Background" Value="{StaticResource BrossePrimaireClair}" />
-                            <Setter Property="Foreground" Value="{StaticResource BrossePrimaire}" />
+                            <Setter TargetName="FondItem" Property="Background" Value="{DynamicResource BrosseAccentClairTheme}" />
+                            <Setter Property="Foreground" Value="{DynamicResource BrosseAccentSurvolTheme}" />
                             <Setter Property="FontWeight" Value="SemiBold" />
                         </Trigger>
                     </ControlTemplate.Triggers>
@@ -162,7 +162,7 @@
                   Width="14"
                   Height="14"
                   Stretch="Uniform"
-                  Stroke="{StaticResource BrosseTexteSecondaire}"
+                  Stroke="{DynamicResource BrosseTexteSecondaire}"
                   StrokeThickness="2"
                   StrokeStartLineCap="Round"
                   StrokeEndLineCap="Round"
@@ -175,9 +175,9 @@
     <Style TargetType="ComboBox">
         <Setter Property="FontFamily" Value="{StaticResource PolicePrincipale}" />
         <Setter Property="FontSize" Value="14" />
-        <Setter Property="Foreground" Value="{StaticResource BrosseTexte}" />
-        <Setter Property="Background" Value="{StaticResource BrosseCarte}" />
-        <Setter Property="BorderBrush" Value="{StaticResource BrosseBordure}" />
+        <Setter Property="Foreground" Value="{DynamicResource BrosseTexte}" />
+        <Setter Property="Background" Value="{DynamicResource BrosseCarte}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BrosseBordure}" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="Height" Value="40" />
         <Setter Property="Padding" Value="12,0,36,0" />
@@ -191,7 +191,7 @@
                                 Margin="-2"
                                 CornerRadius="10"
                                 BorderThickness="2"
-                                BorderBrush="{StaticResource BrossePrimaireAnneau}"
+                                BorderBrush="{DynamicResource BrossePrimaireAnneau}"
                                 Opacity="0" />
                         <Border x:Name="BordureChamp"
                                 Background="{TemplateBinding Background}"
@@ -232,13 +232,13 @@
                             <Grid MinWidth="{Binding ActualWidth, ElementName=BordureChamp}"
                                   MaxHeight="{TemplateBinding MaxDropDownHeight}">
                                 <Border Margin="4"
-                                        Background="{StaticResource BrosseCarte}"
-                                        BorderBrush="{StaticResource BrosseBordure}"
+                                        Background="{DynamicResource BrosseCarte}"
+                                        BorderBrush="{DynamicResource BrosseBordure}"
                                         BorderThickness="1"
                                         CornerRadius="10"
                                         Padding="0,4">
                                     <Border.Effect>
-                                        <DropShadowEffect BlurRadius="14" ShadowDepth="3" Opacity="0.12" Color="#1F2D3D" />
+                                        <DropShadowEffect BlurRadius="14" ShadowDepth="3" Opacity="0.12" Color="{DynamicResource CouleurMenuFond}" />
                                     </Border.Effect>
                                     <ScrollViewer SnapsToDevicePixels="True">
                                         <StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Contained" />
@@ -253,21 +253,21 @@
                             <Setter TargetName="ContentSite" Property="Visibility" Value="Hidden" />
                         </Trigger>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="BordureChamp" Property="BorderBrush" Value="{StaticResource BrosseBordureSurvol}" />
+                            <Setter TargetName="BordureChamp" Property="BorderBrush" Value="{DynamicResource BrosseBordureSurvol}" />
                         </Trigger>
                         <Trigger Property="IsKeyboardFocusWithin" Value="True">
-                            <Setter TargetName="BordureChamp" Property="BorderBrush" Value="{StaticResource BrossePrimaire}" />
+                            <Setter TargetName="BordureChamp" Property="BorderBrush" Value="{DynamicResource BrosseAccentSurvolTheme}" />
                             <Setter TargetName="BordureChamp" Property="BorderThickness" Value="1.5" />
                             <Setter TargetName="AnneauFocus" Property="Opacity" Value="1" />
                         </Trigger>
                         <Trigger Property="IsDropDownOpen" Value="True">
-                            <Setter TargetName="BordureChamp" Property="BorderBrush" Value="{StaticResource BrossePrimaire}" />
+                            <Setter TargetName="BordureChamp" Property="BorderBrush" Value="{DynamicResource BrosseAccentSurvolTheme}" />
                             <Setter TargetName="BordureChamp" Property="BorderThickness" Value="1.5" />
                             <Setter TargetName="AnneauFocus" Property="Opacity" Value="1" />
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
-                            <Setter TargetName="BordureChamp" Property="Background" Value="{StaticResource BrosseFondDesactive}" />
-                            <Setter Property="Foreground" Value="{StaticResource BrosseTexteDiscret}" />
+                            <Setter TargetName="BordureChamp" Property="Background" Value="{DynamicResource BrosseFondDesactive}" />
+                            <Setter Property="Foreground" Value="{DynamicResource BrosseTexteDiscret}" />
                             <Setter Property="Cursor" Value="Arrow" />
                         </Trigger>
                     </ControlTemplate.Triggers>
@@ -280,7 +280,7 @@
     <Style TargetType="CheckBox">
         <Setter Property="FontFamily" Value="{StaticResource PolicePrincipale}" />
         <Setter Property="FontSize" Value="14" />
-        <Setter Property="Foreground" Value="{StaticResource BrosseTexte}" />
+        <Setter Property="Foreground" Value="{DynamicResource BrosseTexte}" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
         <Setter Property="MinHeight" Value="32" />
@@ -293,21 +293,21 @@
                                     Margin="-2"
                                     CornerRadius="7"
                                     BorderThickness="2"
-                                    BorderBrush="{StaticResource BrossePrimaireAnneau}"
+                                    BorderBrush="{DynamicResource BrossePrimaireAnneau}"
                                     Opacity="0" />
                             <Border x:Name="Boite"
                                     Width="20"
                                     Height="20"
                                     CornerRadius="5"
-                                    Background="{StaticResource BrosseCarte}"
-                                    BorderBrush="{StaticResource BrosseBordureSurvol}"
+                                    Background="{DynamicResource BrosseCarte}"
+                                    BorderBrush="{DynamicResource BrosseBordureSurvol}"
                                     BorderThickness="1.5">
                                 <Path x:Name="Coche"
                                       Data="{StaticResource IconeCoche}"
                                       Width="12"
                                       Height="12"
                                       Stretch="Uniform"
-                                      Stroke="{StaticResource BrosseTexteSurPrimaire}"
+                                      Stroke="{DynamicResource BrosseTexteSurPrimaire}"
                                       StrokeThickness="2.2"
                                       StrokeStartLineCap="Round"
                                       StrokeEndLineCap="Round"
@@ -320,18 +320,18 @@
                     </StackPanel>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsChecked" Value="True">
-                            <Setter TargetName="Boite" Property="Background" Value="{StaticResource BrossePrimaire}" />
-                            <Setter TargetName="Boite" Property="BorderBrush" Value="{StaticResource BrossePrimaire}" />
+                            <Setter TargetName="Boite" Property="Background" Value="{DynamicResource BrossePrimaire}" />
+                            <Setter TargetName="Boite" Property="BorderBrush" Value="{DynamicResource BrosseAccentSurvolTheme}" />
                             <Setter TargetName="Coche" Property="Visibility" Value="Visible" />
                         </Trigger>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Boite" Property="BorderBrush" Value="{StaticResource BrossePrimaire}" />
+                            <Setter TargetName="Boite" Property="BorderBrush" Value="{DynamicResource BrosseAccentSurvolTheme}" />
                         </Trigger>
                         <Trigger Property="IsKeyboardFocused" Value="True">
                             <Setter TargetName="AnneauFocus" Property="Opacity" Value="1" />
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
-                            <Setter Property="Opacity" Value="0.5" />
+                            <Setter TargetName="Boite" Property="BorderBrush" Value="{DynamicResource BrosseTexteDiscretAccessible}" />
                             <Setter Property="Cursor" Value="Arrow" />
                         </Trigger>
                     </ControlTemplate.Triggers>
@@ -344,7 +344,7 @@
     <Style TargetType="RadioButton">
         <Setter Property="FontFamily" Value="{StaticResource PolicePrincipale}" />
         <Setter Property="FontSize" Value="14" />
-        <Setter Property="Foreground" Value="{StaticResource BrosseTexte}" />
+        <Setter Property="Foreground" Value="{DynamicResource BrosseTexte}" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
         <Setter Property="MinHeight" Value="32" />
@@ -356,19 +356,19 @@
                             <Ellipse x:Name="AnneauFocus"
                                      Margin="-2"
                                      StrokeThickness="2"
-                                     Stroke="{StaticResource BrossePrimaireAnneau}"
+                                     Stroke="{DynamicResource BrossePrimaireAnneau}"
                                      Opacity="0" />
                             <Border x:Name="Cercle"
                                     Width="20"
                                     Height="20"
                                     CornerRadius="10"
-                                    Background="{StaticResource BrosseCarte}"
-                                    BorderBrush="{StaticResource BrosseBordureSurvol}"
+                                    Background="{DynamicResource BrosseCarte}"
+                                    BorderBrush="{DynamicResource BrosseBordureSurvol}"
                                     BorderThickness="1.5">
                                 <Ellipse x:Name="Point"
                                          Width="10"
                                          Height="10"
-                                         Fill="{StaticResource BrossePrimaire}"
+                                         Fill="{DynamicResource BrosseAccentSurvolTheme}"
                                          Visibility="Collapsed" />
                             </Border>
                         </Grid>
@@ -377,17 +377,17 @@
                     </StackPanel>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsChecked" Value="True">
-                            <Setter TargetName="Cercle" Property="BorderBrush" Value="{StaticResource BrossePrimaire}" />
+                            <Setter TargetName="Cercle" Property="BorderBrush" Value="{DynamicResource BrosseAccentSurvolTheme}" />
                             <Setter TargetName="Point" Property="Visibility" Value="Visible" />
                         </Trigger>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Cercle" Property="BorderBrush" Value="{StaticResource BrossePrimaire}" />
+                            <Setter TargetName="Cercle" Property="BorderBrush" Value="{DynamicResource BrosseAccentSurvolTheme}" />
                         </Trigger>
                         <Trigger Property="IsKeyboardFocused" Value="True">
                             <Setter TargetName="AnneauFocus" Property="Opacity" Value="1" />
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
-                            <Setter Property="Opacity" Value="0.5" />
+                            <Setter TargetName="Cercle" Property="BorderBrush" Value="{DynamicResource BrosseTexteDiscretAccessible}" />
                             <Setter Property="Cursor" Value="Arrow" />
                         </Trigger>
                     </ControlTemplate.Triggers>
@@ -400,7 +400,7 @@
     <Style TargetType="DatePickerTextBox">
         <Setter Property="FontFamily" Value="{StaticResource PolicePrincipale}" />
         <Setter Property="FontSize" Value="14" />
-        <Setter Property="Foreground" Value="{StaticResource BrosseTexte}" />
+        <Setter Property="Foreground" Value="{DynamicResource BrosseTexte}" />
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="Padding" Value="12,0" />
@@ -415,7 +415,7 @@
                         <ContentControl x:Name="PART_Watermark"
                                         Margin="{TemplateBinding Padding}"
                                         VerticalAlignment="Center"
-                                        Foreground="{StaticResource BrosseTexteDiscret}"
+                                        Foreground="{DynamicResource BrosseTexteDiscret}"
                                         IsHitTestVisible="False"
                                         Focusable="False"
                                         Opacity="0" />
@@ -437,9 +437,9 @@
     <Style TargetType="DatePicker">
         <Setter Property="FontFamily" Value="{StaticResource PolicePrincipale}" />
         <Setter Property="FontSize" Value="14" />
-        <Setter Property="Foreground" Value="{StaticResource BrosseTexte}" />
-        <Setter Property="Background" Value="{StaticResource BrosseCarte}" />
-        <Setter Property="BorderBrush" Value="{StaticResource BrosseBordure}" />
+        <Setter Property="Foreground" Value="{DynamicResource BrosseTexte}" />
+        <Setter Property="Background" Value="{DynamicResource BrosseCarte}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BrosseBordure}" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="Height" Value="40" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
@@ -451,7 +451,7 @@
                                 Margin="-2"
                                 CornerRadius="10"
                                 BorderThickness="2"
-                                BorderBrush="{StaticResource BrossePrimaireAnneau}"
+                                BorderBrush="{DynamicResource BrossePrimaireAnneau}"
                                 Opacity="0" />
                         <Border x:Name="BordureChamp"
                                 Background="{TemplateBinding Background}"
@@ -483,7 +483,7 @@
                                                       Width="18"
                                                       Height="18"
                                                       Stretch="Uniform"
-                                                      Stroke="{StaticResource BrosseTexteSecondaire}"
+                                                      Stroke="{DynamicResource BrosseTexteSecondaire}"
                                                       StrokeThickness="1.8"
                                                       StrokeStartLineCap="Round"
                                                       StrokeEndLineCap="Round"
@@ -493,7 +493,7 @@
                                             </Border>
                                             <ControlTemplate.Triggers>
                                                 <Trigger Property="IsMouseOver" Value="True">
-                                                    <Setter TargetName="FondCal" Property="Background" Value="{StaticResource BrosseFondSurvol}" />
+                                                    <Setter TargetName="FondCal" Property="Background" Value="{DynamicResource BrosseFondSurvol}" />
                                                 </Trigger>
                                             </ControlTemplate.Triggers>
                                         </ControlTemplate>
@@ -510,16 +510,16 @@
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="BordureChamp" Property="BorderBrush" Value="{StaticResource BrosseBordureSurvol}" />
+                            <Setter TargetName="BordureChamp" Property="BorderBrush" Value="{DynamicResource BrosseBordureSurvol}" />
                         </Trigger>
                         <Trigger Property="IsKeyboardFocusWithin" Value="True">
-                            <Setter TargetName="BordureChamp" Property="BorderBrush" Value="{StaticResource BrossePrimaire}" />
+                            <Setter TargetName="BordureChamp" Property="BorderBrush" Value="{DynamicResource BrosseAccentSurvolTheme}" />
                             <Setter TargetName="BordureChamp" Property="BorderThickness" Value="1.5" />
                             <Setter TargetName="AnneauFocus" Property="Opacity" Value="1" />
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
-                            <Setter TargetName="BordureChamp" Property="Background" Value="{StaticResource BrosseFondDesactive}" />
-                            <Setter Property="Foreground" Value="{StaticResource BrosseTexteDiscret}" />
+                            <Setter TargetName="BordureChamp" Property="Background" Value="{DynamicResource BrosseFondDesactive}" />
+                            <Setter Property="Foreground" Value="{DynamicResource BrosseTexteDiscret}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -531,7 +531,7 @@
     <Style TargetType="CalendarDayButton">
         <Setter Property="FontFamily" Value="{StaticResource PolicePrincipale}" />
         <Setter Property="FontSize" Value="12" />
-        <Setter Property="Foreground" Value="{StaticResource BrosseTexte}" />
+        <Setter Property="Foreground" Value="{DynamicResource BrosseTexte}" />
         <Setter Property="MinWidth" Value="30" />
         <Setter Property="MinHeight" Value="30" />
         <Setter Property="Cursor" Value="Hand" />
@@ -548,23 +548,23 @@
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsInactive" Value="True">
-                            <Setter Property="Foreground" Value="{StaticResource BrosseTexteDiscret}" />
+                            <Setter Property="Foreground" Value="{DynamicResource BrosseTexteDiscret}" />
                         </Trigger>
                         <Trigger Property="IsToday" Value="True">
-                            <Setter TargetName="FondJour" Property="Background" Value="{StaticResource BrossePrimaireClair}" />
-                            <Setter Property="Foreground" Value="{StaticResource BrossePrimaire}" />
+                            <Setter TargetName="FondJour" Property="Background" Value="{DynamicResource BrosseAccentClairTheme}" />
+                            <Setter Property="Foreground" Value="{DynamicResource BrosseAccentSurvolTheme}" />
                             <Setter Property="FontWeight" Value="SemiBold" />
                         </Trigger>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="FondJour" Property="Background" Value="{StaticResource BrosseFondSurvol}" />
+                            <Setter TargetName="FondJour" Property="Background" Value="{DynamicResource BrosseFondSurvol}" />
                         </Trigger>
                         <Trigger Property="IsSelected" Value="True">
-                            <Setter TargetName="FondJour" Property="Background" Value="{StaticResource BrossePrimaire}" />
-                            <Setter Property="Foreground" Value="{StaticResource BrosseTexteSurPrimaire}" />
+                            <Setter TargetName="FondJour" Property="Background" Value="{DynamicResource BrossePrimaire}" />
+                            <Setter Property="Foreground" Value="{DynamicResource BrosseTexteSurPrimaire}" />
                             <Setter Property="FontWeight" Value="SemiBold" />
                         </Trigger>
                         <Trigger Property="IsBlackedOut" Value="True">
-                            <Setter Property="Opacity" Value="0.35" />
+                            <Setter Property="Foreground" Value="{DynamicResource BrosseTexteDiscretAccessible}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -574,10 +574,10 @@
 
     <Style TargetType="Calendar">
         <Setter Property="FontFamily" Value="{StaticResource PolicePrincipale}" />
-        <Setter Property="Background" Value="{StaticResource BrosseCarte}" />
-        <Setter Property="BorderBrush" Value="{StaticResource BrosseBordure}" />
+        <Setter Property="Background" Value="{DynamicResource BrosseCarte}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BrosseBordure}" />
         <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="Foreground" Value="{StaticResource BrosseTexte}" />
+        <Setter Property="Foreground" Value="{DynamicResource BrosseTexte}" />
     </Style>
 
 </ResourceDictionary>

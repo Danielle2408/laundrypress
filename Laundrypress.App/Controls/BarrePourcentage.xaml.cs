@@ -2,6 +2,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
+using Laundrypress.App.Helpers;
 
 namespace Laundrypress.App.Controls;
 
@@ -15,7 +16,9 @@ public partial class BarrePourcentage : UserControl
     public BarrePourcentage()
     {
         InitializeComponent();
-        Pinceau = Application.Current?.TryFindResource("BrossePrimaire") as Brush ?? Brushes.Teal;
+        Loaded += Controle_Loaded;
+        Unloaded += Controle_Unloaded;
+        ActualiserPinceau();
     }
     public double Fraction { get => (double)GetValue(FractionProperty); set => SetValue(FractionProperty, value); }
     public Brush? Pinceau { get => (Brush?)GetValue(PinceauProperty); set => SetValue(PinceauProperty, value); }
@@ -30,18 +33,25 @@ public partial class BarrePourcentage : UserControl
 
     private void Controle_Loaded(object sender, RoutedEventArgs e)
     {
+        App.Theme.ThemeChange += Theme_Changee;
+        ActualiserPinceau();
         Echelle.ScaleX = 0d;
         AnimerVers(Fraction);
     }
 
     private void Controle_Unloaded(object sender, RoutedEventArgs e)
     {
+        App.Theme.ThemeChange -= Theme_Changee;
         Echelle.BeginAnimation(ScaleTransform.ScaleXProperty, null);
         Echelle.ScaleX = Fraction;
     }
 
+    private void Theme_Changee(object? sender, Laundrypress.App.Services.ThemeChangeEventArgs e) => Dispatcher.BeginInvoke(ActualiserPinceau);
+    private void ActualiserPinceau() => Pinceau = Application.Current?.TryFindResource("BrosseAccentSurvolTheme") as Brush ?? Brushes.DarkOrange;
+
     private void AnimerVers(double cible)
     {
+        if (Animations.Reduites) { Echelle.BeginAnimation(ScaleTransform.ScaleXProperty, null); Echelle.ScaleX = cible; return; }
         var depart = Echelle.ScaleX;
         var animation = new DoubleAnimation(depart, cible, TimeSpan.FromMilliseconds(400))
         {

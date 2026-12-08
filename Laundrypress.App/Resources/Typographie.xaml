@@ -1,41 +1,54 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+
+    <!-- Les tailles sont des ressources pour que le changement reste immédiat. -->
+    <sys:Double x:Key="TaillePolice12">12</sys:Double>
+    <sys:Double x:Key="TaillePolice13">13</sys:Double>
+    <sys:Double x:Key="TaillePolice14">14</sys:Double>
+    <sys:Double x:Key="TaillePolice15">15</sys:Double>
+    <sys:Double x:Key="TaillePolice16">16</sys:Double>
+    <sys:Double x:Key="TaillePolice18">18</sys:Double>
+    <sys:Double x:Key="TaillePolice20">20</sys:Double>
+    <sys:Double x:Key="TaillePolice24">24</sys:Double>
+    <sys:Double x:Key="TaillePolice28">28</sys:Double>
+    <sys:Double x:Key="TaillePolice30">30</sys:Double>
 
     <FontFamily x:Key="PolicePrincipale">Segoe UI</FontFamily>
 
     <!-- Titre d'écran ou de fenêtre (24 px semi-gras) -->
     <Style x:Key="StyleTitre" TargetType="TextBlock">
         <Setter Property="FontFamily" Value="{StaticResource PolicePrincipale}" />
-        <Setter Property="FontSize" Value="24" />
+        <Setter Property="FontSize" Value="{DynamicResource TaillePolice24}" />
         <Setter Property="FontWeight" Value="SemiBold" />
-        <Setter Property="Foreground" Value="{StaticResource BrosseTexte}" />
+        <Setter Property="Foreground" Value="{DynamicResource BrosseTexte}" />
         <Setter Property="TextWrapping" Value="Wrap" />
     </Style>
 
     <!-- Corps de texte standard (14 px) -->
     <Style x:Key="StyleCorps" TargetType="TextBlock">
         <Setter Property="FontFamily" Value="{StaticResource PolicePrincipale}" />
-        <Setter Property="FontSize" Value="14" />
+        <Setter Property="FontSize" Value="{DynamicResource TaillePolice14}" />
         <Setter Property="FontWeight" Value="Normal" />
-        <Setter Property="Foreground" Value="{StaticResource BrosseTexte}" />
+        <Setter Property="Foreground" Value="{DynamicResource BrosseTexte}" />
         <Setter Property="TextWrapping" Value="Wrap" />
     </Style>
 
     <!-- Légende, libellé de champ et texte secondaire (12 px) -->
     <Style x:Key="StyleLegende" TargetType="TextBlock">
         <Setter Property="FontFamily" Value="{StaticResource PolicePrincipale}" />
-        <Setter Property="FontSize" Value="12" />
+        <Setter Property="FontSize" Value="{DynamicResource TaillePolice12}" />
         <Setter Property="FontWeight" Value="Normal" />
-        <Setter Property="Foreground" Value="{StaticResource BrosseTexteSecondaire}" />
+        <Setter Property="Foreground" Value="{DynamicResource BrosseTexteSecondaire}" />
         <Setter Property="TextWrapping" Value="Wrap" />
     </Style>
 
     <!-- Chiffre clé pour cartes statistiques et totaux (28 px gras) -->
     <Style x:Key="StyleChiffreCle" TargetType="TextBlock">
         <Setter Property="FontFamily" Value="{StaticResource PolicePrincipale}" />
-        <Setter Property="FontSize" Value="28" />
+        <Setter Property="FontSize" Value="{DynamicResource TaillePolice28}" />
         <Setter Property="FontWeight" Value="Bold" />
-        <Setter Property="Foreground" Value="{StaticResource BrosseTexte}" />
+        <Setter Property="Foreground" Value="{DynamicResource BrosseTexte}" />
     </Style>
 
 </ResourceDictionary>

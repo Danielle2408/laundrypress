@@ -1,0 +1,24 @@
+<UserControl x:Class="Laundrypress.App.Controls.ApparenceControle" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <StackPanel>
+    <TextBlock Text="Mode d’apparence" FontWeight="SemiBold" Margin="0,0,0,8" />
+    <UniformGrid Columns="3" Margin="0,0,0,16">
+      <RadioButton x:Name="Clair" GroupName="Theme" Checked="Theme_Checked" AutomationProperties.Name="Apparence claire" Margin="3" Padding="12"><StackPanel><Border Height="38" Background="{DynamicResource BrosseApercuClairFond}" BorderBrush="{DynamicResource BrosseApercuClairBordure}" BorderThickness="1" CornerRadius="3"><StackPanel Orientation="Horizontal"><Border Width="10" Background="{DynamicResource BrosseApercuClairMenu}"/><Border Width="24" Height="12" Background="{DynamicResource BrosseOptionOrange}" Margin="6" VerticalAlignment="Center"/></StackPanel></Border><TextBlock Text="Clair" HorizontalAlignment="Center" Margin="0,6,0,0"/></StackPanel></RadioButton>
+      <RadioButton x:Name="Sombre" GroupName="Theme" Checked="Theme_Checked" AutomationProperties.Name="Apparence sombre" Margin="3" Padding="12"><StackPanel><Border Height="38" Background="{DynamicResource BrosseApercuSombreFond}" BorderBrush="{DynamicResource BrosseApercuSombreBordure}" BorderThickness="1" CornerRadius="3"><StackPanel Orientation="Horizontal"><Border Width="10" Background="{DynamicResource BrosseApercuSombreMenu}"/><Border Width="24" Height="12" Background="{DynamicResource BrosseOptionOrange}" Margin="6" VerticalAlignment="Center"/></StackPanel></Border><TextBlock Text="Sombre" HorizontalAlignment="Center" Margin="0,6,0,0"/></StackPanel></RadioButton>
+      <RadioButton x:Name="Systeme" GroupName="Theme" Checked="Theme_Checked" AutomationProperties.Name="Apparence du système" Margin="3" Padding="12"><StackPanel><Border Height="38" BorderBrush="{DynamicResource BrosseBordure}" BorderThickness="1" CornerRadius="3"><Border.Background><LinearGradientBrush EndPoint="1,0"><GradientStop Color="{DynamicResource CouleurApercuClairFond}" Offset="0"/><GradientStop Color="{DynamicResource CouleurApercuSombreFond}" Offset="1"/></LinearGradientBrush></Border.Background><StackPanel Orientation="Horizontal"><Border Width="10" Background="{DynamicResource BrosseApercuSysteme}"/><Border Width="24" Height="12" Background="{DynamicResource BrosseOptionOrange}" Margin="6" VerticalAlignment="Center"/></StackPanel></Border><TextBlock Text="Système" HorizontalAlignment="Center" Margin="0,6,0,0"/></StackPanel></RadioButton>
+    </UniformGrid>
+    <TextBlock Text="Couleur d’accent" FontWeight="SemiBold" Margin="0,0,0,8" />
+    <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+      <RadioButton x:Name="Orange" GroupName="Accent" Checked="Accent_Checked" AutomationProperties.Name="Accent orange" ToolTip="Orange" Margin="4"><Ellipse Width="32" Height="32" Fill="{DynamicResource BrosseOptionOrange}" Stroke="{DynamicResource BrosseBordure}" StrokeThickness="2"/></RadioButton>
+      <RadioButton x:Name="Bleu" GroupName="Accent" Checked="Accent_Checked" AutomationProperties.Name="Accent bleu" ToolTip="Bleu" Margin="4"><Ellipse Width="32" Height="32" Fill="{DynamicResource BrosseOptionBleu}" Stroke="{DynamicResource BrosseBordure}" StrokeThickness="2"/></RadioButton>
+      <RadioButton x:Name="Vert" GroupName="Accent" Checked="Accent_Checked" AutomationProperties.Name="Accent vert" ToolTip="Vert" Margin="4"><Ellipse Width="32" Height="32" Fill="{DynamicResource BrosseOptionVert}" Stroke="{DynamicResource BrosseBordure}" StrokeThickness="2"/></RadioButton>
+      <RadioButton x:Name="Violet" GroupName="Accent" Checked="Accent_Checked" AutomationProperties.Name="Accent violet" ToolTip="Violet" Margin="4"><Ellipse Width="32" Height="32" Fill="{DynamicResource BrosseOptionViolet}" Stroke="{DynamicResource BrosseBordure}" StrokeThickness="2"/></RadioButton>
+    </StackPanel>
+    <TextBlock Text="Taille du texte" FontWeight="SemiBold" Margin="0,0,0,8" />
+    <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+      <RadioButton x:Name="Normale" GroupName="Taille" Content="Normale" Checked="Taille_Checked" AutomationProperties.Name="Taille de texte normale" Margin="4" />
+      <RadioButton x:Name="Grande" GroupName="Taille" Content="Grande" Checked="Taille_Checked" AutomationProperties.Name="Grande taille de texte" Margin="4" />
+    </StackPanel>
+    <CheckBox x:Name="ReduireAnimations" Content="Réduire les animations" Checked="Options_Checked" Unchecked="Options_Checked" AutomationProperties.Name="Réduire les animations" Margin="0,0,0,16" />
+    <Button Content="Réinitialiser l’apparence" Click="Reinitialiser_Click" AutomationProperties.Name="Réinitialiser l’apparence" HorizontalAlignment="Left" />
+  </StackPanel>
+</UserControl>

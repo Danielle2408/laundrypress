@@ -19,16 +19,16 @@
                     Panel.ZIndex="1">
                 <Border.Style>
                     <Style TargetType="Border">
-                        <Setter Property="Background" Value="{StaticResource BrosseFondApp}" />
-                        <Setter Property="BorderBrush" Value="{StaticResource BrosseBordure}" />
+                        <Setter Property="Background" Value="{DynamicResource BrosseFondApp}" />
+                        <Setter Property="BorderBrush" Value="{DynamicResource BrosseBordure}" />
                         <Style.Triggers>
                             <DataTrigger Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=controls:FolderCard}}" Value="True">
-                                <Setter Property="Background" Value="{StaticResource BrossePrimaireClair}" />
-                                <Setter Property="BorderBrush" Value="{StaticResource BrosseBordureSurvol}" />
+                                <Setter Property="Background" Value="{DynamicResource BrosseAccentClairTheme}" />
+                                <Setter Property="BorderBrush" Value="{DynamicResource BrosseBordureSurvol}" />
                             </DataTrigger>
                             <DataTrigger Binding="{Binding EstSelectionne, RelativeSource={RelativeSource AncestorType=controls:FolderCard}}" Value="True">
-                                <Setter Property="Background" Value="{StaticResource BrosseAccent}" />
-                                <Setter Property="BorderBrush" Value="{StaticResource BrosseAccent}" />
+                                <Setter Property="Background" Value="{DynamicResource BrosseAccent}" />
+                                <Setter Property="BorderBrush" Value="{DynamicResource BrosseAccent}" />
                             </DataTrigger>
                         </Style.Triggers>
                     </Style>
@@ -43,16 +43,16 @@
                     SnapsToDevicePixels="True">
                 <Border.Style>
                     <Style TargetType="Border">
-                        <Setter Property="Background" Value="{StaticResource BrosseCarte}" />
-                        <Setter Property="BorderBrush" Value="{StaticResource BrosseBordure}" />
+                        <Setter Property="Background" Value="{DynamicResource BrosseCarte}" />
+                        <Setter Property="BorderBrush" Value="{DynamicResource BrosseBordure}" />
                         <Style.Triggers>
                             <DataTrigger Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=controls:FolderCard}}" Value="True">
-                                <Setter Property="Background" Value="{StaticResource BrosseFondSurvol}" />
-                                <Setter Property="BorderBrush" Value="{StaticResource BrosseBordureSurvol}" />
+                                <Setter Property="Background" Value="{DynamicResource BrosseFondSurvol}" />
+                                <Setter Property="BorderBrush" Value="{DynamicResource BrosseBordureSurvol}" />
                             </DataTrigger>
                             <DataTrigger Binding="{Binding EstSelectionne, RelativeSource={RelativeSource AncestorType=controls:FolderCard}}" Value="True">
-                                <Setter Property="Background" Value="{StaticResource BrossePrimaireClair}" />
-                                <Setter Property="BorderBrush" Value="{StaticResource BrossePrimaire}" />
+                                <Setter Property="Background" Value="{DynamicResource BrosseAccentClairTheme}" />
+                                <Setter Property="BorderBrush" Value="{DynamicResource BrosseAccentSurvolTheme}" />
                                 <Setter Property="BorderThickness" Value="1.5" />
                             </DataTrigger>
                         </Style.Triggers>
@@ -70,7 +70,7 @@
                             Width="4"
                             CornerRadius="2"
                             Margin="0,1,10,1"
-                            Background="{StaticResource BrosseAccent}">
+                            Background="{DynamicResource BrosseAccent}">
                         <Border.Style>
                             <Style TargetType="Border">
                                 <Setter Property="Opacity" Value="0" />
@@ -93,7 +93,7 @@
 
                         <TextBlock Style="{StaticResource StyleLegende}"
                                    Margin="0,2,0,0"
-                                   Foreground="{StaticResource BrosseTexteSecondaire}"
+                                   Foreground="{DynamicResource BrosseTexteSecondaire}"
                                    TextWrapping="NoWrap"
                                    TextTrimming="CharacterEllipsis"
                                    Text="{Binding SousTitre, RelativeSource={RelativeSource AncestorType=controls:FolderCard}}" />
@@ -106,7 +106,7 @@
                                 <ScaleTransform x:Name="EchelleResume" ScaleY="0" />
                             </Border.LayoutTransform>
 
-                            <Border BorderBrush="{StaticResource BrosseSeparateur}"
+                            <Border BorderBrush="{DynamicResource BrosseSeparateur}"
                                     BorderThickness="0,1,0,0"
                                     Margin="0,10,0,0"
                                     Padding="0,8,0,0">

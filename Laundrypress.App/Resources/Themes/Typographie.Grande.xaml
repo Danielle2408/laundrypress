@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:sys="clr-namespace:System;assembly=mscorlib">
+    <sys:Double x:Key="TaillePolice12">14</sys:Double>
+    <sys:Double x:Key="TaillePolice13">15</sys:Double>
+    <sys:Double x:Key="TaillePolice14">16</sys:Double>
+    <sys:Double x:Key="TaillePolice15">17</sys:Double>
+    <sys:Double x:Key="TaillePolice16">18</sys:Double>
+    <sys:Double x:Key="TaillePolice18">21</sys:Double>
+    <sys:Double x:Key="TaillePolice20">23</sys:Double>
+    <sys:Double x:Key="TaillePolice24">28</sys:Double>
+    <sys:Double x:Key="TaillePolice28">32</sys:Double>
+    <sys:Double x:Key="TaillePolice30">35</sys:Double>
+</ResourceDictionary>

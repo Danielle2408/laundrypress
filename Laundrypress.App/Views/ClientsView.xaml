@@ -76,15 +76,15 @@
 
             <!-- Bandeau d'erreur base injoignable -->
             <Border VerticalAlignment="Top"
-                    BorderBrush="{StaticResource BrosseDanger}"
-                    Background="{StaticResource BrosseDangerClair}"
+                    BorderBrush="{DynamicResource BrosseDanger}"
+                    Background="{DynamicResource BrosseDangerClair}"
                     Visibility="{Binding AErreurChargement, Converter={StaticResource BoolVersVisibilite}}">
                 <Border.Style>
                     <Style TargetType="Border" BasedOn="{StaticResource StyleCarte}" />
                 </Border.Style>
                 <StackPanel HorizontalAlignment="Center" Margin="0,8">
                     <TextBlock Style="{StaticResource StyleCorps}"
-                               Foreground="{StaticResource BrosseDanger}"
+                               Foreground="{DynamicResource BrosseTexteDangerAccessible}"
                                FontWeight="SemiBold"
                                HorizontalAlignment="Center"
                                Margin="0,0,0,12"
@@ -134,13 +134,13 @@
                             <Path Style="{StaticResource StyleIconeTrait}"
                                   Data="{StaticResource IconeRecherche}"
                                   Width="16" Height="16"
-                                  Stroke="{StaticResource BrosseTexteSecondaire}"
+                                  Stroke="{DynamicResource BrosseTexteSecondaire}"
                                   HorizontalAlignment="Left"
                                   VerticalAlignment="Center"
                                   Margin="13,0,0,0"
                                   IsHitTestVisible="False" />
 
-                            <TextBlock Foreground="{StaticResource BrosseTexteDiscret}"
+                            <TextBlock Foreground="{DynamicResource BrosseTexteDiscret}"
                                        Margin="38,0,34,0"
                                        VerticalAlignment="Center"
                                        IsHitTestVisible="False"
@@ -169,7 +169,7 @@
                                 <Path Style="{StaticResource StyleIconeTrait}"
                                       Data="{StaticResource IconeFermer}"
                                       Width="11" Height="11"
-                                      Stroke="{StaticResource BrosseTexteSecondaire}" />
+                                      Stroke="{DynamicResource BrosseTexteSecondaire}" />
                             </Button>
                         </Grid>
 
@@ -183,7 +183,7 @@
                                 <Path Style="{StaticResource StyleIconeTrait}"
                                       Data="{StaticResource IconePlus}"
                                       Width="15" Height="15"
-                                      Stroke="{StaticResource BrosseTexteSurPrimaire}"
+                                      Stroke="{DynamicResource BrosseTexteSurPrimaire}"
                                       Margin="0,0,8,0"
                                       VerticalAlignment="Center" />
                                 <TextBlock Text="Nouveau client" VerticalAlignment="Center" />
@@ -196,7 +196,7 @@
                                        FontWeight="SemiBold"
                                        Text="{Binding TexteCompteur, Mode=OneWay}" />
                             <TextBlock Style="{StaticResource StyleLegende}"
-                                       Foreground="{StaticResource BrosseAccentSurvol}"
+                                       Foreground="{DynamicResource BrosseAccentSurvolTheme}"
                                        Margin="0,2,0,0"
                                        Text="Affichage des 200 premiers résultats"
                                        Visibility="{Binding EstLimiteDepassee, Converter={StaticResource BoolVersVisibilite}}" />
@@ -216,21 +216,21 @@
                                         <controls:FolderCard.Contenu>
                                             <StackPanel>
                                                 <TextBlock Style="{StaticResource StyleLegende}"
-                                                           Foreground="{StaticResource BrosseTexteSecondaire}"
+                                                           Foreground="{DynamicResource BrosseTexteSecondaire}"
                                                            TextTrimming="CharacterEllipsis"
                                                            Text="{Binding EmailAffiche, Mode=OneWay}"
                                                            Margin="0,0,0,3" />
                                                 <TextBlock Style="{StaticResource StyleLegende}"
-                                                           Foreground="{StaticResource BrosseTexteDiscret}"
+                                                           Foreground="{DynamicResource BrosseTexteDiscret}"
                                                            TextTrimming="CharacterEllipsis"
                                                            Text="{Binding AdresseAffichee, Mode=OneWay}"
                                                            Margin="0,0,0,6" />
-                                                <Border Background="{StaticResource BrossePrimaireClair}"
+                                                <Border Background="{DynamicResource BrosseAccentClairTheme}"
                                                         CornerRadius="8"
                                                         Padding="8,3"
                                                         HorizontalAlignment="Left">
                                                     <TextBlock Style="{StaticResource StyleLegende}"
-                                                               Foreground="{StaticResource BrossePrimaire}"
+                                                               Foreground="{DynamicResource BrosseAccentSurvolTheme}"
                                                                FontWeight="SemiBold"
                                                                Text="{Binding PointsTexte, Mode=OneWay}" />
                                                 </Border>
@@ -305,22 +305,22 @@
 
                                 <StackPanel Grid.Column="0">
                                     <TextBlock Style="{StaticResource StyleTitre}"
-                                               FontSize="20"
+                                               FontSize="{DynamicResource TaillePolice20}"
                                                TextTrimming="CharacterEllipsis"
                                                Text="{Binding TitreFiche, Mode=OneWay}" />
                                     <TextBlock Style="{StaticResource StyleCorps}"
-                                               Foreground="{StaticResource BrosseTexteSecondaire}"
+                                               Foreground="{DynamicResource BrosseTexteSecondaire}"
                                                Margin="0,4,0,0"
                                                Text="{Binding SousTitreFiche, Mode=OneWay}" />
                                 </StackPanel>
 
                                 <StackPanel Grid.Column="1" VerticalAlignment="Top" HorizontalAlignment="Right">
-                                    <Border Background="{StaticResource BrossePrimaireClair}"
-                                            BorderBrush="{StaticResource BrossePrimaire}"
+                                    <Border Background="{DynamicResource BrosseAccentClairTheme}"
+                                            BorderBrush="{DynamicResource BrosseAccentSurvolTheme}"
                                             BorderThickness="1" CornerRadius="12" Padding="10,4"
                                             Visibility="{Binding EstNouveauClient, Converter={StaticResource BoolVersVisibilite}}">
                                         <TextBlock Style="{StaticResource StyleLegende}"
-                                                   Foreground="{StaticResource BrossePrimaire}"
+                                                   Foreground="{DynamicResource BrosseAccentSurvolTheme}"
                                                    FontWeight="SemiBold" Text="Nouvelle fiche" />
                                     </Border>
                                     <Button Style="{StaticResource BoutonSecondaire}" Content="Nouveau dépôt"
@@ -332,8 +332,8 @@
 
                             <!-- Bloc fidélité -->
                             <Border Grid.Row="1"
-                                    Background="{StaticResource BrosseFondApp}"
-                                    BorderBrush="{StaticResource BrosseBordure}"
+                                    Background="{DynamicResource BrosseFondApp}"
+                                    BorderBrush="{DynamicResource BrosseBordure}"
                                     BorderThickness="1"
                                     CornerRadius="10"
                                     Padding="16,12"
@@ -351,19 +351,19 @@
                                                        Text="Fidélité : " />
                                             <TextBlock Style="{StaticResource StyleCorps}"
                                                        FontWeight="Bold"
-                                                       Foreground="{StaticResource BrossePrimaire}"
+                                                       Foreground="{DynamicResource BrosseAccentSurvolTheme}"
                                                        Text="{Binding TextePointsCourant, Mode=OneWay}" />
                                         </StackPanel>
 
                                         <!-- Badge accent lorsque le seuil est atteint -->
                                         <Border Grid.Column="1"
-                                                Background="{StaticResource BrosseAccent}"
+                                                Background="{DynamicResource BrosseAccent}"
                                                 CornerRadius="12"
                                                 Padding="10,4"
                                                 VerticalAlignment="Center"
                                                 Visibility="{Binding RemiseDisponible, Converter={StaticResource BoolVersVisibilite}}">
                                             <TextBlock Style="{StaticResource StyleLegende}"
-                                                       Foreground="{StaticResource BrosseTexteSurPrimaire}"
+                                                       Foreground="{DynamicResource BrosseTexteSurPrimaire}"
                                                        FontWeight="SemiBold"
                                                        Text="{Binding TexteBadgeRemise, Mode=OneWay}" />
                                         </Border>
@@ -377,7 +377,7 @@
                                             <Style TargetType="ProgressBar" BasedOn="{StaticResource {x:Type ProgressBar}}">
                                                 <Style.Triggers>
                                                     <DataTrigger Binding="{Binding RemiseDisponible}" Value="True">
-                                                        <Setter Property="Foreground" Value="{StaticResource BrosseAccent}" />
+                                                        <Setter Property="Foreground" Value="{DynamicResource BrosseAccent}" />
                                                     </DataTrigger>
                                                 </Style.Triggers>
                                             </Style>
@@ -424,15 +424,15 @@
                                                                  Margin="0,0,0,16" />
 
                                             <!-- Erreur technique / autorisation éventuelle -->
-                                            <Border Background="{StaticResource BrosseDangerClair}"
-                                                    BorderBrush="{StaticResource BrosseDanger}"
+                                            <Border Background="{DynamicResource BrosseDangerClair}"
+                                                    BorderBrush="{DynamicResource BrosseDanger}"
                                                     BorderThickness="1"
                                                     CornerRadius="8"
                                                     Padding="12,10"
                                                     Margin="0,0,0,16"
                                                     Visibility="{Binding AErreurFormulaire, Converter={StaticResource BoolVersVisibilite}}">
                                                 <TextBlock Style="{StaticResource StyleCorps}"
-                                                           Foreground="{StaticResource BrosseDanger}"
+                                                           Foreground="{DynamicResource BrosseTexteDangerAccessible}"
                                                            FontWeight="SemiBold"
                                                            Text="{Binding ErreurFormulaire, Mode=OneWay}" />
                                             </Border>
@@ -501,15 +501,15 @@
                                                            Visibility="{Binding HistoriqueVide, Converter={StaticResource BoolVersVisibilite}}" />
 
                                         <!-- Erreur chargement historique -->
-                                        <Border Background="{StaticResource BrosseDangerClair}"
-                                                BorderBrush="{StaticResource BrosseDanger}"
+                                        <Border Background="{DynamicResource BrosseDangerClair}"
+                                                BorderBrush="{DynamicResource BrosseDanger}"
                                                 BorderThickness="1"
                                                 CornerRadius="8"
                                                 Padding="14,12"
                                                 VerticalAlignment="Top"
                                                 Visibility="{Binding AErreurHistorique, Converter={StaticResource BoolVersVisibilite}}">
                                             <TextBlock Style="{StaticResource StyleCorps}"
-                                                       Foreground="{StaticResource BrosseDanger}"
+                                                       Foreground="{DynamicResource BrosseTexteDangerAccessible}"
                                                        FontWeight="SemiBold"
                                                        Text="{Binding ErreurHistorique, Mode=OneWay}" />
                                         </Border>

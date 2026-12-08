@@ -63,9 +63,11 @@ public sealed class HistoriqueDescriptionConverter : IValueConverter
 }
 public sealed class CouleurStatutConverter : IValueConverter
 {
-    public object Convert(object value, Type targetType, object parameter, CultureInfo culture) => value is StatutCommande statut
-        ? new SolidColorBrush((Color)ColorConverter.ConvertFromString(CouleursStatut.PourStatut(statut)))
-        : new SolidColorBrush((Color)ColorConverter.ConvertFromString(CouleursStatut.CouleurRetire));
+    public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+    {
+        var cle = CouleursStatut.CleTexte(value is StatutCommande statut ? statut : StatutCommande.Retire);
+        return System.Windows.Application.Current?.TryFindResource(cle) as Brush ?? Brushes.Gray;
+    }
     public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) => Binding.DoNothing;
 }
 public sealed class PositifVisibiliteConverter : IValueConverter

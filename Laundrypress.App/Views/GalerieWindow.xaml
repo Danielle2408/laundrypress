@@ -9,7 +9,7 @@
         Height="800"
         MinWidth="960"
         MinHeight="640"
-        Background="{StaticResource BrosseFondApp}"
+        Background="{DynamicResource BrosseFondApp}"
         WindowStartupLocation="CenterScreen" Icon="/Laundrypress.App;component/Resources/app.ico">
     <Grid>
         <ScrollViewer VerticalScrollBarVisibility="Auto">
@@ -39,10 +39,10 @@
                             <Button Style="{StaticResource BoutonDanger}" Content="Danger désactivé" IsEnabled="False" Margin="0,0,24,8" />
 
                             <Button Style="{StaticResource BoutonIconeRond}" ToolTip="Rechercher un client" Margin="0,0,12,8">
-                                <Path Style="{StaticResource StyleIconeTrait}" Data="{StaticResource IconeRecherche}" Stroke="{StaticResource BrosseTexte}" />
+                                <Path Style="{StaticResource StyleIconeTrait}" Data="{StaticResource IconeRecherche}" Stroke="{DynamicResource BrosseTexte}" />
                             </Button>
                             <Button Style="{StaticResource BoutonIconeRond}" ToolTip="Action désactivée" IsEnabled="False" Margin="0,0,12,8">
-                                <Path Style="{StaticResource StyleIconeTrait}" Data="{StaticResource IconePlus}" Stroke="{StaticResource BrosseTexte}" />
+                                <Path Style="{StaticResource StyleIconeTrait}" Data="{StaticResource IconePlus}" Stroke="{DynamicResource BrosseTexte}" />
                             </Button>
                         </WrapPanel>
                     </StackPanel>
@@ -82,7 +82,7 @@
 
                             <StackPanel Grid.Row="2" Grid.Column="2">
                                 <TextBlock Style="{StaticResource StyleLegende}"
-                                           Foreground="{StaticResource BrosseTexte}"
+                                           Foreground="{DynamicResource BrosseTexte}"
                                            FontWeight="SemiBold"
                                            Margin="0,0,0,6"
                                            Text="Mode de paiement" />
@@ -100,7 +100,7 @@
 
                             <StackPanel Grid.Column="0">
                                 <TextBlock Style="{StaticResource StyleLegende}"
-                                           Foreground="{StaticResource BrosseTexte}"
+                                           Foreground="{DynamicResource BrosseTexte}"
                                            FontWeight="SemiBold"
                                            Margin="0,0,0,6"
                                            Text="Date prévue de retrait" />
@@ -163,7 +163,7 @@
                     <TabControl>
                         <TabItem Header="Dialogues et notifications">
                             <StackPanel>
-                                <TextBlock Style="{StaticResource StyleCorps}" Foreground="{StaticResource BrosseTexteSecondaire}" Margin="0,0,0,16"
+                                <TextBlock Style="{StaticResource StyleCorps}" Foreground="{DynamicResource BrosseTexteSecondaire}" Margin="0,0,0,16"
                                            Text="Testez les boîtes de dialogue personnalisées et les notifications flottantes (3 secondes) :" />
                                 <WrapPanel Margin="0,0,0,12">
                                     <Button Style="{StaticResource BoutonPrimaire}" Content="Dialogue Info" Command="{Binding TesterDialogInfoCommand}" Margin="0,0,12,8" />
@@ -186,7 +186,7 @@
                                         Content="Activer / masquer le chargement"
                                         Command="{Binding BasculerChargementCommand}" />
                                 <Grid Height="140">
-                                    <Border Background="{StaticResource BrosseFondApp}" CornerRadius="8" Padding="16">
+                                    <Border Background="{DynamicResource BrosseFondApp}" CornerRadius="8" Padding="16">
                                         <TextBlock Style="{StaticResource StyleCorps}"
                                                    VerticalAlignment="Center"
                                                    HorizontalAlignment="Center"

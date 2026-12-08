@@ -17,7 +17,11 @@ public partial class BarreEtapes : UserControl
     public int EtapeCourante { get => (int)GetValue(EtapeCouranteProperty); set => SetValue(EtapeCouranteProperty, value); }
     public int EtapeMaxAtteinte { get => (int)GetValue(EtapeMaxAtteinteProperty); set => SetValue(EtapeMaxAtteinteProperty, value); }
 
-    public BarreEtapes() { InitializeComponent(); Loaded += (_, _) => Reconstruire(); }
+    public BarreEtapes() { InitializeComponent(); Loaded += Controle_Charge; Unloaded += Controle_Decharge; }
+
+    private void Controle_Charge(object sender, RoutedEventArgs e) { App.Theme.ThemeChange += Theme_Changee; Reconstruire(); }
+    private void Controle_Decharge(object sender, RoutedEventArgs e) => App.Theme.ThemeChange -= Theme_Changee;
+    private void Theme_Changee(object? sender, Laundrypress.App.Services.ThemeChangeEventArgs e) => Dispatcher.BeginInvoke(Reconstruire);
 
     private static void Changement(DependencyObject d, DependencyPropertyChangedEventArgs e)
     { if (d is BarreEtapes barre && barre.IsLoaded) barre.Reconstruire(); }
@@ -48,7 +52,7 @@ public partial class BarreEtapes : UserControl
             else
                 pastille.Child = new TextBlock { Text = (numero + 1).ToString(), Foreground = (Brush)FindResource(numero <= EtapeCourante ? "BrosseTexteSurPrimaire" : "BrosseTexteSecondaire"), FontWeight = FontWeights.Bold, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
             colonne.Children.Add(pastille);
-            colonne.Children.Add(new TextBlock { Text = etapes[numero], Style = (Style)FindResource("StyleLegende"), HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 6, 0, 0), Foreground = (Brush)FindResource(numero == EtapeCourante ? "BrossePrimaire" : "BrosseTexteSecondaire"), FontWeight = numero == EtapeCourante ? FontWeights.SemiBold : FontWeights.Normal });
+            colonne.Children.Add(new TextBlock { Text = etapes[numero], Style = (Style)FindResource("StyleLegende"), HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 6, 0, 0), Foreground = (Brush)FindResource(numero == EtapeCourante ? "BrosseAccentSurvolTheme" : "BrosseTexteSecondaire"), FontWeight = numero == EtapeCourante ? FontWeights.SemiBold : FontWeights.Normal });
             bouton.Content = colonne;
             Pastilles.Children.Add(bouton);
         }
@@ -62,6 +66,7 @@ public partial class BarreEtapes : UserControl
         var largeur = Math.Max(0, Racine.ActualWidth - 96);
         LigneFond.Width = largeur;
         var cible = largeur * (EtapesDepotFraction());
+        if (Animations.Reduites) { LigneRemplie.BeginAnimation(WidthProperty, null); LigneRemplie.Width = cible; return; }
         LigneRemplie.BeginAnimation(WidthProperty, new DoubleAnimation(cible, TimeSpan.FromMilliseconds(300)) { EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut } });
     }
 

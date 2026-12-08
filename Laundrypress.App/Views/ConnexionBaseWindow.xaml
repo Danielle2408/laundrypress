@@ -30,21 +30,7 @@
                                 <ColumnDefinition Width="*" />
                             </Grid.ColumnDefinitions>
 
-                            <Border Grid.Column="0"
-                                    Width="44"
-                                    Height="44"
-                                    CornerRadius="22"
-                                    Background="{StaticResource BrossePrimaireClair}"
-                                    Margin="0,0,14,0"
-                                    VerticalAlignment="Center">
-                                <Path Style="{StaticResource StyleIconeTrait}"
-                                      Data="{StaticResource IconeServeur}"
-                                      Width="22"
-                                      Height="22"
-                                      Stroke="{StaticResource BrossePrimaire}"
-                                      HorizontalAlignment="Center"
-                                      VerticalAlignment="Center" />
-                            </Border>
+                            <controls:LogoLP Grid.Column="0" Taille="44" Margin="0,0,14,0" VerticalAlignment="Center" />
 
                             <StackPanel Grid.Column="1" VerticalAlignment="Center">
                                 <TextBlock Style="{StaticResource StyleTitre}"
@@ -73,8 +59,8 @@
                         </WrapPanel>
 
                         <!-- Panneau des adresses IP locales et Tailscale -->
-                        <Border Background="{StaticResource BrosseFondApp}"
-                                BorderBrush="{StaticResource BrosseBordure}"
+                        <Border Background="{DynamicResource BrosseFondApp}"
+                                BorderBrush="{DynamicResource BrosseBordure}"
                                 BorderThickness="1"
                                 CornerRadius="8"
                                 Padding="14"
@@ -82,7 +68,7 @@
                                 Visibility="{Binding PanneauAdressesVisible, Converter={StaticResource BoolVersVisibilite}}">
                             <StackPanel>
                                 <TextBlock Style="{StaticResource StyleLegende}"
-                                           Foreground="{StaticResource BrosseTexte}"
+                                           Foreground="{DynamicResource BrosseTexte}"
                                            FontWeight="SemiBold"
                                            Margin="0,0,0,10"
                                            Text="Donnez cette adresse aux autres PC pour qu'ils se connectent à celui-ci" />
@@ -90,8 +76,8 @@
                                 <ItemsControl ItemsSource="{Binding AdressesIp}">
                                     <ItemsControl.ItemTemplate>
                                         <DataTemplate>
-                                            <Border Background="{StaticResource BrosseCarte}"
-                                                    BorderBrush="{StaticResource BrosseBordure}"
+                                            <Border Background="{DynamicResource BrosseCarte}"
+                                                    BorderBrush="{DynamicResource BrosseBordure}"
                                                     BorderThickness="1"
                                                     CornerRadius="6"
                                                     Padding="10,8"
@@ -112,8 +98,8 @@
                                                     </StackPanel>
 
                                                     <Border Grid.Column="1"
-                                                            Background="{StaticResource BrossePrimaireClair}"
-                                                            BorderBrush="{StaticResource BrossePrimaire}"
+                                                            Background="{DynamicResource BrosseAccentClairTheme}"
+                                                            BorderBrush="{DynamicResource BrosseAccentSurvolTheme}"
                                                             BorderThickness="1"
                                                             CornerRadius="10"
                                                             Padding="8,3"
@@ -121,7 +107,7 @@
                                                             VerticalAlignment="Center"
                                                             Visibility="{Binding EstTailscale, Converter={StaticResource BoolVersVisibilite}}">
                                                         <TextBlock Style="{StaticResource StyleLegende}"
-                                                                   Foreground="{StaticResource BrossePrimaire}"
+                                                                   Foreground="{DynamicResource BrosseAccentSurvolTheme}"
                                                                    FontWeight="SemiBold"
                                                                    Text="Tailscale" />
                                                     </Border>
@@ -137,7 +123,7 @@
                                                                   Data="{StaticResource IconeCopier}"
                                                                   Width="14"
                                                                   Height="14"
-                                                                  Stroke="{StaticResource BrossePrimaire}"
+                                                                  Stroke="{DynamicResource BrosseAccentSurvolTheme}"
                                                                   Margin="0,0,6,0" />
                                                             <TextBlock Text="Copier" VerticalAlignment="Center" />
                                                         </StackPanel>
@@ -153,7 +139,7 @@
                                            Visibility="{Binding AucuneAdresseDetectee, Converter={StaticResource BoolVersVisibilite}}" />
 
                                 <TextBlock Style="{StaticResource StyleLegende}"
-                                           Foreground="{StaticResource BrosseSucces}"
+                                           Foreground="{DynamicResource BrosseTexteSuccesAccessible}"
                                            FontWeight="SemiBold"
                                            Margin="0,4,0,0"
                                            Text="{Binding MessageCopie, Mode=OneWay}" />
@@ -215,24 +201,24 @@
                                 Visibility="{Binding AResultatTest, Converter={StaticResource BoolVersVisibilite}}">
                             <Border.Style>
                                 <Style TargetType="Border">
-                                    <Setter Property="Background" Value="{StaticResource BrosseDangerClair}" />
-                                    <Setter Property="BorderBrush" Value="{StaticResource BrosseDanger}" />
+                                    <Setter Property="Background" Value="{DynamicResource BrosseDangerClair}" />
+                                    <Setter Property="BorderBrush" Value="{DynamicResource BrosseDanger}" />
                                     <Style.Triggers>
                                         <DataTrigger Binding="{Binding TestReussi}" Value="True">
-                                            <Setter Property="Background" Value="{StaticResource BrosseSuccesClair}" />
-                                            <Setter Property="BorderBrush" Value="{StaticResource BrosseSucces}" />
+                                            <Setter Property="Background" Value="{DynamicResource BrosseSuccesClair}" />
+                                            <Setter Property="BorderBrush" Value="{DynamicResource BrosseSucces}" />
                                         </DataTrigger>
                                     </Style.Triggers>
                                 </Style>
                             </Border.Style>
 
-                            <TextBlock Text="{Binding MessageTest, Mode=OneWay}" FontSize="14" FontWeight="SemiBold">
+                            <TextBlock Text="{Binding MessageTest, Mode=OneWay}" FontSize="{DynamicResource TaillePolice14}" FontWeight="SemiBold">
                                 <TextBlock.Style>
                                     <Style TargetType="TextBlock" BasedOn="{StaticResource StyleCorps}">
-                                        <Setter Property="Foreground" Value="{StaticResource BrosseDanger}" />
+                                        <Setter Property="Foreground" Value="{DynamicResource BrosseDanger}" />
                                         <Style.Triggers>
                                             <DataTrigger Binding="{Binding TestReussi}" Value="True">
-                                                <Setter Property="Foreground" Value="{StaticResource BrosseSucces}" />
+                                                <Setter Property="Foreground" Value="{DynamicResource BrosseSucces}" />
                                             </DataTrigger>
                                         </Style.Triggers>
                                     </Style>

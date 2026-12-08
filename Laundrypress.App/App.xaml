@@ -4,8 +4,11 @@
     <Application.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
-                <ResourceDictionary Source="Resources/Couleurs.xaml" />
+                <ResourceDictionary Source="Resources/Themes/Couleurs.Clair.xaml" />
+                <ResourceDictionary Source="Resources/Themes/Accent.Orange.xaml" />
+                <ResourceDictionary Source="Resources/Themes/Mode.Clair.xaml" />
                 <ResourceDictionary Source="Resources/Typographie.xaml" />
+                <ResourceDictionary Source="Resources/Themes/Typographie.Normale.xaml" />
                 <ResourceDictionary Source="Resources/Icones.xaml" />
                 <ResourceDictionary Source="Resources/Boutons.xaml" />
                 <ResourceDictionary Source="Resources/Champs.xaml" />

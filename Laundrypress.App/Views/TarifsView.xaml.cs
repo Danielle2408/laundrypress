@@ -87,7 +87,7 @@ public partial class TarifsView : UserControl
         texte.SetValue(TextBlock.FontWeightProperty, FontWeights.SemiBold);
         texte.SetValue(TextBlock.VerticalAlignmentProperty, VerticalAlignment.Center);
         texte.SetValue(TextBlock.MarginProperty, new Thickness(16, 0, 16, 0));
-        texte.SetValue(TextBlock.ForegroundProperty, TryFindResource("BrosseTexte") ?? Brushes.Black);
+        texte.SetValue(FrameworkElement.StyleProperty, FindResource("StyleCelluleVetement"));
 
         return new DataTemplate { VisualTree = texte };
     }
@@ -110,18 +110,21 @@ public partial class TarifsView : UserControl
             HorizontalAlignment = HorizontalAlignment.Right,
             TextTrimming = TextTrimming.CharacterEllipsis
         };
+        nom.SetResourceReference(TextBlock.ForegroundProperty, service.Actif ? "BrosseTexteSecondaire" : "BrosseTexteDiscret");
         panneau.Children.Add(nom);
 
         if (!service.Actif)
         {
-            panneau.Children.Add(new TextBlock
+            var desactive = new TextBlock
             {
                 Text = "Désactivé",
-                FontSize = 12,
                 FontWeight = FontWeights.Normal,
                 Foreground = TryFindResource("BrosseTexteDiscret") as Brush ?? Brushes.Gray,
                 HorizontalAlignment = HorizontalAlignment.Right
-            });
+            };
+            desactive.SetResourceReference(TextBlock.FontSizeProperty, "TaillePolice12");
+            desactive.SetResourceReference(TextBlock.ForegroundProperty, "BrosseTexteDiscret");
+            panneau.Children.Add(desactive);
         }
 
         return panneau;

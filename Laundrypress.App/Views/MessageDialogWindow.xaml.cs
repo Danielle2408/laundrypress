@@ -2,6 +2,8 @@ using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media;
 using Laundrypress.App.Helpers;
+using Laundrypress.App.Services;
+using ThemeMode = Laundrypress.App.Services.ThemeMode;
 
 namespace Laundrypress.App.Views;
 
@@ -21,6 +23,7 @@ public enum TypeMessageDialog
 /// </summary>
 public partial class MessageDialogWindow : Window
 {
+    private readonly TypeMessageDialog _typeMessage;
     public MessageDialogWindow(
         TypeMessageDialog type,
         string message,
@@ -29,6 +32,7 @@ public partial class MessageDialogWindow : Window
         string? texteNon = null)
     {
         InitializeComponent();
+        _typeMessage = type;
 
         TexteTitre.Text = titre;
         TexteMessage.Text = message;
@@ -47,8 +51,11 @@ public partial class MessageDialogWindow : Window
 
         ConfigurerApparenceType(type);
 
-        Loaded += (_, _) => Animations.FadeIn(CarteDialogue, 200);
+        Loaded += (_, _) => { App.Theme.ThemeChange += Theme_Changee; FenetreHelper.AppliquerBarreTitre(this, App.Theme.ModeEffectif == Laundrypress.App.Services.ThemeMode.Sombre); Animations.FadeIn(CarteDialogue, 200); };
+        Closed += (_, _) => App.Theme.ThemeChange -= Theme_Changee;
     }
+
+    private void Theme_Changee(object? sender, ThemeChangeEventArgs e) => Dispatcher.BeginInvoke(() => ConfigurerApparenceType(_typeMessage));
 
     private void ConfigurerApparenceType(TypeMessageDialog type)
     {

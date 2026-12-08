@@ -37,6 +37,9 @@ public partial class App : Application
     /// </summary>
     public static ConfigService Config { get; } = new ConfigService();
 
+    /// <summary>Service visuel propre à ce poste, appliqué avant la première fenêtre.</summary>
+    public static ThemeService Theme { get; } = new();
+
     /// <summary>
     /// Fabrique de connexions PostgreSQL.
     /// </summary>
@@ -110,6 +113,7 @@ public partial class App : Application
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
+        Theme.Initialiser();
         Journal.Info("Démarrage");
 
         // Mode explicite conservé sur toute la durée de vie pour éviter qu'une fenêtre
@@ -235,6 +239,7 @@ public partial class App : Application
     protected override void OnExit(ExitEventArgs e)
     {
         Journal.Info($"Arrêt de l’application : raison={_raisonArret}, code={e.ApplicationExitCode}");
+        Theme.Dispose();
         base.OnExit(e);
     }
 }

@@ -8,7 +8,7 @@
             <Setter.Value>
                 <ControlTemplate>
                     <Rectangle Margin="-3"
-                               Stroke="{StaticResource BrosseAccent}"
+                               Stroke="{DynamicResource BrosseFocusTheme}"
                                StrokeThickness="2"
                                RadiusX="10"
                                RadiusY="10"
@@ -23,7 +23,7 @@
             <Setter.Value>
                 <ControlTemplate>
                     <Ellipse Margin="-3"
-                             Stroke="{StaticResource BrosseAccent}"
+                             Stroke="{DynamicResource BrosseFocusTheme}"
                              StrokeThickness="2"
                              SnapsToDevicePixels="True" />
                 </ControlTemplate>
@@ -36,8 +36,8 @@
         <Setter Property="FontFamily" Value="{StaticResource PolicePrincipale}" />
         <Setter Property="FontSize" Value="14" />
         <Setter Property="FontWeight" Value="SemiBold" />
-        <Setter Property="Foreground" Value="{StaticResource BrosseTexteSurPrimaire}" />
-        <Setter Property="Background" Value="{StaticResource BrossePrimaire}" />
+        <Setter Property="Foreground" Value="{DynamicResource BrosseTexteSurPrimaire}" />
+        <Setter Property="Background" Value="{DynamicResource BrossePrimaire}" />
         <Setter Property="BorderBrush" Value="Transparent" />
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="Padding" Value="18,8" />
@@ -61,13 +61,14 @@
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Fond" Property="Background" Value="{StaticResource BrossePrimaireSurvol}" />
+                            <Setter TargetName="Fond" Property="Background" Value="{DynamicResource BrossePrimaireSurvol}" />
                         </Trigger>
                         <Trigger Property="IsPressed" Value="True">
-                            <Setter TargetName="Fond" Property="Background" Value="{StaticResource BrossePrimaireFonce}" />
+                            <Setter TargetName="Fond" Property="Background" Value="{DynamicResource BrossePrimaireFonce}" />
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
-                            <Setter TargetName="Fond" Property="Background" Value="{StaticResource BrossePrimaireDesactive}" />
+                            <Setter TargetName="Fond" Property="Background" Value="{DynamicResource BrosseAccentClairTheme}" />
+                            <Setter Property="Foreground" Value="{DynamicResource BrosseTexte}" />
                             <Setter Property="Cursor" Value="Arrow" />
                         </Trigger>
                     </ControlTemplate.Triggers>
@@ -81,9 +82,9 @@
         <Setter Property="FontFamily" Value="{StaticResource PolicePrincipale}" />
         <Setter Property="FontSize" Value="14" />
         <Setter Property="FontWeight" Value="SemiBold" />
-        <Setter Property="Foreground" Value="{StaticResource BrossePrimaire}" />
-        <Setter Property="Background" Value="{StaticResource BrosseCarte}" />
-        <Setter Property="BorderBrush" Value="{StaticResource BrossePrimaire}" />
+        <Setter Property="Foreground" Value="{DynamicResource BrosseAccentSurvolTheme}" />
+        <Setter Property="Background" Value="{DynamicResource BrosseCarte}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BrosseAccentSurvolTheme}" />
         <Setter Property="BorderThickness" Value="1.5" />
         <Setter Property="Padding" Value="18,8" />
         <Setter Property="MinHeight" Value="40" />
@@ -106,15 +107,15 @@
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Fond" Property="Background" Value="{StaticResource BrossePrimaireClair}" />
+                            <Setter TargetName="Fond" Property="Background" Value="{DynamicResource BrosseAccentClairTheme}" />
                         </Trigger>
                         <Trigger Property="IsPressed" Value="True">
-                            <Setter TargetName="Fond" Property="Background" Value="{StaticResource BrosseBordure}" />
+                            <Setter TargetName="Fond" Property="Background" Value="{DynamicResource BrosseAccentClairTheme}" />
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
-                            <Setter TargetName="Fond" Property="Background" Value="{StaticResource BrosseFondDesactive}" />
-                            <Setter TargetName="Fond" Property="BorderBrush" Value="{StaticResource BrosseBordure}" />
-                            <Setter Property="Foreground" Value="{StaticResource BrosseTexteDiscret}" />
+                            <Setter TargetName="Fond" Property="Background" Value="{DynamicResource BrosseFondDesactive}" />
+                            <Setter TargetName="Fond" Property="BorderBrush" Value="{DynamicResource BrosseBordure}" />
+                            <Setter Property="Foreground" Value="{DynamicResource BrosseTexteSecondaire}" />
                             <Setter Property="Cursor" Value="Arrow" />
                         </Trigger>
                     </ControlTemplate.Triggers>
@@ -128,8 +129,8 @@
         <Setter Property="FontFamily" Value="{StaticResource PolicePrincipale}" />
         <Setter Property="FontSize" Value="14" />
         <Setter Property="FontWeight" Value="SemiBold" />
-        <Setter Property="Foreground" Value="{StaticResource BrosseTexteSurPrimaire}" />
-        <Setter Property="Background" Value="{StaticResource BrosseDangerBouton}" />
+        <Setter Property="Foreground" Value="{DynamicResource BrosseTexteSurAnthracite}" />
+        <Setter Property="Background" Value="{DynamicResource BrosseDangerBouton}" />
         <Setter Property="BorderBrush" Value="Transparent" />
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="Padding" Value="18,8" />
@@ -151,13 +152,14 @@
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Fond" Property="Background" Value="{StaticResource BrosseDangerBoutonSurvol}" />
+                            <Setter TargetName="Fond" Property="Background" Value="{DynamicResource BrosseDangerBoutonSurvol}" />
                         </Trigger>
                         <Trigger Property="IsPressed" Value="True">
-                            <Setter TargetName="Fond" Property="Background" Value="{StaticResource BrosseDangerBoutonPresse}" />
+                            <Setter TargetName="Fond" Property="Background" Value="{DynamicResource BrosseDangerBoutonPresse}" />
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
-                            <Setter TargetName="Fond" Property="Background" Value="{StaticResource BrosseDangerDesactive}" />
+                            <Setter TargetName="Fond" Property="Background" Value="{DynamicResource BrosseDangerDesactive}" />
+                            <Setter Property="Foreground" Value="{DynamicResource BrosseTexteDangerAccessible}" />
                             <Setter Property="Cursor" Value="Arrow" />
                         </Trigger>
                     </ControlTemplate.Triggers>
@@ -170,9 +172,9 @@
     <Style x:Key="BoutonIconeRond" TargetType="Button">
         <Setter Property="Width" Value="38" />
         <Setter Property="Height" Value="38" />
-        <Setter Property="Foreground" Value="{StaticResource BrosseTexte}" />
+        <Setter Property="Foreground" Value="{DynamicResource BrosseTexte}" />
         <Setter Property="Background" Value="Transparent" />
-        <Setter Property="BorderBrush" Value="{StaticResource BrosseBordure}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BrosseBordure}" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="FocusVisualStyle" Value="{StaticResource StyleFocusClavierRond}" />
@@ -191,14 +193,14 @@
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Fond" Property="Background" Value="{StaticResource BrosseFondSurvol}" />
-                            <Setter TargetName="Fond" Property="BorderBrush" Value="{StaticResource BrosseBordureSurvol}" />
+                            <Setter TargetName="Fond" Property="Background" Value="{DynamicResource BrosseFondSurvol}" />
+                            <Setter TargetName="Fond" Property="BorderBrush" Value="{DynamicResource BrosseBordureSurvol}" />
                         </Trigger>
                         <Trigger Property="IsPressed" Value="True">
-                            <Setter TargetName="Fond" Property="Background" Value="{StaticResource BrosseBordure}" />
+                            <Setter TargetName="Fond" Property="Background" Value="{DynamicResource BrosseBordure}" />
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
-                            <Setter TargetName="Fond" Property="Opacity" Value="0.45" />
+                            <Setter Property="Foreground" Value="{DynamicResource BrosseTexteSecondaire}" />
                             <Setter Property="Cursor" Value="Arrow" />
                         </Trigger>
                     </ControlTemplate.Triggers>
@@ -212,7 +214,7 @@
         <Setter Property="FontFamily" Value="{StaticResource PolicePrincipale}" />
         <Setter Property="FontSize" Value="14" />
         <Setter Property="FontWeight" Value="Normal" />
-        <Setter Property="Foreground" Value="{StaticResource BrosseMenuTexte}" />
+        <Setter Property="Foreground" Value="{DynamicResource BrosseMenuTexte}" />
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="Height" Value="42" />
@@ -238,7 +240,7 @@
                                     VerticalAlignment="Center"
                                     Margin="2,0,0,0"
                                     CornerRadius="2"
-                                    Background="{StaticResource BrosseAccent}"
+                                    Background="{DynamicResource BrosseAccent}"
                                     Opacity="0"
                                     RenderTransformOrigin="0.5,0.5">
                                 <Border.RenderTransform>
@@ -253,11 +255,11 @@
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Fond" Property="Background" Value="{StaticResource BrosseMenuSurvol}" />
+                            <Setter TargetName="Fond" Property="Background" Value="{DynamicResource BrosseMenuSurvol}" />
                         </Trigger>
                         <Trigger Property="helpers:ProprietesStyle.EstActif" Value="True">
-                            <Setter TargetName="Fond" Property="Background" Value="{StaticResource BrosseMenuActif}" />
-                            <Setter Property="Foreground" Value="{StaticResource BrosseTexteSurPrimaire}" />
+                            <Setter TargetName="Fond" Property="Background" Value="{DynamicResource BrosseMenuActif}" />
+                            <Setter Property="Foreground" Value="{DynamicResource BrosseMenuTexte}" />
                             <Setter Property="FontWeight" Value="SemiBold" />
                             <Trigger.EnterActions>
                                 <BeginStoryboard>
@@ -293,7 +295,7 @@
                             </Trigger.ExitActions>
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
-                            <Setter Property="Opacity" Value="0.45" />
+                            <Setter Property="Foreground" Value="{DynamicResource BrosseMenuTexte}" />
                             <Setter Property="Cursor" Value="Arrow" />
                         </Trigger>
                     </ControlTemplate.Triggers>
@@ -307,7 +309,7 @@
         <Setter Property="FontFamily" Value="{StaticResource PolicePrincipale}" />
         <Setter Property="FontSize" Value="14" />
         <Setter Property="FontWeight" Value="SemiBold" />
-        <Setter Property="Foreground" Value="{StaticResource BrossePrimaire}" />
+        <Setter Property="Foreground" Value="{DynamicResource BrosseAccentSurvolTheme}" />
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="Padding" Value="6,4" />
@@ -324,11 +326,12 @@
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter Property="Foreground" Value="{StaticResource BrossePrimaireSurvol}" />
-                            <Setter TargetName="Fond" Property="Background" Value="{StaticResource BrossePrimaireClair}" />
+                            <Setter Property="Foreground" Value="{DynamicResource BrosseAccentSurvolTheme}" />
+                            <Setter TargetName="Fond" Property="Background" Value="{DynamicResource BrosseAccentClairTheme}" />
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
-                            <Setter Property="Opacity" Value="0.45" />
+                            <Setter Property="Foreground" Value="{DynamicResource BrosseTexteSecondaire}" />
+                            <Setter TargetName="Fond" Property="Background" Value="{DynamicResource BrosseFondDesactive}" />
                             <Setter Property="Cursor" Value="Arrow" />
                         </Trigger>
                     </ControlTemplate.Triggers>

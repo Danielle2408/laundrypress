@@ -29,21 +29,7 @@
                             <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
 
-                        <Border Grid.Column="0"
-                                Width="44"
-                                Height="44"
-                                CornerRadius="22"
-                                Background="{StaticResource BrossePrimaireClair}"
-                                Margin="0,0,14,0"
-                                VerticalAlignment="Center">
-                            <Path Style="{StaticResource StyleIconeTrait}"
-                                  Data="{StaticResource IconeVerrou}"
-                                  Width="22"
-                                  Height="22"
-                                  Stroke="{StaticResource BrossePrimaire}"
-                                  HorizontalAlignment="Center"
-                                  VerticalAlignment="Center" />
-                        </Border>
+                        <controls:LogoLP Grid.Column="0" Taille="44" Margin="0,0,14,0" VerticalAlignment="Center" />
 
                         <StackPanel Grid.Column="1" VerticalAlignment="Center">
                             <TextBlock Style="{StaticResource StyleTitre}"
@@ -76,13 +62,13 @@
                     <!-- Erreur technique éventuelle -->
                     <Border Margin="0,14,0,0"
                             CornerRadius="8"
-                            Background="{StaticResource BrosseDangerClair}"
-                            BorderBrush="{StaticResource BrosseDanger}"
+                            Background="{DynamicResource BrosseDangerClair}"
+                            BorderBrush="{DynamicResource BrosseDanger}"
                             BorderThickness="1"
                             Padding="12,10"
                             Visibility="{Binding AUneErreurGenerale, Converter={StaticResource BoolVersVisibilite}}">
                         <TextBlock Style="{StaticResource StyleCorps}"
-                                   Foreground="{StaticResource BrosseDanger}"
+                                   Foreground="{DynamicResource BrosseTexteDangerAccessible}"
                                    FontWeight="SemiBold"
                                    Text="{Binding ErreurGenerale, Mode=OneWay}" />
                     </Border>

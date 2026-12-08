@@ -1,6 +1,7 @@
 <Window x:Class="Laundrypress.App.Views.MessageDialogWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:Laundrypress.App.Controls"
         WindowStyle="None"
         AllowsTransparency="True"
         Background="Transparent"
@@ -22,6 +23,7 @@
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto" />
                         <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
 
                     <Border x:Name="PastilleIcone"
@@ -42,17 +44,18 @@
                     <TextBlock x:Name="TexteTitre"
                                Grid.Column="1"
                                FontFamily="{StaticResource PolicePrincipale}"
-                               FontSize="18"
+                               FontSize="{DynamicResource TaillePolice18}"
                                FontWeight="SemiBold"
-                               Foreground="{StaticResource BrosseTexte}"
+                               Foreground="{DynamicResource BrosseTexte}"
                                TextWrapping="Wrap"
                                VerticalAlignment="Center" />
+                    <controls:LogoLP Grid.Column="2" Taille="36" Margin="10,0,0,0" VerticalAlignment="Center" />
                 </Grid>
 
                 <!-- Message principal -->
                 <TextBlock x:Name="TexteMessage"
                            Style="{StaticResource StyleCorps}"
-                           Foreground="{StaticResource BrosseTexteSecondaire}"
+                           Foreground="{DynamicResource BrosseTexteSecondaire}"
                            Margin="0,0,0,24" />
 
                 <!-- Boutons d'action -->

@@ -8,7 +8,7 @@ public static class IncidentVisuel
     public static (string Libelle, string CleIcone, string CleCouleur) PourType(TypeIncident type) => type switch
     {
         TypeIncident.Perte => ("Perte", "IconeErreur", "BrosseTexteDangerAccessible"),
-        TypeIncident.Dommage => ("Dommage", "IconeIncidents", "BrosseTexteAccentAccessible"),
+        TypeIncident.Dommage => ("Dommage", "IconeIncidents", "BrosseTexteIncidentDommage"),
         TypeIncident.Autre => ("Autre", "IconeInfo", "BrosseTexteDiscretAccessible"),
         _ => ("Inconnu", "IconeInfo", "BrosseTexteDiscretAccessible")
     };

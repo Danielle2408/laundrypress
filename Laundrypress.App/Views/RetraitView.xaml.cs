@@ -40,6 +40,13 @@ public partial class RetraitView : UserControl
         if (e.PropertyName == nameof(RetraitViewModel.ACommande) && _viewModel.ACommande) Animations.SlideIn(CarteCommande, 18, 300);
         if (e.PropertyName == nameof(RetraitViewModel.SuccesRetrait) && _viewModel.SuccesRetrait)
         {
+            if (Animations.Reduites)
+            {
+                PointsGagnes.BeginAnimation(OpacityProperty, null);
+                PointsGagnes.Opacity = .35;
+                PointsGagnes.RenderTransform = new System.Windows.Media.TranslateTransform(0, -8);
+                return;
+            }
             PointsGagnes.Opacity = 0;
             var translation = new System.Windows.Media.TranslateTransform(0, 18);
             PointsGagnes.RenderTransform = translation;
@@ -53,6 +60,7 @@ public partial class RetraitView : UserControl
         }
         if (e.PropertyName == nameof(RetraitViewModel.ResteTexte))
         {
+            if (Animations.Reduites) { TexteReste.BeginAnimation(UIElement.RenderTransformProperty, null); TexteReste.RenderTransform = System.Windows.Media.Transform.Identity; return; }
             TexteReste.RenderTransformOrigin = new Point(.5, .5);
             var zoom = new System.Windows.Media.ScaleTransform();
             TexteReste.RenderTransform = zoom;
