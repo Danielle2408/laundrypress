@@ -94,6 +94,7 @@
                         <TextBlock Style="{StaticResource StyleEnteteSection}" Text="Ajouter un article"/>
                         <TextBlock Style="{StaticResource StyleLegende}" Text="Type de vêtement"/>
                         <ComboBox x:Name="ChampTypeVetement" helpers:Focalisation.Revision="{Binding RevisionFocusType}" ItemsSource="{Binding TypesVetement}" SelectedItem="{Binding TypeVetementCourant}" DisplayMemberPath="Nom" Margin="0,4,0,12"/>
+                        <controls:ChampTexte Libelle="Précisez l'article" Placeholder="Ex. : robe de soirée" Texte="{Binding NomArticlePersonnalise, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" LongueurMaximale="60" Visibility="{Binding TypeVetementAutre, Converter={StaticResource BoolVersVisibilite}, Mode=OneWay}" Margin="0,0,0,10"/>
                         <TextBlock Style="{StaticResource StyleLegende}" Text="Service"/>
                         <ComboBox ItemsSource="{Binding Services}" SelectedItem="{Binding ServiceCourant}" DisplayMemberPath="Nom" Margin="0,4,0,8"/>
                         <TextBlock Style="{StaticResource StyleCorps}" FontWeight="SemiBold" Text="{Binding TextePrix, Mode=OneWay}"/>

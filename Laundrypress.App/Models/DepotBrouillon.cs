@@ -106,7 +106,7 @@ public sealed class DepotBrouillon : INotifyPropertyChanged
         {
             TypeVetementId = l.TypeVetementId, ServiceId = l.ServiceId, Quantite = l.Quantite,
             Couleur = l.Couleur, Remarque = l.Remarque, Photo = l.Photo is null ? null : (byte[])l.Photo.Clone(),
-            PrixUnitaire = l.PrixUnitaire
+            PrixUnitaire = l.PrixUnitaire, LibellePersonnalise = l.LibellePersonnalise
         }).ToList()
     };
 

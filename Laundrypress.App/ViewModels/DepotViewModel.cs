@@ -38,6 +38,7 @@ public sealed class DepotViewModel : ViewModelBase, IDisposable
     private List<TypeVetement> _typesVetement = [];
     private Service? _serviceCourant;
     private TypeVetement? _typeVetementCourant;
+    private string _nomArticlePersonnalise = string.Empty;
     private decimal? _prixCourant;
     private int _quantite = 1;
     private string _couleur = string.Empty;
@@ -175,11 +176,24 @@ public sealed class DepotViewModel : ViewModelBase, IDisposable
     public RelayCommand NouveauDepotCommand { get; }
     public RelayCommand ChangerClientCommand { get; }
 
-    public TypeVetement? TypeVetementCourant { get => _typeVetementCourant; set { if (SetProperty(ref _typeVetementCourant, value)) _ = MettreAJourPrixAsync(); } }
+    public TypeVetement? TypeVetementCourant
+    {
+        get => _typeVetementCourant;
+        set
+        {
+            if (!SetProperty(ref _typeVetementCourant, value)) return;
+            OnPropertyChanged(nameof(TypeVetementAutre));
+            if (!TypeVetementAutre) NomArticlePersonnalise=string.Empty;
+            OnPropertyChanged(nameof(PeutAjouterLigne)); AjouterLigneCommand.RaiseCanExecuteChanged();
+            _ = MettreAJourPrixAsync();
+        }
+    }
+    public bool TypeVetementAutre => string.Equals(TypeVetementCourant?.Nom,"Autre",StringComparison.OrdinalIgnoreCase);
+    public string NomArticlePersonnalise { get=>_nomArticlePersonnalise; set { if(SetProperty(ref _nomArticlePersonnalise,Troncature(value,60))){OnPropertyChanged(nameof(PeutAjouterLigne));AjouterLigneCommand.RaiseCanExecuteChanged();} } }
     public Service? ServiceCourant { get => _serviceCourant; set { if (SetProperty(ref _serviceCourant, value)) _ = MettreAJourPrixAsync(); } }
     public decimal? PrixCourant { get => _prixCourant; private set { if (SetProperty(ref _prixCourant, value)) { OnPropertyChanged(nameof(TextePrix)); OnPropertyChanged(nameof(PeutAjouterLigne)); AjouterLigneCommand.RaiseCanExecuteChanged(); } } }
     public string TextePrix => _verificationPrix ? "Lecture du tarif…" : PrixCourant is decimal prix ? $"Prix unitaire : {MonnaieHelper.Formater(prix, App.Parametres.Courants.Devise)}" : string.Empty;
-    public bool PeutAjouterLigne => PrixCourant.HasValue && !ChargementCatalogue && !_verificationPrix;
+    public bool PeutAjouterLigne => PrixCourant.HasValue && !ChargementCatalogue && !_verificationPrix && (!TypeVetementAutre || !string.IsNullOrWhiteSpace(NomArticlePersonnalise));
     public int Quantite { get => _quantite; set => SetProperty(ref _quantite, Bornes.Limiter(value, 1, 999)); }
     public string Couleur { get => _couleur; set => SetProperty(ref _couleur, Troncature(value, 40)); }
     public string RemarqueArticle { get => _remarqueArticle; set => SetProperty(ref _remarqueArticle, Troncature(value, 120)); }
@@ -204,7 +218,7 @@ public sealed class DepotViewModel : ViewModelBase, IDisposable
         {
             var catalogue = await Task.Run(() => (Services: App.Tarifs.ObtenirServices(true), Types: App.Tarifs.ObtenirTypesVetement()));
             Services.Clear(); foreach (var service in catalogue.Services.Where(s => s.Actif)) Services.Add(service);
-            TypesVetement.Clear(); foreach (var type in catalogue.Types) TypesVetement.Add(type);
+            TypesVetement.Clear(); foreach (var type in catalogue.Types.OrderBy(t=>string.Equals(t.Nom,"Autre",StringComparison.OrdinalIgnoreCase)?1:0).ThenBy(t=>t.Nom,StringComparer.CurrentCultureIgnoreCase)) TypesVetement.Add(type);
             ErreurCatalogue = string.Empty;
             try
             {
@@ -341,13 +355,14 @@ public sealed class DepotViewModel : ViewModelBase, IDisposable
         if (!CanAjouterLigne() || TypeVetementCourant is null || ServiceCourant is null || PrixCourant is null) return;
         var resultat = _brouillon.AjouterLigne(new LigneBrouillon
         {
-            TypeVetementId = TypeVetementCourant.Id, TypeVetementNom = TypeVetementCourant.Nom,
+            TypeVetementId = TypeVetementCourant.Id, TypeVetementNom = TypeVetementAutre ? NomArticlePersonnalise.Trim() : TypeVetementCourant.Nom,
+            LibellePersonnalise = TypeVetementAutre ? NomArticlePersonnalise.Trim() : null,
             ServiceId = ServiceCourant.Id, ServiceNom = ServiceCourant.Nom,
             Quantite = Quantite, PrixUnitaire = PrixCourant.Value, Couleur = VideSiBlanc(Couleur),
             Remarque = VideSiBlanc(RemarqueArticle), Photo = Photo
         });
         if (!resultat.Succes) { ErreurAjout = resultat.Message; return; }
-        TypeVetementCourant = null; ServiceCourant = null; Quantite = 1; Couleur = RemarqueArticle = string.Empty; Photo = null;
+        TypeVetementCourant = null; NomArticlePersonnalise=string.Empty; ServiceCourant = null; Quantite = 1; Couleur = RemarqueArticle = string.Empty; Photo = null;
         Recalculer();
         _revisionFocusType++;
         OnPropertyChanged(nameof(RevisionFocusType));
